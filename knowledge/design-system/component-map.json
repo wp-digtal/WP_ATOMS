@@ -272,6 +272,26 @@
       "ref": "PD KB §9"
     },
     {
+      "id": "W28",
+      "system": "web",
+      "section": "Web: COMPASS + ATOM business components",
+      "element": "RPM pattern components",
+      "component": "`RPM/Route Point Table`, `RPM/Change History Table`, `RPM/Search Card`, `RPM/Listing Toolbar`, `RPM/Details Drawer`, `RPM/Point Form`, `RPM/Modal`, building blocks `RPM/Map`, `RPM/Linked Routes Table`, `RPM/Table Footer`, `RPM/Point Image Upload`",
+      "where": "Route Point Manager `qXIP07mlgJiPFHHmfeONIv` · section `14729:263082` (not swapped into the worksheet yet)",
+      "how": "Variants and nesting in the RPM KB",
+      "ref": "RPM KB §2.5"
+    },
+    {
+      "id": "W29",
+      "system": "web",
+      "section": "Web: COMPASS + ATOM business components",
+      "element": "Fleet pattern components",
+      "component": "`Fleet/Vehicle Table`, `Fleet/Change History Table`, `Fleet/Highlights Row`, `Fleet/Quick-access Bar`, `Fleet/Form Actions`, `Fleet/Vehicle Details Drawer`, `Fleet/Form Section`, `Fleet/Vehicle Form`, `Fleet/Permit Block`, `Fleet/Modal`, building blocks `Fleet/Field Cell`, `Fleet/Table Footer`, `Fleet/Toast`, `Fleet/Tooltip`",
+      "where": "Fleet `0wGJrFQ9M5p24utxxvlMY5` · section `12022:591644` (swap in progress)",
+      "how": "Variants, nesting and gaps in the Fleet KB",
+      "ref": "Fleet KB §6.3"
+    },
+    {
       "id": "M01",
       "system": "mobile",
       "section": "Mobile: Integral (Driver / Passenger apps)",

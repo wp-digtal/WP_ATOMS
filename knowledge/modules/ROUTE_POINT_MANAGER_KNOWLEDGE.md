@@ -217,3 +217,72 @@ The COMPASS frames were cloned into the worksheet **Section 7** `14724:113616`, 
 - Cross-group arrows: Listing result → Details drawer, and Details → Edit.
 - Frames are named `🟢 RPM - <Screen> - <State> (MOVE-xxx)`.
 - The side-by-side sections are left intact.
+
+### 2.5 Pattern components (26 Nov 2026)
+
+The user asked for a new section that turns the repeated parts of the COMPASS worksheet (`Updated` `14724:113616`) into components, with variants for the differences. The goal: RPM changes often, so a change should be made once in a component and not by hand in 35 frames. Restore point: "Before RPM pattern components section (26 Nov 2026)". **The worksheet frames are not swapped to instances yet**; that waits for the user's review.
+
+**Section** `🧩 RPM Pattern Components` `14729:263082`, below `Updated` (x 7494, y 10000), with six sub-sections. Small components are nested inside the bigger ones, so a change to the map, the linked-routes table, the footer or the upload block reaches every table, drawer and form that uses them.
+
+| Sub-section | Component | Id | Variants | Source frames |
+|---|---|---|---|---|
+| 1 · Building blocks `14729:263083` | `RPM/Map` | `14729:263092` | none (width follows the parent) | details drawer map |
+| | `RPM/Linked Routes Table` | `14729:263142` | State = Has routes / Empty | Details bus stop; Created |
+| | `RPM/Table Footer` | `14729:263158` | text property `Summary` | listing result |
+| | `RPM/Point Image Upload` | `14730:272682` | none | Create Others |
+| 2 · Tables `14729:263084` | `RPM/Route Point Table` | `14730:263874` | State = Landing / Result / No data. Landing nests `RPM/Search Card`; Result nests `RPM/Table Footer` | `239930`, `240294`, `241397` |
+| | `RPM/Change History Table` | `14730:264155` | none; nests `RPM/Table Footer` | `250429` |
+| 3 · Containers `14729:263085` | `RPM/Search Card` | `14730:263327` | State = Default / Focused / Typing / Filled / No result | `240387`, `239930`, `240051`, `240173`, `241276` |
+| | `RPM/Listing Toolbar` | `14730:263458` | Tags = 2 / 3 (Filter Bar 3.0 + CTA row, tag row + Clear All) | `240294`, `240631` |
+| 4 · Drawers `14729:263086` | `RPM/Details Drawer` | `14730:272642` | Linked = Yes / No × Actions = Closed / Open (3 used combos). Nests `RPM/Map` + `RPM/Linked Routes Table` | `246193`, `247027`, `246361` |
+| 5 · Forms `14729:263087` | `RPM/Point Form` | `14730:273128` | Mode = Create / Edit · linked × Landmark = Others / Bus stop / Building (5 used combos). Nests `RPM/Map` + `RPM/Point Image Upload` | `246612`, `246711`, `246811`, `249605`, `249705` |
+| 6 · Modals `14729:263088` | `RPM/Modal` | `14730:273242` | Type = Confirm save / Duplicate point / Unable to update / Delete point / Unable to delete | `246912`, `247196`, `249806`, `250004`, `250186` |
+
+**What stays outside components, on purpose:** the page shell (`Side Navbar`, `BusCom-HeaderWrapper`), the open dropdown menus (COMPASS `Dropdown Menu` placed on the frame), the filter popover, and the toast. They are library instances already; per the business-component rule, library instances are not wrapped again.
+
+**Variant rule used:** only the states the worksheet actually shows. Data differences (landmark type in the drawer, select values in the search card, tag labels, modal titles) are overrides, not variants.
+
+**Clean-up done inside the components only:**
+- Hidden AM leftovers removed: hidden table rows with old column widths, and the hidden `Section 2–6` + `Expand button` in the drawer template.
+- Drawer header: `BusCom-Detail Header Content` set to FILL (620). In the worksheet, two drawers (Details bus stop `246193`, Created `247027`, and the Delete frames cloned from them) have it at 405, which pushes Actions / Edit toward the middle and wraps the title to three lines.
+- Drawer header: `itemReverseZIndex = true`, so the open Actions menu sits above the title. In the worksheet (`246361`) the title covers the red **Delete** item.
+- Modal `Head`: right padding 32, so a long title no longer runs under the close ×. The "Unable to update" title hits the × in the worksheet.
+
+**Findings in the worksheet, not fixed (Production untouched):**
+- The three header / z-order / modal-title issues above.
+- `Listing search, no result` (`241397`) and Change History still use the AM `Leave/Filter` bar, not the Filter Bar 3.0 row used by every other listing frame.
+- Change History carries a hidden AM leftover "Select account (… MOVE-4458 …)".
+- Change History footer says "1 – 6 of 6" but the pager shows pages 1 and 2.
+- Links inside modals ("here", "View linked routes") are black + underline; elsewhere links use colorPrimaryText.
+- No variant exists for Linked = Yes with the Actions menu open (Delete disabled). No frame shows it; add it if the ticket review needs it.
+
+**Next step once the user approves:** swap the worksheet frames to instances, one frame per call, largest blocks first (drawer, form, table), then check each frame against its screenshot.
+
+### 2.6 Worksheet swapped to components (26 Nov 2026)
+
+All 31 frames in `Updated` `14724:113616` now use instances of the §2.5 components. Restore point: "Before RPM worksheet swap to pattern components (26 Nov 2026)".
+
+| Frames | Swapped node → component |
+|---|---|
+| 7 listing results (`240294`, `240631`, `240969`, `241183`, `241509`, `241618`, `241727`) | Filter row + tags row → `RPM/Listing Toolbar` (Tags = 2 / 3 by visible tags); Table + footer → `RPM/Route Point Table` Result |
+| 9 landing frames (`239930`, `240051`, `240173`, `240387`, `240509`, `240725`, `240847`, `241062`, `241276`) | Table → `RPM/Route Point Table` Landing, nested `RPM/Search Card` State set per frame; the hidden footer was removed |
+| `241397` listing no result | Table → Route Point Table No data; its AM `Leave/Filter` bar is kept |
+| Details / Created / Delete (`246193`, `246361`, `247027`, `250004`, `250186`) | drawer → `RPM/Details Drawer`; the listing behind the drawer → Route Point Table Result (its `Leave/Filter` kept) |
+| Create / Edit forms (`246612`, `246711`, `246811`, `246912`, `247196`, `249605`, `249705`, `249806`) | Form card → `RPM/Point Form` (`249806` uses Edit · linked Building) |
+| Modal frames (`246912`, `247196`, `249806`, `250004`, `250186`) | `Modals` → `RPM/Modal` type |
+| Change History `250429` | filter + table + footer → `RPM/Change History Table` (the hidden "Select account" leftover is still in the frame) |
+
+**How:** a script inserted each instance at the old node's index, copied the sizing, then walked both trees by layer name and copied the following onto the instance as overrides:
+- text, through component text properties where bound;
+- visibility;
+- variant and text props of nested instances;
+- fills and strokes on text and image layers.
+
+Only after that was the old node removed. Every frame kept its height and position.
+
+**Visible changes in the worksheet, all coming from the component fixes in §2.5:**
+- The drawer header is 620 wide everywhere.
+- The Actions menu sits above the title, so Delete is visible in `246361`.
+- The modal title clears the ×.
+
+**Next edit:** change the component, not the frame. Data stays as instance overrides.

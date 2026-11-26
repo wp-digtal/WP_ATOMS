@@ -1,8 +1,35 @@
 # HANDOFF: everything a new AI agent (or person) needs to continue this work
 
-Last full update: **10 Nov 2026**. Update this file at the end of every session in which something below changes: a module's status, a new Figma file, a rule from the user, an open question.
+Last full update: **10 Nov 2026**. Latest session handover: **26 Nov 2026** (§0.1). Update this file at the end of every session in which something below changes: a module's status, a new Figma file, a rule from the user, an open question.
 
 The user said (10 Nov 2026): *"bangun hand off md … kalau nanti saya pindah AI tidak akan ada masalah yang terjadi … semuanya harus detail sangat detail untuk agent bisa memahami"*. This file is the single entry point. It summarises and points to the detailed docs; it does not replace them.
+
+---
+
+## 0.1 Latest session handover (26 Nov 2026) — read before anything else
+
+**State of the repo:** all doc changes from this session are **committed locally** in `/Users/chandra/WP DS/WP_ATOMS` (commit "RPM + Fleet pattern components…") but **NOT pushed**: `git push` returned 403 (GitHub account `sandmanzz` has no write access to `wp-digtal/WP_ATOMS`). Push to both branches once access is granted. Files touched: `CHANGELOG.md`, `HANDOFF.md`, `COMPONENT_MAP.md` + `component-map.json` (rows W28 RPM, W29 Fleet), `ROUTE_POINT_MANAGER_KNOWLEDGE.md` §2.5–2.6, `FLEET_KNOWLEDGE.md` §6–6.3, `LESSONS_LEARNED.md`. Checker passes.
+
+**Who / language:** this session's user wrote in English first, then Indonesian; reply in Bahasa Indonesia. Role asked: head of design + design ops engineer.
+
+**Tools this session:**
+- Figma via `figma-console` MCP in **Local Mode** (several files connected at once). Use `figma_execute` with `fileKey` to work in a file without switching the active target. Files connected: RPM, PD, Payroll, COMPASS library, ATOM BC library, Fleet.
+- **Jira is NOT reachable** for this account (cloud id `e42e860c…` not granted, and the Atlassian connector is on the deprecated V1 endpoint). Fleet ticket content came from `FLEET_KNOWLEDGE.md` (10 Nov summary); every Fleet row note says so. Re-check the tickets once Jira works.
+
+**Route Point Manager — DONE**
+- Pattern components section `🧩 RPM Pattern Components` `14729:263082` (11 components, KB §2.5).
+- Worksheet `Updated` `14724:113616`: all 31 frames swapped to the components (KB §2.6). Restore points: "Before RPM pattern components section (26 Nov 2026)", "Before RPM worksheet swap to pattern components (26 Nov 2026)".
+- Worksheet findings still open (KB §2.5): old AM filter bar on `241397` and on pages behind drawers; Change History hidden AM leftover + pager "6 of 6" showing 2 pages; black links in modals.
+
+**Fleet — IN PROGRESS** (file `0wGJrFQ9M5p24utxxvlMY5`, page `🧭 Fleet — COMPASS side by side` `12014:293731`)
+- User decisions: NEW follows the latest tickets, with an "Old design vs ticket" note per row and the OLD clone directly below; cover ALL tickets (NEW-only where no old frame).
+- Built: sections 1 Listing, 2 Details, 3 Create, 4 Update, 5 Fleet Status, 6 Change History (KB §6–6.2); pattern components `🧩 Fleet Pattern Components` `12022:591644`, 14 components (KB §6.3, COMPONENT_MAP W29).
+- **Next step:** swap is 61/71. **10 frames left in section 5**: `12021:406111`, `12021:408933` (check first — half-swap possible: old drawer + new instance both inside `Overlay + Drawer`), `12021:410237`, `410634`, `411022`, `412342`, `12022:417736`, `418158`, `418582`, `421443`. The Fleet plugin hung; the user must close and reopen the Desktop Bridge plugin in the Fleet file first. Stored routines in the file's root plugin data: `fleetDrawerSwap` (≤2 drawer frames per call) and `fleetFormSwap` (1 form frame per call) — usage in KB §6.3. Then screenshot-check sections 4, 5, 6.
+- Known gaps (imports hang in this file; one hung import blocks all later imports): AntD form items instead of COMPASS, text-only empty state, pager built from COMPASS Buttons, ATOM status tags, link colour not bound.
+- Defaults used pending PM answers (orange notes on each section): drawer/page title = Licence Plate; Vehicle Type kept; 6 highlight cards; templates at x −3000 left as plain templates.
+- **Open PM questions:** required fields (MOVE-665); minimum fields for in-flow sub-con driver (MOVE-978); modal/toast copy; sticky quick-access bar; re-approval after editing an Approved vehicle; reason for Deactivate / Unsuspend; which expiry fields auto-suspend and the "expiring" threshold; Change History page vs drawer tab and System entries; drawer title; Vehicle Type; 6 highlight cards.
+
+**Standing rule from this user (26 Nov 2026):** always write notes — every decision, state and next step goes into the repo docs in the same turn, so another agent can take over at any moment.
 
 ---
 
@@ -147,7 +174,7 @@ Component priority when building:
 | 👩🏻‍🚀 Leave – HR Module | `VYGulw8yaudo3FRAWh4sEh` | Real Leave epic screens | Reference. |
 | 🛞📱 Mobile Apps Design | `IICHGFDHLhKCvE5vMzFokS` | Driver app (Leave, Claims, Account/Profile); Passenger app (Bus Booking `8763:16472`, reference `1643:2000`) | Bus Booking PM rounds 3–6 done (11 Nov: 3.4b moved next to 3.4; trip-card exploration section `8915:20266` V1/V2/V3, Trip Summary per ticket `8926:21322`, and stepper exploration `8926:21800` V1/V2/V3. **12 Nov: PM picked stepper V3, now applied to all 12 Production form frames**; the trip-card exploration was tidied (Sub-total per ticket). Trip card + Trip Summary still wait for a PM pick; counter outside, Submit, alignment, label consistency; 10 Nov: Next button, no price on step 1, even stepper, Add-ons field, time picker, price on 3.1, collapsed 3.4 + 3.4b, ticket edits); Driver profile ideation done. |
 | Live Tracking 2.0 – Ops Module | `XKD77FPEWx0wfQxxCWelfM` | Section `39646:74664` (web tracking links) | **Not started:** convert from mobile DS to COMPASS (asked 9 Nov). Needs pairing on that file. |
-| 🚍 WLA: Operations – Fleet | `0wGJrFQ9M5p24utxxvlMY5` | Legacy. Only page `✏️ MOVE-600 Create Vehicle` has real UI; the other ticket pages are copied Sub-contractor placeholders. | Studied read-only 10 Nov. **Rebuild plan sent; waiting for the user's go-ahead and three answers** (`FLEET_KNOWLEDGE.md` §5). |
+| 🚍 WLA: Operations – Fleet | `0wGJrFQ9M5p24utxxvlMY5` | Legacy. Only page `✏️ MOVE-600 Create Vehicle` has real UI; the other ticket pages are copied Sub-contractor placeholders. | Studied read-only 10 Nov. **26 Nov: COMPASS side-by-side page `12014:293731` + pattern components built; swap 61/71 (§0.1, `FLEET_KNOWLEDGE.md` §6).** |
 | 🧭 COMPASS DS 2.0 | `gbSCJ7q9FcMZsZ6d5dbrRN` | Library | Read-only reference. |
 | 💎 ATOM – Business Component | `ZpEYnJ4POb86CDMAM3BWCG` | Library | Read-only reference. |
 | 🔥🛞 Integral (mobile DS) | `sTpe9MCcI0HQJMmzJnXKRl` | Library | Read-only reference. |
@@ -166,10 +193,10 @@ Node ids go stale when people move or delete frames. **Resolve the user's link a
 | **HR Claims (web)** | MOVE-4021 | `CLAIMS_KNOWLEDGE.md` (**§6 = current file layout + fast path**), `CLAUDE_SESSION_CONTEXT.md` §9 | Claim file + `src/components/hrclaims/` | 10 Nov: empty-state comment solved, Remarks / Others ticket edits applied in Figma and code. Open: submit-success frame, disabled + tooltip example, highlight-active (ask first; the user removed some by hand). **Different module from PD Claims, never mix them.** |
 | **HR Leave (web)** | MOVE-3410 | `CLAUDE_SESSION_CONTEXT.md`, `src/components/leave/WhatsNew.tsx` | Code + Leave file | Maintained by the nightly routine (see §3.3 problem). |
 | Driver app Leave / Claims / Profile | MOVE-4113 | `DRIVER_LEAVE_KNOWLEDGE.md`, `CLAIMS_KNOWLEDGE.md` | Mobile Apps Design | Built. |
-| Route Point Manager (web, Operations) | MOVE-131 | `ROUTE_POINT_MANAGER_KNOWLEDGE.md` | Figma `qXIP07mlgJiPFHHmfeONIv`, page `🧭 Route Point Manager — COMPASS side by side` | 16 Nov: all flows rebuilt side by side (old left, COMPASS right). Open: Change History search / date, listing linked-routes sub-table. |
+| Route Point Manager (web, Operations) | MOVE-131 | `ROUTE_POINT_MANAGER_KNOWLEDGE.md` | Figma `qXIP07mlgJiPFHHmfeONIv`, page `🧭 Route Point Manager — COMPASS side by side` | 16 Nov: all flows rebuilt side by side (old left, COMPASS right). 26 Nov: pattern components section `14729:263082` (KB §2.5); worksheet swapped to instances (KB §2.6). Open: Change History search / date, listing linked-routes sub-table. |
 | Passenger app Bus Booking | MOVE-1963 (4569/4581/4582) | `BUS_BOOKING_KNOWLEDGE.md` | Mobile Apps Design `8763:16472` | Round 3 done 10 Nov (🟢 frames). 12 Nov: stepper V3 rolled out; the ticket check found gaps (3.1 price format, missing toasters, copy), which were reported and are waiting on the user (KB round 8). Open: add-ons ticket conflict, Refund Policy + offline banner not designed. |
 | Live Tracking 2.0 | MOVE-3676 (FMS MOVE-1685) | `LIVE_TRACKING_KNOWLEDGE.md` | Live Tracking file + `src/components/livetracking/` | Code done; Figma COMPASS conversion pending. |
-| **Fleet** | MOVE-125 (+ CR MOVE-2543) | `FLEET_KNOWLEDGE.md` | Fleet file | Plan only. Old Figma predates MOVE-797 (listing) and MOVE-2554 (one-page form). |
+| **Fleet** | MOVE-125 (+ CR MOVE-2543) | `FLEET_KNOWLEDGE.md` | Fleet file | 26 Nov: COMPASS side-by-side page `12014:293731`, phases 1–3 done (Listing, Details, Create, Update, Fleet Status, Change History; KB §6–§6.2); pattern components section `12022:591644` built (KB §6.3); swap of NEW frames to instances 61 / 71 done; 10 section-5 frames left (KB §6.3 lists ids and the stored routines). Old Figma predates MOVE-797 (listing) and MOVE-2554 (one-page form). |
 | Roster | MOVE-3608 | `CLAUDE.md` Roster section | Code: `Roster4Page.tsx` is the PRD one | Stable. |
 
 ---
@@ -224,10 +251,7 @@ The user asked to re-check every screen against the tickets. Details are in `PER
 
 ### 7.2 Other modules
 
-- **Fleet:** waiting for the go-ahead plus the answers to:
-  1. Are the COMPASS / ATOM libraries enabled in the Fleet file?
-  2. Highlight cards or quick-filter counts?
-  3. Which flow comes first?
+- **Fleet:** rebuild in progress since 26 Nov; remaining swap + open PM questions in §0.1 and `FLEET_KNOWLEDGE.md` §6.3.
 - **Live Tracking:** COMPASS conversion of section `39646:74664` not started.
 - **AM:** PM questions on MOVE-4458 and MOVE-4451 (`CHANGELOG.md` Open items).
 - **Nightly routine:** no Jira connector (§3.3).

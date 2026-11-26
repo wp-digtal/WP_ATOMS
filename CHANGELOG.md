@@ -12,6 +12,48 @@ minor).
 
 ---
 
+## 26 Nov 2026 — Fleet: pattern components section (swap in progress)
+
+- New section `🧩 Fleet Pattern Components` with 14 components / sets (tables, containers, drawer, form sections, vehicle form, permit block, modal, building blocks), COMPASS variables bound in the hand-built parts. Details in `FLEET_KNOWLEDGE.md` §6.3.
+- Why: user approval ("Lanjut pattern"), same approach as Route Point Manager, so Fleet changes are made once in a component.
+- Swap of NEW frames to instances: 61 of 71 done (sections 1–4 and 6 complete; section 5 has 10 frames left, listed in KB §6.3). Stopped when the bridge got stuck on a long script. Templates at x −3000 stay plain.
+- Imports still failing: COMPASS Empty / Image (hung); Form Item, Tag / Basic, Pagination not retried (a hung import blocks later imports).
+
+## 26 Nov 2026 — Fleet: COMPASS side-by-side, phase 3 (Update, Fleet Status, Change History)
+
+- Sections 4 Update (11 NEW frames, 14 OLD clones), 5 Fleet Status (19 NEW, 25 OLD) and 6 Change History (1 NEW) on page `🧭 Fleet — COMPASS side by side`. Details in `FLEET_KNOWLEDGE.md` §6.2.
+- Why: user go-ahead for phase 3. NEW follows MOVE-601 / 2554 (edit uses the one-page form), MOVE-602 / 603 / 604 / 670 (status actions from the drawer Actions menu with reason modals and permission states), MOVE-790 / 792 (auto status from expiry fields) and MOVE-649 / 1700 (change history).
+- Judgment calls: re-approval after editing an Approved vehicle is drawn as an open question in the confirm modal; Deactivate gets a reason field like Suspend; tooltip, reason modal, modal and toast hand-built (library imports hung).
+- Open items: re-approval rule, Deactivate / Unsuspend reason rules, auto-suspend triggers, Change History placement.
+
+## 26 Nov 2026 — Fleet: COMPASS side-by-side, phase 2 (Create)
+
+- Section 3 · Create on page `🧭 Fleet — COMPASS side by side`: 9 rows, 19 NEW frames, 19 OLD clones. Details in `FLEET_KNOWLEDGE.md` §6.1.
+- Why: user go-ahead for phase 2. NEW follows MOVE-2554 (one-page form with quick-access buttons), MOVE-780–783 (new fields), MOVE-828 (multiple Fleet Owners) and MOVE-978 (in-flow sub-con driver).
+- Judgment calls: PM questions still open, so defaults are flagged in an orange note (title = Licence Plate, Vehicle Type kept, 6 highlight cards). The COMPASS form-item import hung, so the AntD form-item set already in the file was used (not COMPASS-keyed); modal and toast hand-built.
+- Open items: required-field list, in-flow driver fields, modal / toast copy, sticky quick-access row.
+
+## 26 Nov 2026 — Fleet: COMPASS side-by-side page, phase 1 (Listing, Details)
+
+- New page `🧭 Fleet — COMPASS side by side` in the Fleet file with section 1 Listing (8 NEW frames, 10 OLD clones) and section 2 Details (3 NEW drawer states, 3 OLD clones). Details in `FLEET_KNOWLEDGE.md` §6.
+- Why: user request to rebuild Fleet like Route Point Manager; NEW follows the latest tickets (MOVE-605/606/607/789/797), with "Old design vs ticket" notes per row. Jira was unreachable, so the KB ticket summary was the source.
+- Judgment calls: table scrolls horizontally with the Licence Plate column frozen (MOVE-797 columns don't fit 1156); 6 highlight cards built from the BusCom-HeaderWrapper card frames; pagination, empty state and drawer cells hand-built because COMPASS / ATOM imports hung.
+- Open items: filter tags row, date picker open state, drawer Actions per status, own vs sub-con sections; PM questions on the drawer title and Vehicle Type (KB §6).
+
+## 26 Nov 2026 — Route Point Manager: worksheet frames use the pattern components
+
+- All 31 frames in `Updated` `14724:113616` now use instances of the RPM pattern components (toolbar, tables, search card, drawer, form, modal), with each frame's data kept as overrides. Details in `ROUTE_POINT_MANAGER_KNOWLEDGE.md` §2.6.
+- Why: user request after the components section was built, so future changes are made once in the component.
+- Side effects: the component fixes now show in the worksheet: drawer header width, Delete above the title, modal title clear of the ×.
+- Open item: `241397` and the pages behind the drawers still use the AM `Leave/Filter` bar; Change History still has the hidden "Select account" leftover.
+
+## 26 Nov 2026 — Route Point Manager: pattern components section
+
+- New section `🧩 RPM Pattern Components` (`14729:263082`) below the worksheet: 11 components / sets (tables, search card, toolbar, details drawer, point form, modal, plus nested building blocks). Details in `ROUTE_POINT_MANAGER_KNOWLEDGE.md` §2.5.
+- Why: the user asked to turn repeated COMPASS patterns into components with variants, because RPM requirements change often and edits should be made once.
+- Judgment calls: only the states the worksheet shows became variants; data differences stay overrides. Inside the components only, hidden AM leftovers were removed and three layout bugs fixed (drawer header width 405 → 620, Actions menu hidden under the title, modal title under the ×).
+- Open item: swap the worksheet frames to instances after the user's review; worksheet findings listed in the KB (old AM filter bar on 2 frames, Change History leftover + pager mismatch, black modal links).
+
 ## 26 Nov 2026 — Payroll edit: Item fields dropdown → text input
 
 - Allowances and Other Deductions Item fields on edit frames 3.1 (×2) and 3.2 are now text inputs, with state and values kept.
