@@ -12,6 +12,24 @@ minor).
 
 ---
 
+## 30 Nov 2026 — ATOM Business Component: round 3 (Detail Header Content, Table Filter with Buttons 2.0)
+
+- `Library=Old` / `Library=COMPASS` variants for both; their local parts switched to `Library=COMPASS`, overrides (incl. text colours) re-applied; HeaderWrapper Create variant now uses Detail Header Content COMPASS. Old variants untouched. Why: user request (2 more components).
+- Open items: Filter Bar 3.0 and the ⚠️ zones; pending parts of round 2.
+
+## 30 Nov 2026 — ATOM Business Component: round 2 (Group Content Cell, HeaderWrapper, Table Filter Dropdown 2.0, Sales/Row Content)
+
+- `Library=Old` / `Library=COMPASS` variants added to HeaderWrapper, Table Filter Dropdown 2.0 and Sales/Row Content; Group Content Cell now nests Content Cell COMPASS. Old variants untouched. Why: user request (4 components), method in `ATOM_BC_SAFE_MIGRATION.md`.
+- Fixed a defect in the earlier `BusCom-Header Text` COMPASS variants (missing visibility bindings).
+- Open items: icons, Breadcrumb Link / Separator, Form Labels, remote Group Content Cell / Schedule Item 2.0 and BusCom-Detail Header Content; ⚠️ zones. See audit 'Round 2'.
+
+## 30 Nov 2026 — ATOM Business Component: safe migration method (doc only)
+
+- New `ATOM_BC_SAFE_MIGRATION.md`: rules to move business components to COMPASS without breaking screens (keep `Library=Old`, add `Library=COMPASS`, bottom-up order, detect by key, restore point per batch).
+- Why: user request; naming decision `Library=Old/COMPASS` (consistent with the 13 Atomic components already done).
+- Same day, Figma: Content Cell `240:14314` got `Library=Old` / `Library=COMPASS` variants (Old untouched; hidden old Text detached in COMPASS). Restore point "Before ATOM BC composite migration to COMPASS (30 Nov 2026)".
+- Open items: Group Content Cell link, then every composite in the 🟡 / ⚠️ zones.
+
 ## 26 Nov 2026 — Fleet: pattern components section (swap in progress)
 
 - New section `🧩 Fleet Pattern Components` with 14 components / sets (tables, containers, drawer, form sections, vehicle form, permit block, modal, building blocks), COMPASS variables bound in the hand-built parts. Details in `FLEET_KNOWLEDGE.md` §6.3.

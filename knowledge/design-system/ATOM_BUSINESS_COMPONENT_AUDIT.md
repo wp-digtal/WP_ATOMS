@@ -179,3 +179,37 @@ Custom Component is hand-built and has nothing to swap.
 **Open:** Group Content Cell still uses the local Content Cell from the 🟡 zone. Convert Content Cell next, then set it to `Library=COMPASS` here.
 
 The info boxes in this section are now green ("✅ Library=COMPASS variant added"). Each box sits next to its set, and the section has been re-flowed.
+
+## Content Cell `240:14314` → Library=COMPASS (30 Nov 2026)
+
+Restore point: "Before ATOM BC composite migration to COMPASS (30 Nov 2026)". Section `443:73987` (🟡 Mixed · Atomic).
+- 8 existing variants renamed `…, Library=Old` (content untouched); 8 clones `…, Library=COMPASS` placed as the lower half of the set (same grid, shifted 300 px). Set resized to 903×578. Screenshot-checked: both halves look identical.
+- **Only real old DS part:** 2 *hidden* `Text` instances ("1 month ago", "Item expired…") in the Line=3 Text / Empty / Status variants (`Sub-body content wrapper`), no property bound. Detached to plain text in the COMPASS variants (rule 8 in `ATOM_BC_SAFE_MIGRATION.md`). Label / Value are plain text nodes bound to the `Label` / `Value` props: nothing to swap.
+- Icons (`QuestionCircleOutlined` `be46587c…`, `SyncOutlined` `c569c029…`) and `Tag / Status` were **already COMPASS keys**; the first check wrongly flagged icons because it only compared with the cached `compassSets`. COMPASS icon keys are now cached in `figma.root` plugin data `compassIcons` (ids `227:11497`, `240:10345`). **Lesson: build the COMPASS key list from the COMPASS file itself (`importComponentByKeyAsync` + key) before classifying.**
+- Info box `447:74030` turned green. Next: Group Content Cell `Library=COMPASS` should nest Content Cell `Library=COMPASS`, then the composites (HeaderWrapper, Table Filter Dropdown 2.0, Sales/Row Content, then the ⚠️ zones).
+
+## Round 2 (30 Nov 2026): Group Content Cell link + 3 composites
+
+All with `Library=Old` (untouched) / `Library=COMPASS` (new, lower half of each set, same grid shifted down; set resized). Screenshot-checked Old vs COMPASS.
+
+| Component | Id | Done | Still pending |
+|---|---|---|---|
+| Group Content Cell | `240:14278` | COMPASS variants now nest Content Cell `Library=COMPASS` (11 instances) | — |
+| BusCom-HeaderWrapper | `143:5467` (COMPASS variants `484:40871`, `484:40902`, `484:40905`, `484:40914`, `484:40943`) | Breadcrumb, Title, Button → COMPASS in all 5; local Header Text + Details Action Button → `Library=COMPASS` | ArrowLeft / Home icons, Breadcrumb Link + Separator, `Breadcrumbs` (715466d3), `RT-*` template parts, BusCom-Detail Header Content (not migrated yet) |
+| Table Filter Dropdown 2.0 | `44:15720` (COMPASS `485:42216`, `485:42223`, `485:42254`) | Button, Tag / Basic, old Form Item / Vertical → COMPASS | Form Label Vertical / Horizontal, Table Filter Group + Header, Activity Table DatePicker |
+| Sales/Row Content | `240:14372` (COMPASS `487:55898` … `487:56716`, 10) | 208 old `Text` detached; Title Detail Pages, Detail Drawer Status, Group Content Cell, Content Cell → `Library=COMPASS` | remote Group Content Cell ×9, Content Cell ×1, Schedule Item 2.0 ×2 |
+
+**Defect found and fixed in earlier work:** `BusCom-Header Text` (`1:5560`) COMPASS variants had lost the visibility bindings (`Avatar`, `Sub-header`, `First/Second Status`, `Show Status`, `Expired Credentials`), so an instance with Avatar=false still showed the avatar and website line. Bindings copied from the Old twin (15 nodes).
+
+**Gotchas hit this round** (details in `ATOM_BC_SAFE_MIGRATION.md`): switching `Library` on a local instance resets the overrides of its nested instances (Sales/Row Content lost all sample data); a library import stuck after one call timed out and blocked later imports until the plugin reconnected.
+
+## Round 3 (30 Nov 2026): BusCom-Detail Header Content + Table Filter with Buttons 2.0
+
+| Component | Id | COMPASS variants | Done |
+|---|---|---|---|
+| BusCom-Detail Header Content | `1:5587` | `487:70693`, `487:70696` | Header Text ×2 and Details Button 2.0 ×2 → `Library=COMPASS`; overrides restored (15 red-Delete fills) |
+| Table Filter with Buttons 2.0 | `44:15777` | `487:71537`, `487:71540`, `487:71542`, `487:71545` | Table Header Buttons ×4 and Table Filter Dropdown 2.0 ×2 → `Library=COMPASS` |
+
+- Both were pure "local BC" composites, so the whole job was `setProperties({Library:'COMPASS'})` + restore; no imports.
+- BusCom-HeaderWrapper Create variant `484:40902` now points to Detail Header Content `Library=COMPASS` (HeaderWrapper pending list shrank to icons, Breadcrumb Link/Separator, Breadcrumbs, RT-*).
+- Filter Bar 3.0 `21:9490` is next: it nests Table Filter with Buttons 2.0 and Table Filter with Buttons/Icons Only… (local, ids `b6864cc5`, not yet migrated) plus old remote Date Selector, Input, Select Menu, Button.
