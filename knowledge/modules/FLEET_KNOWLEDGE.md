@@ -183,7 +183,7 @@ User: "Lanjut tahap 3". Same rules (NEW above, untouched OLD clones below, "Old 
 
 **Open questions (in addition to §6 / §6.1):** does editing an Approved vehicle (e.g. Chassis Number) need re-approval (4.4); is a reason required for Deactivate and optional for Unsuspend; which expiry fields auto-suspend and what is the "expiring" window (MOVE-790 / 792); is Change History a page or a drawer tab, and does it list System changes.
 
-### 6.3 Pattern components (26 Nov 2026) — swap 61 of 71 frames done
+### 6.3 Pattern components (26 Nov 2026) — swap done 30 Nov (all NEW frames)
 
 User: "Lanjut pattern". Restore point: "Before Fleet pattern components section (26 Nov 2026)". Section `🧩 Fleet Pattern Components` `12022:591644` (y 114000), sub-sections: Building blocks `12022:591645`, Tables `12022:591646`, Containers `12022:591647`, Drawers `12022:591648`, Forms `12022:591649`, Modals & Feedback `12022:591650`. No helper text on canvas; component sets use layoutMode NONE; raw fills / strokes / text colours and radius 8 / 6 in hand-built parts are bound to COMPASS variables (186 paints, 34 radii; the link blue is not bound: colorPrimaryText did not resolve by id here).
 
@@ -213,3 +213,11 @@ User: "Lanjut pattern". Restore point: "Before Fleet pattern components section 
 - Screenshot-checked after the swap: listing default `12015:304926`, drawer `12018:336651`, sub-con form `12020:352569` (Fleet Owner tags, plate, driver carried). Sections 4–6 not screenshot-checked yet.
 - The create / edit templates at x −3000 stay plain templates (default answer, coordinator 26 Nov).
 - Fixes made during the swap: `Fleet/Quick-access Bar` variants were named `Property 1=…` (an "=" inside a frame name before `createComponentFromNode` breaks the variant parse); renamed to `Vehicle=…, Active=…`. `Fleet/Vehicle Table` scroll area changed to a clipped horizontal auto-layout so hidden rows shrink the table.
+
+### 6.4 Swap finished (30 Nov 2026)
+
+- `12021:406111` and `12021:408933` were already fully swapped on 26 Nov (one `Fleet/Vehicle Details Drawer` instance in `Overlay + Drawer`, no leftover frame).
+- The remaining 8 section-5 frames were swapped with the stored `fleetDrawerSwap` routine, at most two per call: `12021:410237`, `410634`, `411022`, `412342`, `12022:417736`, `418158`, `418582`, `421443`. Every frame kept its height.
+- Check: every 🟢 frame in sections 1–6 (8 + 3 + 19 + 11 + 20 + 1 = 62) holds `Fleet/…` instances and no plain drawer frame. Text check on 5 section-5 frames: header tags match the flow (Rejected / Approved / Deactivated / Suspended by expiry / Pending Approval with the own-vehicle tooltip) and toast messages are carried over.
+- Not done: a visual screenshot pass of sections 4–6 (the screenshot tool was not loaded in this session; the check was structural + text). The Rejected / Approve frames use the drawer variant `Record=Draft` with the status tag overridden; consider a `Record=Rejected` / `Pending Approval` variant if more screens need it.
+- Known gaps unchanged: AntD form items, text-only empty state, pager from COMPASS Buttons, ATOM status tags, link colour not bound.

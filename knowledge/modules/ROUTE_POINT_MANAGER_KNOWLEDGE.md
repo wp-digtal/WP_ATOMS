@@ -286,3 +286,102 @@ Only after that was the old node removed. Every frame kept its height and positi
 - The modal title clears the ×.
 
 **Next edit:** change the component, not the frame. Data stays as instance overrides.
+
+## 3. Ticket flow coverage (30 Nov 2026), done; open questions in 3.4
+
+Task: every flow in the RPM tickets must be in worksheet `Updated` `14724:113616` (file `qXIP07mlgJiPFHHmfeONIv`). Restore point before edits: "Before RPM ticket flow coverage (30 Nov 2026)" (version `2427514476855307636`).
+
+### 3.1 Ticket changes the earlier builds missed (read 30 Nov 2026)
+- **MOVE-1828 "Standardisation of ATOMS UI Pt. 1" (Done, 22 Apr 2026), section A.4 RPM:** search bar "Search Route Point"; remove column "Last Updated By"; rename the date column to "Last Updated"; drawer section "Route Point Details" → "Basic Information"; add Additional Information at the bottom (order: Last Updated On / By, then Created On / By); no "Delete Route Point" button at the bottom; buttons "Create" and "Save". B.2: no prompts in inputs on overlay / view / create / edit.
+- **MOVE-2295 "…Pt. 2" (Done):** "Return to Listing" action on all full details pages; breadcrumbs; side-nav order (RPM sits under Operations after Routes).
+- **UAT bugs with flow rules:** MOVE-2315 (drawer "See full details" → full page with Actions + Edit), MOVE-1333 (field labels per landmark type; Building shows Building Name and Additional Details), MOVE-1332 (empty-table copy "Please search or filter to view route points"), MOVE-1335 (listing keeps the last filter after edit), MOVE-1398 (save success message; no changes → back to listing, no error), MOVE-1321 (no address → full bus stop / taxi stand list, searchable), MOVE-1338 (changing stop / stand updates address and pin), MOVE-1381 / 1382 (Town cleared only when the new area excludes it), MOVE-2312 (manual Point Description is kept), MOVE-2868 (open: error toaster "Unable to create duplicate point" when saving unchanged coordinates again).
+- **Not defined yet, do not design:** MOVE-936 (error points), MOVE-2612 (Town → Nearest MRT Station). Both "To Define Tasks".
+- **Out of scope (Routes module):** MOVE-2548, MOVE-2611, MOVE-2869.
+- **MOVE-967** was marked "will not do" in a 17 Mar 2025 comment, then revived on 8 Apr and moved to Done on 10 May 2025, so the search-first landing page stays.
+- The old Figma pages hold states the tickets leave open: Linked Routes **modal** on the listing (`14015:175291`), full details page (`14039:400280`), edit confirm and success toast (`14016:135427`, `14032:70714`), delete success toast (`14035:99798`), "No bus stop found" negative case (`14168:457780`).
+
+### 3.2 Coverage matrix (worksheet `Updated` `14724:113616`)
+"Before" = state before this round; "Now" = the frame that covers it. `14724:` frames are older, `14740:` frames were added on 30 Nov; a short id keeps the prefix of the one before it.
+
+| Ticket | Flow / state | Before | Now |
+|---|---|---|---|
+| 967 | Search-first landing, empty prompt | covered | `14724:239930` (copy question) |
+| 967 | Landing, no result | covered | `14724:241276` |
+| 737 / 1828 | Columns, Last Updated, sort on every column | outdated | table component, all listing frames |
+| 737 | Default sort newest first | partial | all result frames reordered by date |
+| 737 | Manual sort | missing | `14740:232152` |
+| 737 | Keyword search: type, pick, result | covered | `14724:240051`, `240173`, `240294` |
+| 737 | Landmark multi-select | covered | `14724:240387`, `240509`, `240631` |
+| 737 | Linked Routes Yes / No | covered | `14724:240725`, `240847`, `240969` |
+| 737 | Combined search | covered | `14724:241062`, `241183` |
+| 737 | Filter popover | covered | `14724:241509`, `241618`, `241727` |
+| 737 | Date range: picker, result | missing | `14740:225666`, `228436` |
+| 737 | No result | covered | `14724:241397` |
+| 737 | Linked Routes count → sub-table | missing | `14740:230036` (modal, form to confirm) |
+| 737 / 735 | No create permission | missing | `14740:230552` |
+| 738 / 1828 | Drawer: Basic Information, Additional Information order, image field | outdated | drawer component; `14724:246193`, `246361` |
+| 738 / 1333 | Drawer per landmark type | partial (bus stop, building) | + `14740:236723` taxi, `237363` bus bay, `238003` roadside, `238643` others |
+| 738 / 2315 | "See full details" → full page with Actions + Edit | missing | link in drawer component; `14740:240670` |
+| 738 / 745 / 2295 | Full page, not in use, Actions → Delete; Return to Listing | missing | `14740:243255` |
+| 737 / 738 | View-only permission drawer | missing | `14740:233752` |
+| 735 | Empty form | missing | `14740:248193` |
+| 735 | Address autocomplete | missing | `14740:250147` |
+| 735 | Town shortlist | missing | `14740:252045` |
+| 735 | Landmark Type options | missing | `14740:253943` |
+| 735 | Others / Bus stop / Building | covered (header buttons overlapped) | `14724:246612`, `246711`, `246811` (fixed) |
+| 735 | Taxi stand / Bus bay / Roadside | missing | `14740:257775`, `259758`, `261731` |
+| 735 / 1321 | Bus stop name search | missing | `14740:255841` |
+| 735 | Roadside prefix, Additional Details options | missing | `14740:267426`, `269379` |
+| 735 | Image upload and remove | partial (button only) | `14740:271332` |
+| 735 | Image over 2 MB | missing | **not drawn**, no copy |
+| 735 | Missing required fields → field errors | missing | `14740:265569` (copy placeholder) |
+| 735 | Confirm → created, toast | covered | `14724:246912`, `247027` |
+| 735 | Duplicate within 5 m | covered | `14724:247196` |
+| 2868 | Save duplicate again → toast | missing | `14740:273204` |
+| 735 | Auto-fill from pin / stop selection, cancel | n/a | notes under `14740:255841`, `248193` |
+| 736 | Linked = 0, all editable | missing | `14740:273764` |
+| 736 | Linked bus stop / taxi stand lock | covered | `14724:249605` (note: taxi same) |
+| 736 | Linked building / bus bay / roadside / others | covered | `14724:249705` (note) |
+| 736 | Click locked map → message | missing | `14740:277681` |
+| 736 | Duplicate check on edit | missing | `14740:279900` |
+| 736 | Building → bus stop, none found | missing | `14740:275822` |
+| 736 | Save with incomplete data | covered | `14724:249806` |
+| 736 / 1398 | Confirm → saved + toast | missing | `14740:280020`, `280132` (copy to confirm) |
+| 736 / 1398 | No change, save failure, cancel | n/a / missing copy | note under `14740:280132` |
+| 745 | Not in use → confirm → deleted + toast | partial | `14724:250004`, `14740:280612` |
+| 745 | In use → unable, link to routes | covered | `14724:250186` (+ note: opens `230036`) |
+| 739 / 1828 | Table | covered | `14724:250429` |
+| 739 | Search previous / new input, date range | missing | toolbar in table component; `14740:290962`, `292552` |
+| 739 | Filters User / Edit type / Field edited, result | missing | `14740:294145`, `298062` |
+| 936, 2612 | Error points; Nearest MRT Station | not defined | **not drawn** |
+| 2548, 2611, 2869 | Routes module | out of scope | - |
+
+Worksheet now holds **67 frames** (31 before + 36 new). Layout: three columns (listing x 357; details + create x 7417; edit + delete + history x 14277), rows of at most four frames, a flow label per frame, red arrows only between neighbouring steps, blue "Notes" and orange "Needs confirmation" boxes under frames, and a summary box at x 19350. Section 21190 × 18345; the pattern section moved to y 18945. Overlap check: none. Restore points: "Before / After RPM ticket flow coverage (30 Nov 2026)" (`2427514476855307636` / `2427518367560971660`).
+
+### 3.3 Component and frame changes (supersedes details in 2.5)
+- `RPM/Route Point Table`: three columns, all sortable; default rows newest first.
+- `RPM/Details Drawer`: height 1760; "Basic Information"; "Point Image" row; Building Name + Additional Details; Additional Information starts with Last Updated; "See full details" link (text, no icon component). Bus stop mock data made consistent.
+- `RPM/Point Form`: new variants Create · Taxi stand / Bus bay / Roadside / Not selected; hidden "Map lock message" in the Edit · linked variants.
+- `RPM/Point Image Upload`: hidden "Uploaded file" card (hand-built).
+- `RPM/Modal`: new `Type=Linked routes`.
+- `RPM/Change History Table`: AM `Leave/Filter` replaced by Filter Bar 3.0 (date of change, search, filter); hidden tags row.
+- Frames: Create / Edit primary button was absolute and overlapped Cancel (fixed on 8 frames); two-level breadcrumbs on Create / Edit / History; "Search point description" → "Search Route Point" in the old filter bar behind drawers.
+- Hand-built (no component imported): full-page anchor nav, "See full details" / "See in Drawer" links, upload card, note boxes.
+
+### 3.4 Open questions (mirrored as orange notes in Figma)
+1. Landing copy: MOVE-967 "use the search bar of filters…" or MOVE-1332 "Please search or filter to view route points"?
+2. Delete on a point in use: disabled (MOVE-737 / 738) or "Unable to delete" modal (MOVE-745, drawn)?
+3. Linked Routes sub-table form: modal drawn from the old design; accordion or plain links also allowed. Route Status values?
+4. Date filter label: keep "Last Updated On" after the column rename?
+5. Error copy needed: required fields, image over 2 MB / wrong format, failed save.
+6. Edit confirm modal, success copy and landing page: from the old design, not in tickets. Keep?
+7. "Unable to create duplicate point" toast (MOVE-2868 is still Open): confirm. Multi-match list / map for duplicates?
+8. Change History: search placeholder; page vs drawer tab.
+9. Not designed until defined: MOVE-936, MOVE-2612. Side-nav order from MOVE-2295 not applied to the shared side bar.
+
+Known leftovers: `14724:241397` and the pages behind drawers still use the AM filter bar; modal links are black; drawer "Linked Routes (15)" shows three sample rows while the listing row says 12; date picker months are placeholders.
+
+### 3.5 Tool notes from this round
+- The official Figma MCP `get_screenshot` lagged behind live edits. For fresh images without changing the bridge's active file, call `figma_execute` with `fileKey`, return `exportAsync` + `base64Encode` plus about 100k characters of padding so the result is saved to a file, then decode it locally.
+- Removing a layer in a main component can shift instance overrides onto a newly added sibling; read the rows back after adding or removing layers.
+- Inside `new Function` helpers kept on `globalThis`, `figma.mixed` from an earlier call does not compare equal; test `typeof fontName === 'symbol'`.

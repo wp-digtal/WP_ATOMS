@@ -1,40 +1,107 @@
 # HANDOFF: everything a new AI agent (or person) needs to continue this work
 
-Last full update: **10 Nov 2026**. Latest session handover: **26 Nov 2026** (§0.1). Update this file at the end of every session in which something below changes: a module's status, a new Figma file, a rule from the user, an open question.
+Latest session handover: **30 Nov 2026** (§0.1, current). §5-§7 rows were last fully reviewed on 10 Nov 2026 and updated selectively since. Update this file at the end of every session in which something below changes: a module's status, a new Figma file, a rule from the user, an open question.
 
 The user said (10 Nov 2026): *"bangun hand off md … kalau nanti saya pindah AI tidak akan ada masalah yang terjadi … semuanya harus detail sangat detail untuk agent bisa memahami"*. This file is the single entry point. It summarises and points to the detailed docs; it does not replace them.
 
 ---
 
-## 0.1 Latest session handover (26 Nov 2026) — read before anything else
+## 0.1 Latest session handover (30 Nov 2026) — read before anything else
 
-**State of the repo:** all doc changes from this session are **committed locally** in `/Users/chandra/WP DS/WP_ATOMS` (commit "RPM + Fleet pattern components…") but **NOT pushed**: `git push` returned 403 (GitHub account `sandmanzz` has no write access to `wp-digtal/WP_ATOMS`). Push to both branches once access is granted. Files touched: `CHANGELOG.md`, `HANDOFF.md`, `COMPONENT_MAP.md` + `component-map.json` (rows W28 RPM, W29 Fleet), `ROUTE_POINT_MANAGER_KNOWLEDGE.md` §2.5–2.6, `FLEET_KNOWLEDGE.md` §6–6.3, `LESSONS_LEARNED.md`. Checker passes.
+This section is the current state. Older sections below are background; where they disagree, this section wins.
 
-**Who / language:** this session's user wrote in English first, then Indonesian; reply in Bahasa Indonesia. Role asked: head of design + design ops engineer.
+### A. Start here
 
-**Tools this session:**
-- Figma via `figma-console` MCP in **Local Mode** (several files connected at once). Use `figma_execute` with `fileKey` to work in a file without switching the active target. Files connected: RPM, PD, Payroll, COMPASS library, ATOM BC library, Fleet.
-- **Jira is NOT reachable** for this account (cloud id `e42e860c…` not granted, and the Atlassian connector is on the deprecated V1 endpoint). Fleet ticket content came from `FLEET_KNOWLEDGE.md` (10 Nov summary); every Fleet row note says so. Re-check the tickets once Jira works.
+1. Reply to the user in **Bahasa Indonesia**. Repo docs and Figma notes in English.
+2. Read `CLAUDE.md`, then `knowledge/process/LESSONS_LEARNED.md`, then the KB of the work you pick (table in B).
+3. **Nothing from today's work is committed** (see F). Do not discard the working tree.
+4. Connect Figma (D) before editing, and save a restore point first.
 
-**Route Point Manager — DONE**
-- Pattern components section `🧩 RPM Pattern Components` `14729:263082` (11 components, KB §2.5).
-- Worksheet `Updated` `14724:113616`: all 31 frames swapped to the components (KB §2.6). Restore points: "Before RPM pattern components section (26 Nov 2026)", "Before RPM worksheet swap to pattern components (26 Nov 2026)".
-- Worksheet findings still open (KB §2.5): old AM filter bar on `241397` and on pages behind drawers; Change History hidden AM leftover + pager "6 of 6" showing 2 pages; black links in modals.
+### B. Work in flight
 
-**Fleet — IN PROGRESS** (file `0wGJrFQ9M5p24utxxvlMY5`, page `🧭 Fleet — COMPASS side by side` `12014:293731`)
-- User decisions: NEW follows the latest tickets, with an "Old design vs ticket" note per row and the OLD clone directly below; cover ALL tickets (NEW-only where no old frame).
-- Built: sections 1 Listing, 2 Details, 3 Create, 4 Update, 5 Fleet Status, 6 Change History (KB §6–6.2); pattern components `🧩 Fleet Pattern Components` `12022:591644`, 14 components (KB §6.3, COMPONENT_MAP W29).
-- **Next step:** swap is 61/71. **10 frames left in section 5**: `12021:406111`, `12021:408933` (check first — half-swap possible: old drawer + new instance both inside `Overlay + Drawer`), `12021:410237`, `410634`, `411022`, `412342`, `12022:417736`, `418158`, `418582`, `421443`. The Fleet plugin hung; the user must close and reopen the Desktop Bridge plugin in the Fleet file first. Stored routines in the file's root plugin data: `fleetDrawerSwap` (≤2 drawer frames per call) and `fleetFormSwap` (1 form frame per call) — usage in KB §6.3. Then screenshot-check sections 4, 5, 6.
-- Known gaps (imports hang in this file; one hung import blocks all later imports): AntD form items instead of COMPASS, text-only empty state, pager built from COMPASS Buttons, ATOM status tags, link colour not bound.
-- Defaults used pending PM answers (orange notes on each section): drawer/page title = Licence Plate; Vehicle Type kept; 6 highlight cards; templates at x −3000 left as plain templates.
-- **Open PM questions:** required fields (MOVE-665); minimum fields for in-flow sub-con driver (MOVE-978); modal/toast copy; sticky quick-access bar; re-approval after editing an Approved vehicle; reason for Deactivate / Unsuspend; which expiry fields auto-suspend and the "expiring" threshold; Change History page vs drawer tab and System entries; drawer title; Vehicle Type; 6 highlight cards.
+| # | Work | State on 30 Nov | Next step | Waiting on | Details |
+|---|---|---|---|---|---|
+| 1 | **ATOM Business Component → COMPASS** (file `ZpEYnJ4POb86CDMAM3BWCG`) | Built: all 32 component sets have `Library=Old\|COMPASS`. **Not published** (25 CHANGED, 8 UNPUBLISHED) | User publishes; then verify from the Sub-con file | User publishes manually; answers C1 | `ATOM_BUSINESS_COMPONENT_AUDIT.md` Round 5, `ATOM_BC_SAFE_MIGRATION.md` |
+| 2 | **Sub-contractor Driver** (file `9gotNmv8gyNrMbzabQYWjV`, MOVE-127) | Steps 1-3 done: consolidated page, 125 screens. Step 4 (new-component copy) **not started** | After publish: verify, then a 3-screen pilot, user review, then all screens | Publish (row 1); answers C2 | `SUBCON_DRIVER_KNOWLEDGE.md` |
+| 3 | **Route Point Manager** flow coverage (file `qXIP07mlgJiPFHHmfeONIv`, MOVE-131) | Done: worksheet `Updated` `14724:113616` has 67 screens (36 new) | Apply the answers to C3 and the leftovers | Answers C3 (shown to the user 30 Nov, no reply yet) | `ROUTE_POINT_MANAGER_KNOWLEDGE.md` §3 |
+| 4 | **Fleet** COMPASS rebuild (file `0wGJrFQ9M5p24utxxvlMY5`) | 30 Nov: **swap finished**, all 62 NEW frames use the 14 `Fleet/…` components | Visual screenshot pass of sections 4–6; then apply PM answers | PM answers C4 | `FLEET_KNOWLEDGE.md` §6–6.4 |
 
-**30 Nov 2026 — review-only session (no Figma or code changes).** The user asked "what is missing / not done yet". Checked: local branch still **1 commit ahead** of `origin/claude/magical-hamilton-RrDQJ` (b72dad60 not pushed); checker OK; `node_modules` absent locally, so `npx tsc --noEmit` can't run until `npm install`. Doc drift found, not fixed yet: `CLAUDE.md` / §3.1 still name `mcp__Figma_Southleft__*` + Cloud Mode, but the 26 Nov session used `figma-console` in Local Mode; the Playwright path `/opt/pw-browsers/chromium` is the old cloud path (this Mac has none); §6 status board "Last full update 10 Nov". Gaps reported to the user: Fleet swap 10 frames + screenshot check of sections 4–6, RPM worksheet findings (KB §2.5), PD audit #2 #3 #6 #8 #11 #12 #13, Live Tracking COMPASS conversion not started, nightly Leave routine without Jira connector, Jira access, all PM questions. Waiting for the user to pick what to do next.
-- **Git auth on this Mac (30 Nov, resolved):** push as GitHub account **sandmanz26** (roy.technubi@gmail.com) over SSH: host alias `github-sandmanz` in `~/.ssh/config`, key `~/.ssh/id_ed25519_sandmanz` (has a passphrase; load once per boot with `ssh-add --apple-use-keychain ~/.ssh/id_ed25519_sandmanz`). Remote `origin` is now `git@github-sandmanz:wp-digtal/WP_ATOMS.git`. Do NOT use `mrsandmanzz` (key `id_ed25519_bluesilo`) or HTTPS user `sandmanzz` (id 21254367, no write access, 403). Check with `ssh -T git@github-sandmanz` → `Hi sandmanz26!`.
+Older backlog, untouched today: PD audit #2 #3 #6 #8 #11 #12 #13 (§7.1), Live Tracking COMPASS conversion, nightly Leave routine without a Jira connector (§3.3).
 
-**30 Nov 2026 — NEW TASK (not started, waiting for bridge): ATOM Business Component migration to COMPASS.** File `ZpEYnJ4POb86CDMAM3BWCG`. The user wants: (1) mark which components still mix the old ATOM DS; (2) for every such component add versioned variants so nothing breaks, e.g. `Pop Up A - Old Version`, `Pop Up B - Old Version`, `Pop Up A - New Version`, `Pop Up B - New Version` (New = COMPASS-based); (3) write the safe migration method into a `.md`. Context: ATOM_BUSINESS_COMPONENT_AUDIT.md already did this for the Atomic zone `443:73989` with a `Library=Old|COMPASS` property (24–25 Nov), plus info boxes and zones; **Naming decided: keep `Library=Old|COMPASS`.** Method written in `ATOM_BC_SAFE_MIGRATION.md`. Figma bridge was NOT connected on 30 Nov (figma_diagnose: plugin not connected, port 9223); user must open the Desktop Bridge plugin in the ATOM BC file. Restore point required before edits. **Progress 30 Nov:** bridge connected (stale servers killed), restore point "Before ATOM BC composite migration to COMPASS (30 Nov 2026)" saved, **Content Cell `240:14314` done** (Library=Old/COMPASS, audit section 'Content Cell'). **Round 2 done (user asked for 4 components):** Group Content Cell link, HeaderWrapper `143:5467`, Table Filter Dropdown 2.0 `44:15720`, Sales/Row Content `240:14372` (details + pending parts in the audit 'Round 2' table; reusable routines `atomSwapLib` / `atomRestoreLib2` in root plugin data, see `ATOM_BC_SAFE_MIGRATION.md`). **Next:** BusCom-Detail Header Content, the pending parts (icons, Breadcrumb Link/Separator, Form Labels, remote Group Content Cell…), then ⚠️ zones `443:73990`–`73992`. **Round 3 done:** BusCom-Detail Header Content `1:5587`, Table Filter with Buttons 2.0 `44:15777` (audit 'Round 3'). Next in order: Filter Bar 3.0 `21:9490` (needs `b6864cc5` first). **Round 4 done:** GPS Tracking `136:5461` (icons pending an import; audit 'Round 4' has keys and candidates for next). Bridge is locked to the ATOM BC file; COMPASS file also connected (use `fileKey`).
+#### B1. ATOM Business Component: what a new agent must know
+- User's goal: business components built from COMPASS, old build kept so nothing breaks. Naming decided: property `Library` = `Old` / `COMPASS`. Old variant content is never edited and stays the default.
+- Today (round 5): every remaining component done; info boxes and page layout updated; confirmation frame `497:110771`. Restore points "Before ATOM BC migration round 5 (30 Nov 2026)" and "After …".
+- Some COMPASS variants still hold old parts (no equivalent, or waiting for C1).
+- Technical pending, needs a fresh plugin session with the import done first: Anchor (Frontend Only App), CarOutlined ×1 (Content Detail Pages), Button Close ×1 + ExpandAlt ×1 (Drawers Template), Slot / Icon ×4 (GPS Tracking/Map).
+- Verified at top level only; parts nested inside library components were not checked. Compared by screenshot, not pixel by pixel.
+- **Publishing:** the user does it manually (30 Nov). The agent did not publish and must not without a fresh yes. Advice given: publish the 5 new sets (Frontend Only App, Detail Pages Template - Old, Drawers Template, GPS Tracking/Map, GPS Tracking/Bottom Panel); the 3 never-published duplicates (Tab/Tab Item `424:16514`, Tab/Tab Group `424:16506`, Table Filter Dropdown 2.0 `424:16538`) may stay unticked.
 
-**Standing rule from this user (26 Nov 2026):** always write notes — every decision, state and next step goes into the repo docs in the same turn, so another agent can take over at any moment.
+#### B2. Sub-contractor Driver: exact next steps
+User's task: (1) new page, (2) collect all screens, (3) recap all flows using the Jira tickets, ignoring duplicate flows, (4) duplicate everything and rebuild the copy with **COMPASS + ATOM Business Component (new, not old)**; ask the user about anything unclear or missing.
+1. Done: page `12546:1325923` "🗂️ SCD — All Flows (Consolidated)", sections A-H, overview `12547:1420897`, questions `12547:1420916`. Only sections A and C were screenshot-checked. Source pages untouched. Restore point "Before consolidated flow page (30 Nov 2026)".
+2. Libraries ATOM BC and COMPASS are enabled in the file; import works (about 13 s).
+3. After the user publishes: import `ab0c3af22788905d1feb217fabc8fba61620ffff` (BusCom-HeaderWrapper) and check it has a `Library` property.
+4. Pilot: duplicate 3 screens (listing, create form, detail drawer), detach the legacy screen instance (`SCD-Page Wireframes` / `SDC-Page Wireframes`), swap parts per KB §6, screenshot, get the user's approval before doing the rest.
+5. Migration routines (`atomMigrate2` etc.) and the `compassExtra` id cache live in the **ATOM BC file's** root plugin data; ids are file-local, so copy the code and re-import by key in the Sub-con file.
+
+### C. Questions waiting for the user / PM
+
+**C1. ATOM BC** (also on frame `497:110771`)
+1. Old table parts (cells, headers, dropdown trigger) in Content Detail Pages and Feedback: COMPASS Table, or keep?
+2. Parts without equivalent (Driver Card, Schedule Item 2.0, Trip Form, Section Anchor, `RT-*`, Table Filter Group): keep or rebuild?
+3. Date menu with presets (6 Date Selector variants): build a COMPASS business component?
+4. Inspection Item: segmented Yes/No "Switch" → COMPASS Segmented, Document Upload → Upload (both change the look)?
+5. Filter Bar 3.0: accept the hand-built Date Selector, or add a horizontal variant?
+6. Two masters named "Table Filter Dropdown 2.0": merge or rename?
+7. "Detail Pages Template - Old": still needed?
+
+**C2. Sub-contractor Driver**
+1. The four "(on update | Ignore it)" pages were excluded but hold more screens (Create 82 vs 71, Listing 50 vs 27, Edit 21 vs 12, Status 63 vs 29). Ignore for good, or is it the newer design?
+2. No design for Change History (MOVE-648 / 1701) or licence image upload (MOVE-1016): design them?
+3. Duplicate-mobile copy is old; use the MOVE-2571 copy?
+4. Side navbar / menu, listing table and form layout have no business component: rebuild with COMPASS or keep?
+5. Drawer sample data shows "Suspended On / By" on an Active driver: fix in the new version?
+6. MOVE-4464 / 4467 have empty descriptions: include?
+
+**C3. Route Point Manager** (orange notes in Figma, KB §3.4)
+1. Landing copy: MOVE-967 text (drawn) or MOVE-1332 "Please search or filter to view route points"?
+2. Delete on a point in use: disabled button (737 / 738) or "Unable to delete" modal (745, drawn)?
+3. Linked Routes as modal (drawn), accordion or links? Route Status values?
+4. Keep date filter label "Last Updated On" after the column rename?
+5. Copy needed: required fields, image over 2 MB / wrong format, failed save.
+6. Edit confirm modal, success copy and landing page come from the old design: keep?
+7. "Unable to create duplicate point" toast (MOVE-2868 still Open): confirm; multi-duplicate list / map?
+8. Change History: search placeholder; page or drawer tab?
+- Not designed until defined: MOVE-936, MOVE-2612; side-nav order from MOVE-2295 not applied. Leftovers: old AM filter bar on `241397` and behind drawers, black modal links, "Linked Routes (15)" vs 12 in the listing, placeholder date-picker months.
+
+**C4. Fleet:** required fields (MOVE-665); minimum fields for in-flow sub-con driver (MOVE-978); modal / toast copy; sticky quick-access bar; re-approval after editing an Approved vehicle; reason for Deactivate / Unsuspend; which expiry fields auto-suspend and the "expiring" threshold; Change History page vs drawer tab and System entries; drawer title; Vehicle Type; 6 highlight cards.
+
+### D. Tools on this Mac (30 Nov)
+
+- **Figma:** `figma-console` MCP, **Local Mode**, several files at once. The user opens the Desktop Bridge plugin in each file; check with `figma_list_open_files`. `figma_execute` takes `fileKey`; screenshots use the **active** file, so `figma_navigate` with `lock: true` first. §3.1 and `CLAUDE.md` still describe the old Southleft / Cloud Mode setup and are out of date on this point.
+- Publishing a library is not possible through the plugin.
+- **Plugin pitfalls:** pass `timeout` up to 300000; a timed-out script keeps running and blocks later calls, so wait and inspect before retrying (if stuck, ask the user to reopen the plugin). Library imports and some swaps hang for minutes; a timer inside the script may not fire during an import. Cached ids of imported components can become null after a reconnect. If several `figma-console` servers run, see "Tool setup" in `ATOM_BC_SAFE_MIGRATION.md`.
+- Official Figma MCP: usable for reading (`create_session`, `get_metadata`, `get_libraries`) when the bridge is busy.
+- **Jira works** (cloud `e42e860c-a0bf-47e3-8f55-c39fb332b7c5`, read-only). The connector still uses the V1 endpoint, removed on 1 Mar 2027: tell the user to re-add it.
+- `node_modules` is absent: run `npm install` before `npx tsc --noEmit`.
+
+### E. Fleet resume point
+
+Page `12014:293731`; pattern components `12022:591644` (14, KB §6.3, COMPONENT_MAP W29). **Swap finished 30 Nov** (KB §6.4): every 🟢 frame in sections 1–6 uses the components. Left: a visual screenshot pass of sections 4–6, the known COMPASS gaps (AntD form items, empty state, pager, ATOM tags), and the C4 answers. Stored routines `fleetDrawerSwap` / `fleetFormSwap` stay in the file's root plugin data.
+
+### F. Git
+
+- Branch `claude/magical-hamilton-RrDQJ`, level with origin at `8fb35cec`. Working branch on the remote: `claude/frontend-duplication-export-ltxm0m` (push to both, §2.1).
+- **Uncommitted:** `HANDOFF.md`, `CHANGELOG.md`, `ATOM_BC_SAFE_MIGRATION.md`, `ATOM_BUSINESS_COMPONENT_AUDIT.md`, `ROUTE_POINT_MANAGER_KNOWLEDGE.md`, `LESSONS_LEARNED.md`, new `SUBCON_DRIVER_KNOWLEDGE.md`. The user was asked about committing and has not agreed yet: ask before commit or push.
+- Push as GitHub account **sandmanz26** over SSH: host alias `github-sandmanz` in `~/.ssh/config`, key `~/.ssh/id_ed25519_sandmanz` (passphrase; load once per boot with `ssh-add --apple-use-keychain ~/.ssh/id_ed25519_sandmanz`). Remote `origin` = `git@github-sandmanz:wp-digtal/WP_ATOMS.git`. Do NOT use `mrsandmanzz` or HTTPS user `sandmanzz` (403). Check: `ssh -T git@github-sandmanz` → `Hi sandmanz26!`.
+
+### G. Standing rules from this user
+
+- Always write notes: every decision, state and next step goes into the repo docs in the same turn, so another agent can take over at any time (26 Nov, repeated 30 Nov).
+- Ask when something is unclear or has no component, instead of guessing.
+- Keep Figma pages tidy (30 Nov).
+- Never put "Claude" or another tool name in Figma version titles or descriptions.
+- Publishing a library, committing and pushing need the user's yes.
 
 ---
 
@@ -110,6 +177,8 @@ The product is **ATOMS / WLA** (White-Label App) by Westpoint: bus operations, H
 
 ### 3.1 Figma: two MCP servers
 
+> Out of date for this Mac: since 26 Nov the bridge is the `figma-console` MCP in Local Mode (§0.1 D). The survival rules below still apply.
+
 | Server | Use it for | Notes |
 |---|---|---|
 | **Figma Desktop Bridge** (`mcp__Figma_Southleft__*`: `figma_execute`, `figma_capture_screenshot`, `figma_diagnose`, `figma_pair_plugin`) | **All writes and all screenshots.** Renders the user's live document. | **Cloud Mode: one file per pairing.** Always run `figma_diagnose` first and check the "Active file". If it's the wrong file or disconnected, call `figma_pair_plugin` and give the user the 6-character code (expires in 5 min). They open the target file in Figma Desktop → MCP Bridge plugin → ▶ Cloud Mode → enter code → Connect. The user often just says "generate pairing code". |
@@ -129,6 +198,7 @@ The product is **ATOMS / WLA** (White-Label App) by Westpoint: bus operations, H
 
 ### 3.2 Jira (Atlassian Rovo MCP)
 
+- **30 Nov 2026: access works again from this Mac** (see §0.1 D).
 - Site **westpoint**, cloudId **`e42e860c-a0bf-47e3-8f55-c39fb332b7c5`**. `technubi.atlassian.net` does **not** resolve. If unsure, call `getAccessibleAtlassianResources`.
 - **Read-only. Never edit, comment on or transition tickets.**
 - Ticket edits are mostly Jira reflowing its tables. To see real edits:
@@ -181,7 +251,9 @@ Component priority when building:
 | Live Tracking 2.0 – Ops Module | `XKD77FPEWx0wfQxxCWelfM` | Section `39646:74664` (web tracking links) | **Not started:** convert from mobile DS to COMPASS (asked 9 Nov). Needs pairing on that file. |
 | 🚍 WLA: Operations – Fleet | `0wGJrFQ9M5p24utxxvlMY5` | Legacy. Only page `✏️ MOVE-600 Create Vehicle` has real UI; the other ticket pages are copied Sub-contractor placeholders. | Studied read-only 10 Nov. **26 Nov: COMPASS side-by-side page `12014:293731` + pattern components built; swap 61/71 (§0.1, `FLEET_KNOWLEDGE.md` §6).** |
 | 🧭 COMPASS DS 2.0 | `gbSCJ7q9FcMZsZ6d5dbrRN` | Library | Read-only reference. |
-| 💎 ATOM – Business Component | `ZpEYnJ4POb86CDMAM3BWCG` | Library | Read-only reference. |
+| 🚏 WLA: Operations – Route Point Manager | `qXIP07mlgJiPFHHmfeONIv` | Page `🧭 Route Point Manager — COMPASS side by side`; worksheet `Updated` `14724:113616` | 30 Nov: ticket flows covered, 67 screens; questions open (§0.1 C3). |
+| 🧑🏻‍✈️ WLA: Operations – Sub Contrator Driver | `9gotNmv8gyNrMbzabQYWjV` | Consolidated page `12546:1325923` | 30 Nov: 125 screens collected; new-component copy not started (§0.1 B2). |
+| 💎 ATOM – Business Component | `ZpEYnJ4POb86CDMAM3BWCG` | Library, page `💎 Business Components` | **Edited 24-30 Nov**: `Library=Old\|COMPASS` variants; not yet published (§0.1 B1). |
 | 🔥🛞 Integral (mobile DS) | `sTpe9MCcI0HQJMmzJnXKRl` | Library | Read-only reference. |
 
 Node ids go stale when people move or delete frames. **Resolve the user's link and list children before trusting an id from the docs.**
@@ -198,7 +270,9 @@ Node ids go stale when people move or delete frames. **Resolve the user's link a
 | **HR Claims (web)** | MOVE-4021 | `CLAIMS_KNOWLEDGE.md` (**§6 = current file layout + fast path**), `CLAUDE_SESSION_CONTEXT.md` §9 | Claim file + `src/components/hrclaims/` | 10 Nov: empty-state comment solved, Remarks / Others ticket edits applied in Figma and code. Open: submit-success frame, disabled + tooltip example, highlight-active (ask first; the user removed some by hand). **Different module from PD Claims, never mix them.** |
 | **HR Leave (web)** | MOVE-3410 | `CLAUDE_SESSION_CONTEXT.md`, `src/components/leave/WhatsNew.tsx` | Code + Leave file | Maintained by the nightly routine (see §3.3 problem). |
 | Driver app Leave / Claims / Profile | MOVE-4113 | `DRIVER_LEAVE_KNOWLEDGE.md`, `CLAIMS_KNOWLEDGE.md` | Mobile Apps Design | Built. |
-| Route Point Manager (web, Operations) | MOVE-131 | `ROUTE_POINT_MANAGER_KNOWLEDGE.md` | Figma `qXIP07mlgJiPFHHmfeONIv`, page `🧭 Route Point Manager — COMPASS side by side` | 16 Nov: all flows rebuilt side by side (old left, COMPASS right). 26 Nov: pattern components section `14729:263082` (KB §2.5); worksheet swapped to instances (KB §2.6). Open: Change History search / date, listing linked-routes sub-table. |
+| Route Point Manager (web, Operations) | MOVE-131 | `ROUTE_POINT_MANAGER_KNOWLEDGE.md` | Figma `qXIP07mlgJiPFHHmfeONIv`, worksheet `Updated` | 30 Nov: all clearly defined ticket flows covered (KB §3), 67 screens. Next: apply PM answers (§0.1 C3). |
+| Sub-contractor Driver (web, Operations) | MOVE-127 | `SUBCON_DRIVER_KNOWLEDGE.md` | Figma `9gotNmv8gyNrMbzabQYWjV` | 30 Nov: consolidated page done; COMPASS / ATOM copy waits for the library publish (§0.1 B2). |
+| ATOM Business Component migration | — | `ATOM_BUSINESS_COMPONENT_AUDIT.md`, `ATOM_BC_SAFE_MIGRATION.md` | Figma `ZpEYnJ4POb86CDMAM3BWCG` | 30 Nov: all variants built, unpublished (§0.1 B1). |
 | Passenger app Bus Booking | MOVE-1963 (4569/4581/4582) | `BUS_BOOKING_KNOWLEDGE.md` | Mobile Apps Design `8763:16472` | Round 3 done 10 Nov (🟢 frames). 12 Nov: stepper V3 rolled out; the ticket check found gaps (3.1 price format, missing toasters, copy), which were reported and are waiting on the user (KB round 8). Open: add-ons ticket conflict, Refund Policy + offline banner not designed. |
 | Live Tracking 2.0 | MOVE-3676 (FMS MOVE-1685) | `LIVE_TRACKING_KNOWLEDGE.md` | Live Tracking file + `src/components/livetracking/` | Code done; Figma COMPASS conversion pending. |
 | **Fleet** | MOVE-125 (+ CR MOVE-2543) | `FLEET_KNOWLEDGE.md` | Fleet file | 26 Nov: COMPASS side-by-side page `12014:293731`, phases 1–3 done (Listing, Details, Create, Update, Fleet Status, Change History; KB §6–§6.2); pattern components section `12022:591644` built (KB §6.3); swap of NEW frames to instances 61 / 71 done; 10 section-5 frames left (KB §6.3 lists ids and the stored routines). Old Figma predates MOVE-797 (listing) and MOVE-2554 (one-page form). |

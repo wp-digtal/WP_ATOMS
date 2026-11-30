@@ -220,3 +220,35 @@ GPS Tracking `136:5461` (variants `Property 1=Panel` / `Variant2`): `Library=Old
 **Pending:** `Icon / RightOutlined` ×10 (old key `dd0f6b08`; COMPASS key `2adf2a9d96cbbbb51aa297fe15298cbc5557d083`, COMPASS node `351:2255`). The library import timed out again (60 s) after the earlier hang, so it needs the plugin to be reconnected first; then add the key to `atomSwapLib` `MAP` ('dd0f6b08' → that key, 'C') and run it on the two COMPASS variants.
 Siblings `GPS Tracking/Map` `119:5562` and `GPS Tracking/Bottom Panel` `133:6423` are single components, not done.
 Candidates for next: Content Detail Pages `27:99317` (Text ×103, many old remote parts), Detail Page Template 2.0 `240:14948` (needs Content Detail Pages first), Inspection Item / Feedback (old Form / Table parts, no COMPASS keys mapped yet), Filter Bar 3.0 `21:9490`, Date Selector `293:12713` (Form Label Horizontal, Activity Table DatePicker: not mapped).
+
+## Verification scan (30 Nov 2026, read-only; no Figma change)
+
+Method: top-level remote instances per component, set keys checked against every component in the COMPASS file. Nested instances and local nested `Library` settings were not checked.
+- 33 components. 20 have `Library=Old|COMPASS`; 16 of them have no old top-level part left in COMPASS variants.
+- 4 still have old parts in COMPASS variants: HeaderWrapper `143:5467` (RT-Detail Header Text 1, RT-Details Action Button 1, ArrowLeft 1, Breadcrumb Link 4, Separator 4, Breadcrumbs 1), Table Filter Dropdown 2.0 `44:15720` (Group Header 3, Group 1, Form Label Horizontal 2, Activity Table DatePicker 5, Form Label Vertical 3), Sales/Row Content `240:14372` (Schedule Item 2.0 ×2, remote Group Content Cell ×9, Content Cell ×1), GPS Tracking `136:5461` (RightOutlined 10). HomeOutlined `4b6b7b75` in HeaderWrapper is a COMPASS key (no longer pending).
+- 13 have no variant: Frontend Only App (mixed: Anchor, Trip Form), Custom Component (hand-built), Filter Bar 3.0, Table Filter Dropdown 2.0 `424:16538`, Date Selector, Content Detail Pages, Detail Page Template 2.0, Detail Pages Template - Old (no top-level remote part), Drawers Template, Inspection Item, Feedback, GPS Tracking/Map, GPS Tracking/Bottom Panel.
+
+## Round 5 (30 Nov 2026): everything left + confirmation notes + layout
+
+Restore points "Before ATOM BC migration round 5 (30 Nov 2026)" and "After …". All 32 component sets have `Library=Old` / `Library=COMPASS`; Custom Component is hand-drawn. Old variant content was not edited (in Sales/Row Content and Detail Page Template 2.0 the variants were only re-positioned inside the set). Screenshot-checked per component; nested parts of library components not checked.
+
+Components that became sets (new set ids): Detail Pages Template - Old `496:43340`, Drawers Template `496:46301`, GPS Tracking/Map `497:108426`, GPS Tracking/Bottom Panel `497:107765`, Frontend Only App `497:108924`. Original component ids and keys are kept as the `Library=Old` variant.
+
+Hand-built in COMPASS variants: Table Filter Group Header (detached), Date Selector inside Filter Bar 3.0 (detached to keep one-line layout). A hidden instance of a deleted master (`b6864cc5`) was removed from Filter Bar COMPASS variants. Detail Pages Old and Drawers use local `Library=COMPASS` parts.
+
+### Needs user confirmation
+| Component | Item |
+|---|---|
+| Frontend Only App | Trip Form: rebuild or keep |
+| Table Filter Dropdown 2.0 `44:15720` | Table Filter Group: keep or rebuild |
+| Table Filter Dropdown 2.0 (two masters) | merge or rename |
+| Sales/Row Content, Content Detail Pages | Schedule Item 2.0: keep or rebuild |
+| Date Selector | 6 open-menu variants keep old Activity Table DatePicker (presets): build a COMPASS BC? |
+| Filter Bar 3.0 | hand-built Date Selector, or add horizontal variant to local Date Selector |
+| Content Detail Pages, Feedback | old table cells/headers/dropdown trigger: COMPASS Table or keep |
+| Content Detail Pages, Template 2.0, Drawers | Driver Card, Section Anchor, RT-* parts: keep or rebuild |
+| Inspection Item | segmented "Switch" ×8 → Segmented? Document Upload ×8 → Upload? |
+| Detail Pages Template - Old | still needed? |
+
+### Technical pending
+Anchor (Frontend Only App), CarOutlined ×1 (Content Detail Pages), Button Close ×1 + ExpandAltOutlined ×1 (Drawers), Slot / Icon ×4 (GPS Map). Keys are in `ATOM_BC_SAFE_MIGRATION.md` routines' maps; import them first in a fresh session.

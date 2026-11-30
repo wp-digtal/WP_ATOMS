@@ -39,7 +39,19 @@ A screen moves to the COMPASS variant only when the screen's owner chooses (swap
 - Done (30 Nov, round 2): Group Content Cell link, BusCom-HeaderWrapper, Table Filter Dropdown 2.0, Sales/Row Content (audit 'Round 2' has ids and the pending parts).
 - Done (30 Nov, round 3): BusCom-Detail Header Content, Table Filter with Buttons 2.0.
 - Done (30 Nov, round 4): GPS Tracking (RightOutlined icons pending an import).
-- **Next:** Filter Bar 3.0 (needs 'Table Filter with Buttons/Icons Only/False/Main/Route/Operations' `b6864cc5` first), Date Selector, then `443:73991` Detail Pages & Drawers, `443:73992` Operations; and the pending parts of round 2.
+- (Superseded by round 5) Next was: Filter Bar 3.0 (needs 'Table Filter with Buttons/Icons Only/False/Main/Route/Operations' `b6864cc5` first), Date Selector, then `443:73991` Detail Pages & Drawers, `443:73992` Operations; and the pending parts of round 2.
+
+- Done (30 Nov, round 5): all remaining components have `Library` variants; open items in audit "Round 5".
+
+## Round 5 routines and lessons
+
+Root plugin data: `atomAddVariants(id)` (adds Old/COMPASS to a set, or turns a component into a set), `atomMigrate2(root)` (swap old top-level parts, switch local BCs, detach old Text, restore texts), `atomRestoreDeep(pairs)` (copy nested props, visibility, text from Old twin). Imported ids in `compassExtra`.
+
+20. Pass `timeout` up to 300000 to `figma_execute`; a timed-out script keeps running, so inspect before retrying.
+21. A cached id of an imported but unused remote component can return null after the plugin reconnects: re-import by key.
+22. Underscore-prefixed COMPASS parts are not published; take them from a nested instance of the parent component.
+23. Swapping a dropdown `Form Item` (Type=Select) can take minutes; swap one, then clone it for the others.
+24. Same name does not mean same job: old "Switch" is a segmented control, old DatePicker has a preset menu, remote "Date Selector" differs in layout from the local one. Screenshot before accepting a swap.
 
 ## Tool setup (learned 30 Nov)
 

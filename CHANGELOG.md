@@ -12,6 +12,29 @@ minor).
 
 ---
 
+## 30 Nov 2026 — Fleet: pattern-component swap finished
+
+- Swapped the last 8 section-5 frames (Approve, Approved, Approve disabled, Reject menu, Reject reason empty / filled, Rejected, auto-suspended) to `Fleet/…` instances; the two suspected half-swaps were already complete. All 62 NEW frames now use the components (FLEET KB §6.4).
+- Why: the user asked to continue the Fleet swap paused on 26 Nov.
+- Open item: visual screenshot pass of sections 4–6; PM questions C4.
+
+## 30 Nov 2026 — Route Point Manager: every ticket flow in the worksheet (MOVE-131)
+
+- 36 frames added to worksheet `Updated` (listing date range / sort / linked-routes modal / permission, details per landmark type and full page, create and edit states, delete success, change history search and filters) and the layout re-flowed with notes. Details and matrix: `ROUTE_POINT_MANAGER_KNOWLEDGE.md` §3.
+- Pattern components updated to later tickets that earlier rounds missed: MOVE-1828 (columns, "Basic Information", Additional Information order, search prompt), MOVE-2315 ("See full details", full page), MOVE-1333 (field labels), MOVE-2295 ("Return to Listing"), MOVE-739 (search and date range). Fixed the overlapping Create / Save button.
+- Judgment calls: Linked Routes modal, edit confirm / success and delete toast copy follow the old design because the tickets leave them open; each has an orange note.
+- Open items: KB §3.4 (landing copy, delete rule, error copy, confirm flow, duplicate toast); MOVE-936 and MOVE-2612 not designed.
+
+## 30 Nov 2026 — Sub-contractor Driver: consolidated flow page (MOVE-127)
+
+- New Figma page with 125 screens from the four release pages, grouped by flow with Jira recaps (MOVE-641/642/643/644/645/646/647/756/757/796). Source pages untouched.
+- COMPASS/ATOM rebuild not started: library publish and user confirmations pending.
+
+## 30 Nov 2026 — ATOM Business Component: COMPASS variants complete (round 5)
+
+- All 32 component sets have `Library=Old|COMPASS`; info boxes and page layout updated; confirmation list added (Figma frame `497:110771`, audit Round 5).
+- Pending: user confirmations; 5 imports (Anchor, CarOutlined, Button Close, ExpandAlt, Slot/Icon).
+
 ## 30 Nov 2026 — ATOM Business Component: round 4 (GPS Tracking)
 
 - `Library=Old` / `Library=COMPASS` variants for GPS Tracking: 78 old Text detached, Detail Drawer Status → COMPASS. Old untouched. Why: user request (1 more component).
