@@ -12,6 +12,11 @@ minor).
 
 ---
 
+## 30 Nov 2026 — ATOM Business Component: round 4 (GPS Tracking)
+
+- `Library=Old` / `Library=COMPASS` variants for GPS Tracking: 78 old Text detached, Detail Drawer Status → COMPASS. Old untouched. Why: user request (1 more component).
+- Open item: Icon / RightOutlined ×10 waits for a working library import (key and node id in the audit).
+
 ## 30 Nov 2026 — ATOM Business Component: round 3 (Detail Header Content, Table Filter with Buttons 2.0)
 
 - `Library=Old` / `Library=COMPASS` variants for both; their local parts switched to `Library=COMPASS`, overrides (incl. text colours) re-applied; HeaderWrapper Create variant now uses Detail Header Content COMPASS. Old variants untouched. Why: user request (2 more components).

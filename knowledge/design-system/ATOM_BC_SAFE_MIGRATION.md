@@ -38,6 +38,7 @@ A screen moves to the COMPASS variant only when the screen's owner chooses (swap
 - Done (30 Nov): Content Cell (see audit).
 - Done (30 Nov, round 2): Group Content Cell link, BusCom-HeaderWrapper, Table Filter Dropdown 2.0, Sales/Row Content (audit 'Round 2' has ids and the pending parts).
 - Done (30 Nov, round 3): BusCom-Detail Header Content, Table Filter with Buttons 2.0.
+- Done (30 Nov, round 4): GPS Tracking (RightOutlined icons pending an import).
 - **Next:** Filter Bar 3.0 (needs 'Table Filter with Buttons/Icons Only/False/Main/Route/Operations' `b6864cc5` first), Date Selector, then `443:73991` Detail Pages & Drawers, `443:73992` Operations; and the pending parts of round 2.
 
 ## Tool setup (learned 30 Nov)
@@ -70,3 +71,4 @@ Run with `(new Function('root','figma','return (async()=>{'+figma.root.getPlugin
 
 17. **Pure-local composites are the fast case** (no imports): clone variants, `setProperties({Library:'COMPASS'})` on each local instance, `atomRestoreLib2`, screenshot. Do these first; leave composites that need old remote parts (Filter Bar, Detail Pages, Operations) for when imports work.
 18. The restore routine pairs nested instances by node order; when the structure differs (`mism` > 0 in its result) check that instance by eye and fix the few differences by name (colour, visibility).
+19. **Imports can stay stuck for the whole session** (an icon import still timed out hours later). Do not retry in a loop: do the import-free part, record the COMPASS key and node id in the audit, and finish the swap in a session where the plugin was just reconnected (first call of the session: import all needed keys one by one, then swap).

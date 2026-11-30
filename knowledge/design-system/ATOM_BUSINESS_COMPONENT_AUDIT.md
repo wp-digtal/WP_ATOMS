@@ -213,3 +213,10 @@ All with `Library=Old` (untouched) / `Library=COMPASS` (new, lower half of each 
 - Both were pure "local BC" composites, so the whole job was `setProperties({Library:'COMPASS'})` + restore; no imports.
 - BusCom-HeaderWrapper Create variant `484:40902` now points to Detail Header Content `Library=COMPASS` (HeaderWrapper pending list shrank to icons, Breadcrumb Link/Separator, Breadcrumbs, RT-*).
 - Filter Bar 3.0 `21:9490` is next: it nests Table Filter with Buttons 2.0 and Table Filter with Buttons/Icons Only… (local, ids `b6864cc5`, not yet migrated) plus old remote Date Selector, Input, Select Menu, Button.
+
+## Round 4 (30 Nov 2026): GPS Tracking
+
+GPS Tracking `136:5461` (variants `Property 1=Panel` / `Variant2`): `Library=Old` untouched, COMPASS clones `490:89562`, `490:89755` (shifted 536 px down, set resized). Done: 78 old `Text` detached (39 per variant), `Detail Drawer Status` ×8 → `Library=COMPASS`, text overrides re-applied (4 changed). Screenshot matches Old.
+**Pending:** `Icon / RightOutlined` ×10 (old key `dd0f6b08`; COMPASS key `2adf2a9d96cbbbb51aa297fe15298cbc5557d083`, COMPASS node `351:2255`). The library import timed out again (60 s) after the earlier hang, so it needs the plugin to be reconnected first; then add the key to `atomSwapLib` `MAP` ('dd0f6b08' → that key, 'C') and run it on the two COMPASS variants.
+Siblings `GPS Tracking/Map` `119:5562` and `GPS Tracking/Bottom Panel` `133:6423` are single components, not done.
+Candidates for next: Content Detail Pages `27:99317` (Text ×103, many old remote parts), Detail Page Template 2.0 `240:14948` (needs Content Detail Pages first), Inspection Item / Feedback (old Form / Table parts, no COMPASS keys mapped yet), Filter Bar 3.0 `21:9490`, Date Selector `293:12713` (Form Label Horizontal, Activity Table DatePicker: not mapped).
