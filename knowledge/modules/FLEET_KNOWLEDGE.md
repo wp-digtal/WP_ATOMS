@@ -221,3 +221,40 @@ User: "Lanjut pattern". Restore point: "Before Fleet pattern components section 
 - Check: every 🟢 frame in sections 1–6 (8 + 3 + 19 + 11 + 20 + 1 = 62) holds `Fleet/…` instances and no plain drawer frame. Text check on 5 section-5 frames: header tags match the flow (Rejected / Approved / Deactivated / Suspended by expiry / Pending Approval with the own-vehicle tooltip) and toast messages are carried over.
 - Not done: a visual screenshot pass of sections 4–6 (the screenshot tool was not loaded in this session; the check was structural + text). The Rejected / Approve frames use the drawer variant `Record=Draft` with the status tag overridden; consider a `Record=Rejected` / `Pending Approval` variant if more screens need it.
 - Known gaps unchanged: AntD form items, text-only empty state, pager from COMPASS Buttons, ATOM status tags, link colour not bound.
+
+### 6.5 Visual + ticket check of sections 4–6 (30 Nov 2026)
+
+The user asked for a visual pass of sections 4–6 and a check that the flows match the tickets. **Jira Westpoint is not reachable from this account** (the Atlassian connector only grants the `bluesilosg` Confluence site), so the ticket check used §3–§4 of this KB and the old Project Info rules. Restore point: "Before Fleet sections 4-6 visual fixes (30 Nov 2026)". All 32 frames were screenshotted (`figma_capture_screenshot`, active file pinned to Fleet).
+
+**Matches the ticket rules:** Edit blocked when Deactivated or Pending Approval (4.1); Edit uses the one-page layout (MOVE-2554); Rejected → Save without Approval / Send for Approval; Suspend needs a reason and is blocked by active trips (MOVE-602); Approve / Reject only on Pending Approval, Reject needs a reason, own vehicle blocked with tooltip (MOVE-670); auto-suspend with expiry tags (MOVE-792 / 790); Change History logs approve / reject / suspend.
+
+**Fixed (own errors):**
+- Edit button was enabled on Pending Approval / Deactivated drawers, contradicting 4.1. Set `State=Disabled` on 10 frames: `12021:408933`, `410237`, `411022`, `412342`, `12022:417736`, `418158`, `12018:336651`, `12020:354642`, `357239`, `12021:406111`.
+- Approve-disabled frame `12021:411022`: the tooltip covered the Reject item; moved left of the menu (`12034:17356` x 838 y 89).
+- Change History `12022:460291`: date range end read "23 Oct 2024"; now "26 Nov 2026".
+
+**Open findings (not fixed, need a decision or more work):**
+1. `Fleet/Vehicle Details Drawer` has **no close (×) button** (RPM's COMPASS drawer has one). Needs an icon import, which tends to hang here.
+2. Edit pages show **empty upload areas** for an existing vehicle; they should list the uploaded image / documents.
+3. Data mismatches drawer vs edit page: GPS "NA" vs "Not installed"; Insurance Provider "NTUC" vs "NTUC Income".
+4. After save / status change the drawer still shows the old Chassis Number (4.4 changed it) and the old "Last Updated On".
+5. The manually **Suspended** drawer (`12021:399204`) shows no Suspended On / By or reason, while the auto-suspended one does.
+6. Edit when Rejected (`12020:382115`) does not show the rejection reason.
+7. Save-confirm modal (`12020:383347`) carries the open question "[Open question: does this send the vehicle back for approval?]" inside the UI copy; move it to a Docs note once the PM answers.
+8. Auto-suspended frame: Suspended On 02 Nov 2026 is earlier than Created On 25 Nov 2026.
+9. Change History sequence: Reject → Approve with no second Send for Approval in between; no Deactivate / Unsuspend rows.
+10. The Actions menu repeats Download and Change History, which are already header buttons (reviewer rule: don't repeat).
+
+### 6.6 Open findings fixed (30 Nov 2026)
+
+User: "Ya, perbaiki" (findings #1–5, #8–10 of §6.5; #6 rejection reason and #7 in-UI open question wait for the PM). Restore point: "Before Fleet open findings fixes (30 Nov 2026)".
+
+- **#1 Close button:** added `Button Close (hand-built, COMPASS import hangs)` (22×22, × in #000 45%) at the top-right of all 5 `Fleet/Vehicle Details Drawer` variants (`12022:593745`). The COMPASS `Button Close` set (key `964bded1fcbda0881bb0387048fb0c90e8c3956c`) import hung for 180 s again; swap it in when imports work.
+- **#10 Menu:** Download and Change History hidden from the Actions dropdown in both `Actions=Open` variants (plus the trailing divider); every open-menu frame now lists only status actions.
+- **#3 Data:** drawer GPS → "Not installed", Insurance Provider → "NTUC Income" in all variants (matches the edit form).
+- **#2 Uploads:** new variant `Fleet/Form Section` `Section=Documents, State=Filled` `12038:437778` (upload areas + hand-built uploaded-file rows, fills bound to colorFillAlter / colorTextTertiary; link blue not bound). Applied to the 6 edit frames in section 4; they grew to 2960, and the two modal overlays were resized to match. Set resized to fit.
+- **#4 Saved drawer** `12020:384334`: Chassis 1HGCM82633A654321, Last Updated 26 Nov 2026, 11:30am · Just now.
+- **#5 Manual suspend** `12021:399204`: drawer swapped to `Record=Auto-suspended` and overridden (expiry cells back to plain sub-lines; Suspended On 26 Nov 2026, 10:12am; Suspended By Heikke Ekkieh with the reason as sub-line; Last Updated updated). Fixed a leftover Select/Icon override on the Approved tag; frame grown to 2472 with its overlay.
+- **#8 Auto-suspend dates** (component variant): Road Tax expired 25 Nov 2026 → Suspended On 26 Nov 2026, 12:00am (9 hours ago) → Last Updated 26 Nov 2026, 9:15am by Sing Yeen. Dataset "today" = 26 Nov.
+- **#9 Change History** `12022:460291`: rows now Create → Edit Chassis → Send for Approval → Reject → Send for Approval (Rejected → Pending Approval, 26 Nov 8:40am) → Approve → Suspend. The Road Tax edit row was dropped to keep 7 rows.
+- Still open: #6 (show rejection reason on Edit when Rejected?) and #7 (in-UI open question in the save-confirm modal) — both wait for PM answers (C4).

@@ -24,7 +24,7 @@ This section is the current state. Older sections below are background; where th
 | 1 | **ATOM Business Component → COMPASS** (file `ZpEYnJ4POb86CDMAM3BWCG`) | Built: all 32 component sets have `Library=Old\|COMPASS`. **Not published** (25 CHANGED, 8 UNPUBLISHED) | User publishes; then verify from the Sub-con file | User publishes manually; answers C1 | `ATOM_BUSINESS_COMPONENT_AUDIT.md` Round 5, `ATOM_BC_SAFE_MIGRATION.md` |
 | 2 | **Sub-contractor Driver** (file `9gotNmv8gyNrMbzabQYWjV`, MOVE-127) | Steps 1-3 done: consolidated page, 125 screens. Step 4 (new-component copy) **not started** | After publish: verify, then a 3-screen pilot, user review, then all screens | Publish (row 1); answers C2 | `SUBCON_DRIVER_KNOWLEDGE.md` |
 | 3 | **Route Point Manager** flow coverage (file `qXIP07mlgJiPFHHmfeONIv`, MOVE-131) | Done: worksheet `Updated` `14724:113616` has 67 screens (36 new) | Apply the answers to C3 and the leftovers | Answers C3 (shown to the user 30 Nov, no reply yet) | `ROUTE_POINT_MANAGER_KNOWLEDGE.md` §3 |
-| 4 | **Fleet** COMPASS rebuild (file `0wGJrFQ9M5p24utxxvlMY5`) | 30 Nov: **swap finished**, all 62 NEW frames use the 14 `Fleet/…` components | Visual screenshot pass of sections 4–6; then apply PM answers | PM answers C4 | `FLEET_KNOWLEDGE.md` §6–6.4 |
+| 4 | **Fleet** COMPASS rebuild (file `0wGJrFQ9M5p24utxxvlMY5`) | 30 Nov: swap finished (62 frames); visual + ticket check of sections 4–6 done; findings fixed except #6/#7 which wait for PM (KB §6.5–6.6) | User picks which findings to fix; PM answers | User + PM answers C4 | `FLEET_KNOWLEDGE.md` §6–6.6 |
 
 Older backlog, untouched today: PD audit #2 #3 #6 #8 #11 #12 #13 (§7.1), Live Tracking COMPASS conversion, nightly Leave routine without a Jira connector (§3.3).
 
@@ -82,12 +82,12 @@ User's task: (1) new page, (2) collect all screens, (3) recap all flows using th
 - Publishing a library is not possible through the plugin.
 - **Plugin pitfalls:** pass `timeout` up to 300000; a timed-out script keeps running and blocks later calls, so wait and inspect before retrying (if stuck, ask the user to reopen the plugin). Library imports and some swaps hang for minutes; a timer inside the script may not fire during an import. Cached ids of imported components can become null after a reconnect. If several `figma-console` servers run, see "Tool setup" in `ATOM_BC_SAFE_MIGRATION.md`.
 - Official Figma MCP: usable for reading (`create_session`, `get_metadata`, `get_libraries`) when the bridge is busy.
-- **Jira works** (cloud `e42e860c-a0bf-47e3-8f55-c39fb332b7c5`, read-only). The connector still uses the V1 endpoint, removed on 1 Mar 2027: tell the user to re-add it.
+- **Jira:** worked for an earlier agent (cloud `e42e860c-a0bf-47e3-8f55-c39fb332b7c5`, read-only), but on 30 Nov later in the day the account `ai1@…` only reached the `bluesilosg` Confluence site — Westpoint Jira was NOT granted. Check `getAccessibleAtlassianResources` first. The connector still uses the V1 endpoint, removed on 1 Mar 2027: tell the user to re-add it.
 - `node_modules` is absent: run `npm install` before `npx tsc --noEmit`.
 
 ### E. Fleet resume point
 
-Page `12014:293731`; pattern components `12022:591644` (14, KB §6.3, COMPONENT_MAP W29). **Swap finished 30 Nov** (KB §6.4): every 🟢 frame in sections 1–6 uses the components. Left: a visual screenshot pass of sections 4–6, the known COMPASS gaps (AntD form items, empty state, pager, ATOM tags), and the C4 answers. Stored routines `fleetDrawerSwap` / `fleetFormSwap` stay in the file's root plugin data.
+Page `12014:293731`; pattern components `12022:591644` (14, KB §6.3, COMPONENT_MAP W29). **Swap finished 30 Nov** (KB §6.4): every 🟢 frame in sections 1–6 uses the components. Visual + ticket check of sections 4–6 done 30 Nov (KB §6.5–6.6: all findings fixed except #6 rejection reason on Edit and #7 in-UI open question, both waiting for PM; close button is hand-built because the COMPASS import hangs). Left: the open findings, the known COMPASS gaps (AntD form items, empty state, pager, ATOM tags), and the C4 answers. Stored routines `fleetDrawerSwap` / `fleetFormSwap` stay in the file's root plugin data.
 
 ### F. Git
 

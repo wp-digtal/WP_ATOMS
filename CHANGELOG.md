@@ -12,6 +12,18 @@ minor).
 
 ---
 
+## 30 Nov 2026 — Fleet: open findings fixed
+
+- Drawer close button (hand-built), Actions menu without repeated Download / Change History, GPS / Insurance data aligned, Documents Filled variant on edit pages, saved / suspended drawer data, auto-suspend date order, Change History sequence (FLEET KB §6.6).
+- Why: user approved fixing the findings that don't need a PM decision.
+- Open item: #6 rejection reason on Edit when Rejected, #7 in-UI open question — PM.
+
+## 30 Nov 2026 — Fleet: visual + ticket check of sections 4–6
+
+- Screenshotted all 32 frames. Fixed: Edit enabled on Pending Approval / Deactivated drawers (10 frames → disabled, per 4.1 rule), tooltip covering Reject, Change History date "2024".
+- Why: the user asked to check sections 4–6 visually and against the tickets. Jira Westpoint was not reachable, so the KB ticket rules were used.
+- Open items: 10 findings in FLEET KB §6.5 (no drawer close button, empty uploads on edit, data mismatches, missing suspend info, rejection reason, in-UI open question, date order, history sequence, repeated menu items).
+
 ## 30 Nov 2026 — Fleet: pattern-component swap finished
 
 - Swapped the last 8 section-5 frames (Approve, Approved, Approve disabled, Reject menu, Reject reason empty / filled, Rejected, auto-suspended) to `Fleet/…` instances; the two suspected half-swaps were already complete. All 62 NEW frames now use the components (FLEET KB §6.4).
