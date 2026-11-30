@@ -14,7 +14,7 @@ This section is the current state. Older sections below are background; where th
 
 1. Reply to the user in **Bahasa Indonesia**. Repo docs and Figma notes in English.
 2. Read `CLAUDE.md`, then `knowledge/process/LESSONS_LEARNED.md`, then the KB of the work you pick (table in B).
-3. **Nothing from today's work is committed** (see F). Do not discard the working tree.
+3. Everything up to 30 Nov is committed and pushed (see F).
 4. Connect Figma (D) before editing, and save a restore point first.
 
 ### B. Work in flight
@@ -91,8 +91,8 @@ Page `12014:293731`; pattern components `12022:591644` (14, KB §6.3, COMPONENT_
 
 ### F. Git
 
-- Branch `claude/magical-hamilton-RrDQJ`, level with origin at `8fb35cec`. Working branch on the remote: `claude/frontend-duplication-export-ltxm0m` (push to both, §2.1).
-- **Uncommitted:** `HANDOFF.md`, `CHANGELOG.md`, `ATOM_BC_SAFE_MIGRATION.md`, `ATOM_BUSINESS_COMPONENT_AUDIT.md`, `ROUTE_POINT_MANAGER_KNOWLEDGE.md`, `LESSONS_LEARNED.md`, new `SUBCON_DRIVER_KNOWLEDGE.md`. The user was asked about committing and has not agreed yet: ask before commit or push.
+- Branch `claude/magical-hamilton-RrDQJ`; both remote branches were level at `a54112c7` on 30 Nov (plus this HANDOFF fix). Working branch on the remote: `claude/frontend-duplication-export-ltxm0m` (push to both, §2.1).
+- **Committed and pushed 30 Nov** (user's yes): all notes up to the Fleet swap finish. Nothing pending.
 - Push as GitHub account **sandmanz26** over SSH: host alias `github-sandmanz` in `~/.ssh/config`, key `~/.ssh/id_ed25519_sandmanz` (passphrase; load once per boot with `ssh-add --apple-use-keychain ~/.ssh/id_ed25519_sandmanz`). Remote `origin` = `git@github-sandmanz:wp-digtal/WP_ATOMS.git`. Do NOT use `mrsandmanzz` or HTTPS user `sandmanzz` (403). Check: `ssh -T git@github-sandmanz` → `Hi sandmanz26!`.
 
 ### G. Standing rules from this user
