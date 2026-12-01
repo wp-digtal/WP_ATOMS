@@ -95,12 +95,12 @@ User's task: (1) new page, (2) collect all screens, (3) recap all flows using th
 
 ### E. Fleet resume point
 
-**30 Nov:** the single `Updated` worksheet is built and checked against the live tickets (`FLEET_KNOWLEDGE.md` §7.3–7.6). **1 Dec:** ATOM BC `Library=COMPASS` switch done and verified (KB §7.7). Remaining: PM / user answers, COMPASS swaps for locally built parts. Notes from 30 Nov – 1 Dec are not committed yet. Rules from the user: UI follows the old screens; if no ATOM BC equivalent, leave it; mark anything to confirm.
+**30 Nov:** the single `Updated` worksheet is built and checked against the live tickets (`FLEET_KNOWLEDGE.md` §7.3–7.6). **1 Dec:** ATOM BC `Library=COMPASS` switch done and verified (KB §7.7). Remaining: PM / user answers, COMPASS swaps for locally built parts. Notes from 30 Nov – 1 Dec are committed (1 Dec). Rules from the user: UI follows the old screens; if no ATOM BC equivalent, leave it; mark anything to confirm.
 
 ### F. Git
 
 - Branch `claude/magical-hamilton-RrDQJ`; both remote branches were level at `a54112c7` on 30 Nov (plus this HANDOFF fix). Working branch on the remote: `claude/frontend-duplication-export-ltxm0m` (push to both, §2.1).
-- **Committed and pushed 30 Nov** (user's yes): all notes up to the Fleet swap finish. Nothing pending.
+- **Committed and pushed 1 Dec** (user's yes, commit `3ae367c0` + this HANDOFF fix): all notes up to the PD Entry frame on Home A, including the 30 Nov–1 Dec session files. Nothing pending.
 - Push as GitHub account **sandmanz26** over SSH: host alias `github-sandmanz` in `~/.ssh/config`, key `~/.ssh/id_ed25519_sandmanz` (passphrase; load once per boot with `ssh-add --apple-use-keychain ~/.ssh/id_ed25519_sandmanz`). Remote `origin` = `git@github-sandmanz:wp-digtal/WP_ATOMS.git`. Do NOT use `mrsandmanzz` or HTTPS user `sandmanzz` (403). Check: `ssh -T git@github-sandmanz` → `Hi sandmanz26!`.
 
 ### G. Standing rules from this user
