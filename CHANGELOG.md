@@ -12,11 +12,18 @@ minor).
 
 ---
 
+## 2 Dec 2026 — Driver Leave: Apply Leave balance states (MOVE-4074)
+
+- Three new frames in the Leave section: application spanning 2 validity periods (2 balance boxes), negative balance (-2 days with sub-text note), and both. Why: Figma comment "Daniel missing state" on the two MOVE-4074 notes. Details in `DRIVER_LEAVE_KNOWLEDGE.md` §9. Existing frames untouched.
+- Open items: negative-balance emphasis and note copy (PM); Jira unreachable, built from the notes in the file.
+
 ## 1 Dec 2026 — Mobile Apps: pattern components page (pilot)
 
 - New page `🧩 Mobile Pattern Components` in the Mobile Apps Design file with 6 components built from production clones: Nav/Bottom Tab Bar, Nav/Top Bar, Notifications/Row, Auth/Login Card, Account/Info List, Header/Greeting. `Role` variant (Passenger / Driver) where the apps differ. Production pages untouched. Why: user request (study the Driver and Passenger pages, turn repeated patterns into components, use Role variants). Details and questions in `MOBILE_PATTERN_COMPONENTS.md`.
 - Same day, batch 2: Trip/Tabs, Trip/Empty State, Trip/Alert Banner, Trip/Next Trip Banner, Trip/Active Card (Role), Trip/Driver Trip Sheet, Feedback/Form (Role).
 - Batch 3: Driver/Map Control, Driver/Navigation Header, Trip/Route Timeline (Role), Trip/Upcoming List, Claims/Month Group, Claims/Detail Body.
+- Batch 4 (from the scan): 19 more components in sections 9-11 (auth footer / terms / register form, account headers and menu, route point row, feedback tile and rating, leave and claims detail parts). Total 38. Details and the two naming mistakes caught by screenshots in KB §3.1.
+- Second scan of both pages (`tools/figma/routines/mobScanLib.js`): 20 further repeated patterns listed in KB §8 with counts and examples. User rule (1 Dec): applying components to screens must change nothing (KB §7).
 - Open items: apply to production (after approval), nest components, Bus Booking patterns; the questions in the KB §6.
 
 ## 1 Dec 2026 — PD Home: approved Home A applied to the screens page
