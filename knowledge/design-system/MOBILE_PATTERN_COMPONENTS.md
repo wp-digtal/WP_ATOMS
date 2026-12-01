@@ -60,6 +60,15 @@ All from clones of production nodes (production untouched). Sections on the page
 
 Sections `6 · Trips` and `7 · Feedback` (x 6500 / 8200). Note: the local `Trip Details` set `5149:9376` (text prop `Driver`) already covers the Detail Trip route list + vehicle + company; it was not copied.
 
+| `Driver/Map Control` | `9430:24614` | `Type` Mute / SOS / Recenter (round 48 px buttons on the navigation map) | `2786:16235` / `16237` / `16239` |
+| `Driver/Navigation Header` | `9430:24624` | single (turn arrow + distance + street) | `2786:16171` |
+| `Trip/Route Timeline` | `9430:24667` | `Role` Passenger (stops + times) / Driver (stops + Arrive At / Move-off At) | `1852:6551`, `1992:6533` |
+| `Trip/Upcoming List` | `9430:24698` | single (Passenger Home: "Upcoming Trips / View more", date, timeline, bus tag, plate) | `1852:6580` |
+| `Claims/Month Group` | `9430:24723` | single (Driver Manage Claims: month label + claim rows with status chips) | `9397:19144` |
+| `Claims/Detail Body` | `9430:24763` | single (Driver claim details: title, id, status chip, fields, remarks, attachments, audit) | `8524:14037` |
+
+Section `8 · Driver map, timeline, lists` (x 9600). **Not copied on purpose:** `Leave Card` `8197:21416` and `Status` `8197:21408` already are local components (Component-temp page); `Trip Details` `5149:9376` likewise.
+
 Sections: `1 · Navigation` `9428:23345`, `2 · Notifications` `9428:23656`, `3 · Auth`, `4 · Account`, `5 · Home`. Yellow notes frame "📝 Notes — pattern components" above the sections.
 Known limits: a text-bound variant shows the property default in the main component (Top Bar "Title Link", Notification "Trip" row show the default text; instances override); the Login Card has no Remember-me toggle in the Default variants (only in Passenger Filled).
 
@@ -69,8 +78,10 @@ Known limits: a text-bound variant shows the property default in the main compon
 3. **Do not preload fonts you do not edit.** A loop of `loadFontAsync` over guessed names (`Roboto` + `Semi Bold`) hung the plugin for 120 s; clones need no font. When you do edit text, load that node's own font (the tab labels are **Inter**, not Roboto).
 4. Screenshot after every component (the plugin screenshots the *active* file: `figma_navigate` with `lock` first; the target was set back to the PD file afterwards).
 
-## 5. Next batch (not built yet)
-Driver map controls (mute, recentre, SOS) and route-point cards, route timeline as its own nested component, Passenger Upcoming Trips list, Leave / Claims rows (Driver only; reuse `Leave Card` `8197:21416` and `Status` `8197:21408`). Then, **only after approval**, swap production screens to the components (routine pattern as in the other modules).
+## 5. Next steps (not done)
+Apply the components to production screens flow by flow (production only after the user approves the pilot); nest small components in bigger ones (route timeline inside the trip cards, tab bar and top bar inside screens); Bus Booking patterns; screen shell (status bar, home indicator); Driver route-point cards.
+
+Old note, superseded: Driver map controls, route timeline, Upcoming list, Claims rows (Driver only; reuse `Leave Card` `8197:21416` and `Status` `8197:21408`). Then, **only after approval**, swap production screens to the components (routine pattern as in the other modules).
 
 ## 6. Questions for the user
 1. Driver tab 2 label: "Schedule" (most screens) or "Trips" (Notifications screens, one Account)? The component uses "Schedule" for Driver.
