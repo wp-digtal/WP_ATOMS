@@ -252,3 +252,37 @@ Hand-built in COMPASS variants: Table Filter Group Header (detached), Date Selec
 
 ### Technical pending
 Anchor (Frontend Only App), CarOutlined ×1 (Content Detail Pages), Button Close ×1 + ExpandAltOutlined ×1 (Drawers), Slot / Icon ×4 (GPS Map). Keys are in `ATOM_BC_SAFE_MIGRATION.md` routines' maps; import them first in a fresh session.
+
+## Defect found 1 Dec 2026: COMPASS variants lost component property connections (not fixed yet)
+**Marked on canvas 1 Dec; the user will check it. Do not fix without a new request.**
+
+**Impact in working files (checked 1 Dec by script; pages with new work only)**
+
+| File | Screens / components using an affected variant | Screen differs from the panel (may change after a fix) | List frame |
+|---|---|---|---|
+| Sub-contractor Driver `9gotNmv8gyNrMbzabQYWjV` (pages `12561:1478093`, `12546:1325923`) | 58 | 51: Filter Bar `Secondary Button` on but hidden (all 51); Action Button `Additional 1` off but shown (5 of them) | `12576:1732593` |
+| Fleet `0wGJrFQ9M5p24utxxvlMY5` (page `12014:293731`) | 172 | 1: Details Button `Show Action` on but hidden (`12055:348900`) | `12074:1476636` |
+| Route Point Manager, Personal Dashboard | 0 | 0 | none |
+
+Not covered: legacy pages, files not open in the bridge, slot properties, 6 layers replaced in COMPASS (no matching path), a few instances whose properties could not be read (55 Sub-con, 16 Fleet). Before fixing the library, compare the red screens after publishing. Routines `atomImpactScan.js`, `atomImpactMark.js`.
+ List frame `505:110925` ("⚠️ Check — list", right column, links to each set, per-variant detail); a red outline and numbered badge sit beside each set (layers "⚠️ Check…", delete them when done). Restore points "Before property check markers" / "Property check markers added (1 Dec 2026)".
+Read-only check of the 32 sets that have `Library` = Old / COMPASS on `💎 Business Components`: in **16 sets** the COMPASS variants have fewer layer-to-property connections than their Old twin (text, show / hide, slot). Introduced when the COMPASS variants were built; the library has been published since, so consumers who switch `Library` can lose overrides and toggles. Some gaps may be intentional where a part was replaced: check each.
+
+| Set | Node | Properties affected |
+|---|---|---|
+| Content Cell | `240:14314` | Label, Value (text), Hover Icon |
+| Table Filter Dropdown 2.0 | `44:15720`, `424:16538` | Apply Button / Apply Filter, Action Button, additional filters and content |
+| Sales/Row Content | `240:14372` | additional rows, Active Days cards |
+| Tab/Tab Item | `240:15025`, `424:16514` | Text, Counter |
+| Content Type | `68:22361` | Secondary Content |
+| BusCom-Header Text | `1:5560` | Action Button, Sub-header |
+| BusCom-Details Button 2.0 | `1:5676` | Show Action |
+| BusCom-Details Action Button 2.0 | `1:5656` | Divider, Additional 1 / 2 |
+| Filter Selected 3.0 | `40:15976` | Item 2-4 |
+| BusCom-Detail Header Content | `1:5587` | Action Area, Collapse Icon |
+| Filter Bar 3.0 | `21:9490` | search, filter icons, download, secondary button / datepicker, menu |
+| Content Detail Pages | `27:99317` | status / image / special-case toggles |
+| Detail Page Template 2.0 | `240:14948` | slots, tab, header, side-by-side toggles |
+| GPS Tracking | `136:5461` | counters, basic information, additional time |
+
+Fix: for each COMPASS variant, set `componentPropertyReferences` on the matching layers as in the Old twin, verify per set, then the user publishes. Content Cell sub-line text (`Text#1233:72`) is also unconnected on COMPASS.

@@ -6,7 +6,7 @@ Everything a session (or a person) needs to work on this product fast. Session m
 
 | Folder | What's in it | Read it when |
 |---|---|---|
-| `process/` | `LESSONS_LEARNED.md`: reviewer preferences, working rules, tool gotchas, a dated log | **At the start of every session**, and append to it after every task |
+| `process/` | `LESSONS_LEARNED.md`: reviewer preferences, working rules, tool gotchas, a dated log<br>`PRODUCT_DOCUMENTATION_FRAMEWORK.md`: how the product team documents a module on canvas and in comments (note catalogue, templates, hand-off checklist) | **At the start of every session**, and append to it after every task |
 | `design-system/` | `COMPONENT_MAP.md` + `component-map.json` (**the lookup**: element → real component → where → how → legacy replacement)<br>`FIGMA_DESIGN_SYSTEM.md` (web / COMPASS: files, tokens, house patterns, bridge techniques §4)<br>`FIGMA_MOBILE_DESIGN_SYSTEM.md` (mobile / Integral: anatomy, tokens, components, fast-build tips §5.2)<br>`FIGMA_COMPONENT_INDEX.md` (code → Figma: which frames and components each screen of the app was pushed to)<br>`COMPASS_TOKENS_KNOWLEDGE.md` (hex → COMPASS token, variable ids, how to bind without library import) | Before building, editing or tidying **any** Figma screen |
 | `modules/` | One file per module: `ACCOUNT_MANAGEMENT_`, `BUS_BOOKING_`, `CLAIMS_`, `DRIVER_LEAVE_`, `FLEET_`, `LIVE_TRACKING_`, `PERSONAL_DASHBOARD_KNOWLEDGE.md`, plus `CLAUDE_SESSION_CONTEXT.md` (web app business rules) | Before touching that module: ticket rules, frame ids per state, decisions, open questions |
 
@@ -43,3 +43,7 @@ Kept at the repo root on purpose (tooling and the nightly routine read them ther
   - update the module KB (frame ids, decisions);
   - when a new component is used, add a row to `COMPONENT_MAP.md`, then run the checker with `--write`.
 - `CHANGELOG.md` gets an entry in the same commit.
+
+**Documenting screens or preparing a hand-off:** follow `PRODUCT_DOCUMENTATION_FRAMEWORK.md`.
+
+**Moving a file to the new design system:** start at `MIGRATION_PLAYBOOK.md` (design-system), then `tools/find-component.py`.

@@ -12,6 +12,91 @@ minor).
 
 ---
 
+## 1 Dec 2026 — PD Home: approved Home A applied to the screens page
+
+- Product approved Home A + 3 notes (sticky highlights only with data, My Next Leave max 2 per page, no sort on Recent Activity); B kept as "Tab State" reference.
+- Pattern first: new PD/Home Highlights and PD/Recent Activity Table; PD/My Next Leave Card gets Style=A (Upcoming / Two leaves · Pager / Empty); PD/Home Leave Balances Card rebuilt from A1.
+- Screens page: old Home frames replaced by A1–A4 built from the components (PD KB "Home: product approved A").
+- Entry frame "Inside PD" (`41521:227439`) rebuilt on Home A1 with the profile dropdown kept (user: "Ya, update juga"); the Workspace entry frame shows the workspace and is unchanged.
+- Open items: no reference screen for >2 leaves (pager is a proposal); empty copy; meaning of "sticky".
+
+## 1 Dec 2026 — Personal Dashboard: pattern components page + screens on the components
+
+- `🧩 PD Pattern Components` (`41521:212528`): the existing PD business components checked against the current Production frames and moved there (ids unchanged); new PD/Filter Popover; Claim Details (Own) Pending / Cancelled rebuilt from Production; table footer spacing aligned.
+- `🏭 PD — Screens (pattern components)` (`41521:212889`): section 41091:22331 cloned and swapped (54 frames, 107 instances), verified by text and position diff. Production untouched.
+- Why: the user asked to do for PD what was done for Payroll, so the section can later be replaced.
+- Open items: 5 findings on the orange note; replace Production after review; old draft page and its 24 Nov rebuilt section left in place (ask the user).
+
+## 1 Dec 2026 — Payroll: Pending Confirmation tag to blue
+
+- All 49 Pending Confirmation tags (Production, pattern components, screens page) switched from Warning (orange) to Processing (blue), label kept.
+- Why: product feedback (Figma comment from Westpoint Digital to Daniel).
+
+## 1 Dec 2026 — Payroll: screens on the pattern components
+
+- New page `🏭 Payroll — Screens (pattern components)` (`43212:47162`): the 10 Production frames cloned with their docs and swapped to the Payroll pattern components; data carried as overrides; Line Item Row nested in Edit Card; Breakdown Table Filled got spare hidden rows. Production untouched.
+- Why: the user asked for a new page with the screens built on the pattern components.
+- Open items: 7 Production findings on the orange note (none fixed by the swap); replace Production after review.
+
+## 1 Dec 2026 — Payroll: pattern components page
+
+- New page `🧩 Payroll Pattern Components` (`43212:24665`) with 13 components / sets in 5 sections (building blocks, tables, containers, forms, modals & feedback), nested where they repeat; hand-built colours bound to COMPASS. Details in PAYROLL_KNOWLEDGE.md "Pattern components (1 Dec 2026)".
+- Why: the user asked to collect the Payroll patterns on a new page, like RPM and Fleet.
+- Judgment calls: added Breakdown Toggle Collapsed and Allowances · Empty (ticket needs them, no screen shows them); Production untouched.
+- Open items: 6 Production findings (summary totals on 3.1, dropdown vs text Item, Mode of Payment, optional label, blue filter popover, header cell width); swap Production after review.
+
+## 1 Dec 2026 — Knowledge: product documentation framework
+
+- New `PRODUCT_DOCUMENTATION_FRAMEWORK.md`: canvas structure, note catalogue and wording, state evidence, comment review loop, templates and hand-off checklist, learned read-only from the Employees (HR) Figma file.
+- Why: the user asked for it so future documentation matches how the product team works.
+
+## 1 Dec 2026 — Sub-contractor Driver: details drawer (MOVE-127, MOVE-644)
+
+- 37 drawers use `SCD/Details Drawer`, rebuilt to match the old content; status tags and open menus kept. Notes and questions on the page.
+- Found: 16 ATOM Business Component sets lack property connections on their COMPASS variants (audit doc); not fixed yet.
+
+## 1 Dec 2026 — Sub-contractor Driver: form fields on all form screens (MOVE-127)
+
+- 61 form screens now use 11 `SCD/Field` component sets (44 variants) built on COMPASS form items; 597 instances, verified. 13 open-picker states keep the previous field.
+- Small copy corrections (licence spelling, "Demerit Points", "e.g."); listed on the notes frame on the page and in the module KB §8.6.
+- Why: user asked to continue the migration to the new design system; next are drawer, modals, toasts and table.
+
+## 1 Dec 2026 — Fleet: ATOM Business Component switched to COMPASS
+
+- All new Fleet frames (207) and the 15 drawer variants now use `Library=COMPASS` for the page header, filter bar and drawer header. Overrides lost in the switch were restored and compared before / after (FLEET KB §7.7).
+- Visible change kept on purpose: status tags are 22 px instead of 20, so the Edit page header is 2 px taller.
+- Why: the user asked for the updated design system from ATOM Business Component and COMPASS, with the UI unchanged from the old screens.
+
+## 1 Dec 2026 — Migration playbook, component catalog and saved routines
+
+- New `MIGRATION_PLAYBOOK.md`, `migration-catalog.json` (COMPASS, ATOM Business Component, old-to-new map), `tools/find-component.py`, `tools/figma/routines/`.
+- Sub-contractor Driver: wave 1 rerun and verified on 125 screens (the 30 Nov batch had not persisted); spacing and popover fixes.
+
+## 30 Nov 2026 — Sub-contractor Driver: rollout wave 1 (MOVE-127)
+
+- New page with all 125 screens; new header, highlight cards and filter row applied. Form fields, drawer, modals, toasts and table still old.
+
+## 30 Nov 2026 — Sub-contractor Driver: migration pilot built (MOVE-127)
+
+- Listing, create form and detail drawer with approval modal rebuilt with ATOM Business Component and COMPASS; new components SCD/Field (10), SCD/Listing Header, SCD/Details Drawer, SCD/Confirm Modal with Overlay. Notes on the page. Waiting for review before applying to all screens.
+
+## 30 Nov 2026 — Personal Dashboard Home: variation B states (MOVE-3949, MOVE-3956)
+
+- New section `41495:142571`: approver of both, leave approver only, not an approver, only older pending items, empty states.
+- Why: the user picked variation B. It goes beyond the ticket, so Production frames wait for product approval.
+- Open items: product approval of B; questions on note `41496:147047`.
+
+## 30 Nov 2026 — Personal Dashboard Home: 3 variations (MOVE-3949, MOVE-3956)
+
+- New exploration section `41495:128636` (PD file, Production page): A strictly per ticket (approver + non-approver), B pending approval stays until the status changes (recommended), C "My pending requests" tab (default + open). All: Update column, no sorting, product's status colours, My Next Leave per biz req 3, no separate pending block. Details in `PERSONAL_DASHBOARD_KNOWLEDGE.md`.
+- Why: the user asked for 2–3 UI variations after product declined a separate Pending Approval block; B and C go beyond the ticket and are marked as proposals.
+- Judgment calls: newest update first; "Starts in … days" removed (not in the ticket); pending payment claims not kept beyond 7 days.
+- Open items: the user's pick; PM: pending beyond 7 days, pending payment, rejected / cancelled next leave, order / row limit, pay slip 7 vs 8 days, empty-state copy, zero-count highlight.
+
+## 30 Nov 2026 — Sub-contractor Driver: migration pilot prepared (MOVE-127)
+
+- User method (group, duplicate + update, re-arrange, find patterns, business components). Done: grouping, pattern inventory, pilot area with duplicates. Component swap waits for library parts (imports hang from this file).
+
 ## 30 Nov 2026 — Fleet: open findings fixed
 
 - Drawer close button (hand-built), Actions menu without repeated Download / Change History, GPS / Insurance data aligned, Documents Filled variant on edit pages, saved / suspended drawer data, auto-suspend date order, Change History sequence (FLEET KB §6.6).
@@ -148,6 +233,13 @@ minor).
 - Added frame `445:73994` in the ATOM Business Component file. It lists every component that is not fully COMPASS and the sub-components it uses from other libraries (user request: additional info for their audit). No components were changed.
 
 ## [Unreleased]
+
+### Changed — Fleet: single `Updated` worksheet with every flow (Figma, 30 Nov 2026, MOVE-125, MOVE-605–607, 600–604, 665–670, 780–799, 828, 978, 1700, 1828, 2547, 2554)
+
+- New section `Updated` (137 screens) laid out like the Route Point Manager worksheet, with a note under every screen and open questions in orange.
+- Components follow the old screens (one column, radios, old upload rows) and the live tickets; ticket audit added the missing flows and fixed eight rule errors (locked fields on edit, edit header, no actions when deactivated, permit tag, year default, driver link).
+- Why: the user asked for one section with all flows, no UI change from the old screens, and nothing missed from the tickets.
+- Open: ATOM BC `Library=COMPASS` switch; questions in `FLEET_KNOWLEDGE.md` §7.5.
 
 ### Added — Bus Booking: proposal page for trip card fixes + add-ons per trip vs per booking (Figma, 16 Nov 2026, MOVE-4581)
 

@@ -62,3 +62,80 @@ Old parts found on 8 sample screens and the likely replacement (to confirm with 
 - **ATOM BC is still not published**: the imported HeaderWrapper has only the old `Type / State / Status / Version` variants (no `Library`); in the source file the sets read CHANGED, Drawers Template UNPUBLISHED. The user must publish from the ATOM BC file, then rebuild can start.
 
 **Publish (30 Nov 2026):** the user will publish ATOM BC manually (the agent did not publish or open the publish dialog). Status before publishing, 33 items: 25 CHANGED, 8 UNPUBLISHED. UNPUBLISHED = 5 single components turned into sets in round 5 (Frontend Only App `497:108924`, Detail Pages Template - Old `496:43340`, Drawers Template `496:46301`, GPS Bottom Panel `497:107765`, GPS Map `497:108426`) and 3 duplicate-name sets that were already sets before this work (Tab/Tab Item `424:16514`, Tab/Tab Group `424:16506`, Table Filter Dropdown 2.0 `424:16538`): publishing those adds duplicate names to the library, so the user may leave them unticked. After publishing: re-import `ab0c3af2…` in the Sub-con file and check for the `Library` property, then build the 3-screen pilot.
+
+## 8. Migration started (30 Nov 2026)
+User's method: 1 group, 2 duplicate + update components, 3 re-arrange, 4 find repeated patterns, 5 convert to business components and apply. This answers question 4 of the on-page list in practice: parts without a library equivalent become new business components built from COMPASS.
+
+- **ATOM BC is now published** (32 CURRENT, 1 UNPUBLISHED), checked 30 Nov.
+- **Grouping (125 screens, plugin data `scdTypes`):** create form 49 (3 with modal), edit form 11, detail drawer over listing 12 + 8 with modal + 6 with toast, listing 24, SDC detail 7 + 3 with modal + 2 with toast, full detail page 1, other frames 2.
+- **Pattern inventory (plugin data `scdInv`, routine `scdInvCode`):** the legacy library already splits screens into repeatable parts.
+  - Form (61 screens), 10 field groups and 34 used variants: Fleet Owner 5, Full Name 2, Mobile 3, Date of Birth 3, Driving Licence 6, Vocational Licence 4, Traffic Offence 3, Phone Details 2, Vehicle Permit 4, Remarks 2.
+  - Listing (63): highlights (4 cards), filter row, table (frozen + scrollable columns, 6-7 states), footer + pagination.
+  - Drawer (36): header + actions, content sections. Modals 14 (5 kinds). Toasts 8 (4 kinds). Header wrapper 84 (create / edit / default / scrolled).
+- Old leaf sets inside the form fields are about 25 (form item, label, input, select, date picker, menu items, icons, button, tag).
+- **Shared Figma server:** all sessions use one `figma-console` server; the active file changes under you. Always pass `fileKey`; screenshot with `exportAsync` through `figma_execute`.
+- Library import of the updated ATOM BC sets into this file is slow (plugin data `scdBC` records the result).
+- **Pilot area built:** section `12554:1427780` (x 15200 on the consolidated page), Old / "New (to update)" copies of a listing with filter (`12554:1428715`), a create form (`12554:1430031`) and a detail drawer with approval modal (`12554:1431606`); the New copies are **still unchanged**. Method frame plus blue drop zone `12554:1427788`. Restore point "Before new component pilot (30 Nov 2026)". Screenshot-checked.
+- **Blocked:** every library import from this file hung (updated ATOM BC sets, then four single variants; plugin data `scdBC`, `scdBC2` stayed empty after several minutes). Do not retry in a loop. Next session: either the user drags one instance of each part into `12554:1427788` (list is written there), or reopens the plugin in this file and the first call imports one key. Variant keys (ATOM BC, Library=COMPASS): HeaderWrapper Default `059de7aa9c5176cfe3fc60db69e72274f6ed73c2`, Create `1fbb2278ff8a67318f44a1e132f3906156311166`, Edit `f5ddc8acff0d6946c99ea1670f3677c360d904e7`, Detail `a2455b6391f0a2e353cde6e8f238704a8c78ebac`, Scrolled `020cca96b06e06b071846ea447bc9d9d2af36f3a`; Filter Bar 1.0 `bfc40a8235db474a954ab65439f97fd627ccdc3f`; Drawers Template `316594616e1df812a8ab9b471bd55b9a7b80b240`; Detail Header Content Drawer `c7bdb2537abe8e1066805dafd0eb0b24bc83bd41`, Page `937541afc6d256b677acc8e144f3bd25c6008171`; Table Filter Dropdown New `dc8ed86b25857500eb160e114745064d4862ef86`.
+- Check before using them: ATOM BC's own open items (audit Round 5) apply, e.g. HeaderWrapper has three highlight cards while this listing needs four.
+
+### 8.1 Components in the file and first pilot screen (30 Nov 2026, afternoon)
+- **Working import path:** library imports hang through the desktop plugin, but run quickly through the official Figma MCP `use_figma` (server side). Use it only to `importComponentByKeyAsync(...).createInstance()` and leave the instance on the page (appending needs SF Pro Text, which the server does not have); then move it with the plugin. A user drag was not needed (nothing dragged was found in the file).
+- Library parts section `12557:1438253` (inside the pilot section): BusCom-HeaderWrapper Create/Default/Edit, Filter Bar 3.0, Drawers Template, Table Filter Dropdown, COMPASS form items (Text, Select, DatePicker, Phone, Textarea), Modal / Information, Buttons, Group Content Cell ×2.
+- **Pattern section** (`🧩 SCD Pattern Components`, plugin data `patterns`): 10 `SCD/Field · *` components for the create form default state, built from COMPASS form items (routine `scdFieldsCode`). Only the default variants; filled / open / error variants are still to add.
+- **Create form pilot done and screenshot-checked:** `12560:1439223` (was `12554:1430031`). Header = HeaderWrapper **Edit** variant. Differences from old: no chevron on the primary button, no delete icon on the offence card, old Side Navbar kept.
+- **Library naming issue to confirm:** in ATOM BC the HeaderWrapper variant `Type=Create` shows a detail-page header (statuses, Change History, Actions, Edit); `Type=Edit` is the one with Cancel / Save.
+- The timed-out listing run left nothing behind; redone in small timed steps and finished.
+
+### 8.2 Pilot complete, waiting for the user's review (30 Nov 2026)
+| Screen | New frame | Built with |
+|---|---|---|
+| Listing with filter | `12560:1455567` | `SCD/Listing Header` `12560:1455566`, Filter Bar 3.0, Table Filter Dropdown 2.0 (`12560:1462415`) |
+| Create form | `12560:1439223` | HeaderWrapper Edit, ten `SCD/Field · *` |
+| Drawer + approval modal | `12560:1470699` | `SCD/Details Drawer` `12560:1470671`, `SCD/Confirm Modal with Overlay` `12560:1470672` |
+Screenshot-checked; blue note beside each pair lists changes and open points; no overlaps. Pattern section sits right of the pilot.
+
+**Open points (ask the user):** HeaderWrapper variant names in ATOM BC (Create shows a detail header); table rebuild with the library table; side navbar (no equivalent); drawer Additional Information rows (library sample data now); modal without close button; one-line offence / vocational rows; primary button arrow and offence delete icon.
+
+**Next after approval:** add the missing field variants (34 in `scdInv`), listing table component, modal and toast variants, then apply per screen group to the 125 screens on a clean worksheet.
+
+**How to work in this file without timeouts:** small steps with time marks; fonts needed: SF Pro Text Regular / Semibold, SF Pro Semibold (loading other SF Pro styles hung a script); `detachInstance` of a listing screen takes up to 13 s; after switching a nested `Library` / `Line` variant, re-apply text.
+
+### 8.3 Pilot approved; rollout started (30 Nov 2026)
+The user approved the pilot ("Oke, lanjutkan semua"). Plan: new page "🆕 SCD — Updated (COMPASS + ATOM BC)" with copies of sections A-H (clone one section per call, plugin data `upd` = section code), then headers / highlights / filter bar, field variants, drawer / modal / toast, table component. Restore point "Before applying new components to all screens (30 Nov 2026)".
+**State:** the first clone call disconnected the plugin (several large sections in one call). Check which sections exist on the new page before cloning more.
+
+### 8.4 Rollout wave 1 done (30 Nov 2026)
+- New page `12561:1478093` "🆕 SCD — Updated (COMPASS + ATOM BC)": copies of sections A-H (plugin data `upd`), all 125 screens.
+- **Headers, highlight cards and filter row applied to all 125 screens** (routine `scdConvH`, about 2 minutes, no errors). Per screen plugin data `v2h` and `flags`. Kept old on purpose where a popover is open in the filter row (`filter-row-kept-popup-open`), where the header menu is open, and on the full-details page (`header-kept-special`). Checked by screenshot on a listing with filter and a create form only.
+- **Not yet applied:** form fields (the pilot default fields exist; other states need variants), drawer, modals, toasts, listing table. Side navbar stays old.
+- Exporting a whole large section with `exportAsync` disconnected the plugin: screenshot one screen or a few clones at a time.
+- Next: reconnect the plugin, read the flag summary, then form fields.
+
+### 8.5 Wave 1 redone and verified (1 Dec 2026)
+- A later check showed only 2 of the 125 screens had persisted from 30 Nov (the plugin crashed after the batch), although the batch had returned success. Rerun in batches; **verified 125 / 125** (`v2h=1`) in a separate call, restore points "After headers and filter rows on all screens (1 Dec 2026)" and "Filter row and spacing fixes on updated page (1 Dec 2026)".
+- Fixed after screenshots: 13 SDC screens had double 24 px padding (header shifted, filter row clipped); 4 filter rows showed the edge of a hidden popover. `scdConvH` patched for both.
+- Flags kept for review: filter popover open 14 (old filter row kept), header menu open 2, special header 2 (full details page and one hand frame), typed search text 2.
+- Screenshot-checked on a sample of screens, not all 125.
+
+### 8.6 Form fields applied to all form screens (1 Dec 2026)
+- **61 form screens** on page `12561:1478093`: the legacy `SCD-Form Content Wrapper` is replaced by a clipped `Form` frame (title "Basic Information" + `Fields` list). **597 field instances**, verified in a separate call (61 / 61, no old wrapper left). Screen plugin data: `fscan`, `fscan2` (full source texts), `fapplied`.
+- Components: 11 sets `SCD/Field · Fleet Owner / Full Name / Mobile Number / Date of Birth / Driving Licence / Vocational Licence / Traffic Offence / Phone Details / Driver Permit / Remarks` (sets `12568:1142169`-`12568:1142178`), 44 variants, in the pattern section `12557:1438588`. Root plugin data: `scdFieldMap2` (state hash → component), `scdFieldVariants` and `scdFieldApply` (routine code).
+- **13 open-picker states** (fleet owner, date of birth, driving licence, vocational licence, driver permit) keep the previous field, detached, layer name "Legacy field (open picker) — …".
+- Multi-select values use COMPASS Select `Type=Multiple`; character counters use Input `Show Count`; clear and delete icons are COMPASS `CloseOutlined` / `DeleteOutlined`.
+- Copy corrected: "Driving License Number" → "Driving Licence Number"; "Demerit point" → "Demerit Points"; "Eg. Speeding" → "e.g. Speeding"; "Select license type" → "Select licence type"; vocational button "Add Additional Traffic Offence Record" → "Add Additional Vocational Licence".
+- Visible differences: control height 32 (was 40), so more of the form shows on a screen; one create screen had double 24 px padding, fixed.
+- First build had truncated texts (source scan cut at 40 characters) and missing "Valid" tags (text inside nested instances missed by `findAll`); all variants were rebuilt in place from a full walk, then compared by text: only the intended copy change differs.
+- Restore points: "Before rebuilding field component variants", "Before applying field components to forms", "Form fields verified on updated page" (all 1 Dec 2026).
+- Open questions: notes frame on the page and `HANDOFF.md` §0.1 C2 items 7-8. Next: drawer, modals, toasts, table.
+
+### 8.7 Details drawer applied (1 Dec 2026)
+- **37 drawers** on page `12561:1478093` (36 in listing screens + the full-length frame in section B) are instances of `SCD/Details Drawer` `12560:1470671`; verified in a separate call (tags and menu match, no legacy drawer left). Screen plugin data `dscan`, `dapplied`; routine `scdDrawerApply`.
+- Component rebuilt from the real legacy content (the pilot version was condensed and used library sample rows): sections "Basic Information" and "Additional Information" built with ATOM Group Content Cell / Content Cell (`Line=3` for sub lines). Content is the same on every drawer; only status tags and the open Actions menu differ (instance overrides). Tag mapping: Active / Approved → Success, Pending Information → Default, Pending Approval → Processing, Suspended → Warning.
+- Changes against the old drawer: licence spelling; "Reason for Suspension" (previously outside the visible width) on its own row; offence "8pt · 15 January 2024" on one line; menu item "Select menu item" → "Approve".
+- Ticket check (MOVE-644, read 1 Dec): status-dependent actions and missing states are listed in `HANDOFF.md` C2 9-11 and on the notes frame.
+- ATOM Content Cell COMPASS variants do not connect Label / Value to component properties: text is typed on the layers.
+- Restore points "Before detail drawer rollout", "Detail drawer applied on updated page" (1 Dec 2026). Next: confirmation modals, toasts, listing table.
+
+### 8.8 Markers for the ATOM component defect (1 Dec 2026)
+58 screens / components badged ("⚠️ Check ATOM…"), list frame `12576:1732593` on page `12561:1478093`; 51 differ from the panel setting (hand-hidden secondary button in the filter bar; 5 drawer menus). Details: ATOM audit doc. Delete the badges after the user's check.

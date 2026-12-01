@@ -258,3 +258,113 @@ User: "Ya, perbaiki" (findings #1–5, #8–10 of §6.5; #6 rejection reason and
 - **#8 Auto-suspend dates** (component variant): Road Tax expired 25 Nov 2026 → Suspended On 26 Nov 2026, 12:00am (9 hours ago) → Last Updated 26 Nov 2026, 9:15am by Sing Yeen. Dataset "today" = 26 Nov.
 - **#9 Change History** `12022:460291`: rows now Create → Edit Chassis → Send for Approval → Reject → Send for Approval (Rejected → Pending Approval, 26 Nov 8:40am) → Approve → Suspend. The Road Tax edit row was dropped to keep 7 rows.
 - Still open: #6 (show rejection reason on Edit when Rejected?) and #7 (in-UI open question in the save-confirm modal) — both wait for PM answers (C4).
+
+## 7. Final "Updated" worksheet round (30 Nov 2026, in progress)
+
+### 7.1 What the user asked (30 Nov)
+- Deliverable: **one new section** on page `12014:293731` holding **every Fleet flow**, laid out like the Route Point Manager worksheet (`ROUTE_POINT_MANAGER_KNOWLEDGE.md` §3.2), built with the updated design system (COMPASS + ATOM Business Component `Library=COMPASS`). The side-by-side sections stay as reference.
+- Re-read the tickets; where a screen differs, update the screen; always add notes; no note names an AI or tool.
+- **UI must not change from the old screens** ("Secara UI tidak boleh ada perubahan dari screen lama"). If ATOM BC has no equivalent for a part, leave it. Mark anything that needs confirmation.
+- ATOM BC: the user published it on 30 Nov (all sets used by Fleet read `CURRENT`).
+
+### 7.2 Ticket re-read (live Jira, 30 Nov; read-only)
+Jira Westpoint is reachable again. Read: MOVE-600–607, 649, 665–670, 780–783, 789, 790, 792, 797, 799, 800, 828, 978, 1700, MOVE-2547, 2554, 1828 (Fleet + B), 2295, Fleet UAT bugs 1147–1149, 1236, 1238, 1240, 1288, 1329, 1330, 1350, 1364–1366, 2051, 2053, 2054, 2255, 2267, 2339 and open bugs 1680, 1681, 1684. Not viewed: images inside tickets (header / actions / highlight card references of MOVE-1828).
+
+Answers the tickets give to older open questions: required fields per create / approve flow (MOVE-665–669, 799); an Approved vehicle is **never** re-approved and its Chassis Number is **not editable** (MOVE-670, 601); expiry fields that auto-suspend = road tax, fire extinguisher, COE, VPC, permit, insurance, with tags Pending / Valid / Expired only (MOVE-790, 792); suspend / deactivate / approve / reject / unsuspend modal copy (MOVE-602–604, 670); duplicate Chassis / Plate copy (MOVE-828); Vehicle Code removed (MOVE-828); Vehicle Type stays in form and details (MOVE-665).
+
+### 7.3 Result (30 Nov 2026, done)
+- **Section `Updated` `12055:348724`** on page `12014:293731` (x 13000, y 0, 36454 × 50171): 137 screens, 6 title banners, one flow label per screen, 35 arrows between neighbouring steps, blue "Notes" under every screen, orange "Needs confirmation" boxes and a summary box. No overlaps. Columns: Listing · Details + Change History · Create · Edit · Status & Approval.
+- Restore points: "Before Fleet worksheet and ATOM BC update (30 Nov 2026)" (`2427581088060309399`), "After Fleet Updated worksheet and ticket coverage (30 Nov 2026)" (`2427686645455754882`).
+- The side-by-side sections stay as reference. They use the same components, so their screens changed too; their stale row notes were rewritten and rows re-spaced (no overlaps). Pattern section `12022:591644` re-stacked below them.
+- No AI or tool name in node names or note texts (swept). Version titles could not be listed (the connector's Figma token for history has expired); the titles saved in this round contain none.
+
+**Components changed or added** (section `12022:591644`):
+| Component | Id | Change |
+|---|---|---|
+| `Fleet/Form Section` | `12023:596498` | Rebuilt: one column, old wording, radios and checkboxes, ticket fields; new variants Sub-con (Empty / Filled), equipment Error, Others type, Others make |
+| `Fleet/Expiry Field` | `12051:892092` | New: available / pending radios, date, Valid / Expired tag, error (MOVE-2547) |
+| `Fleet/Upload Field` | `12051:892358` | New: old upload layout; Image / Document / Other, empty, uploaded, no remove, locked, error, several files |
+| `Fleet/Permit Block` | `12022:594902` | Old permit card, type + expiry with tag, no permit number; Others variant |
+| `Fleet/Vehicle Details Drawer` | `12022:593745` | Statuses as fields, new field order, Documents, Additional Information per MOVE-1828; records Draft, Pending Approval, Rejected, Approved, Suspended, Suspended pending, Deactivated, Auto-suspended, Sub-con (+ suspended / deactivated); no Actions when deactivated |
+| `Fleet/Vehicle Table` | `12022:594198` | "Updated By" removed |
+| `Fleet/Highlights Row` | `12022:594435` | 7 cards, no "Filter" link |
+| `Fleet/Change History Table` | `12022:594248` | Rows per MOVE-1700 |
+| `Fleet/Form Actions` | `12022:594528` | Cancel / Create / Send for Approval; Edit variants Cancel / Save (/ Send for Approval) |
+| `Fleet/Toast Error` | `12055:348063` | New (MOVE-2547 copy) |
+
+Edit pages use the ATOM header variant `Type=Edit` ("Edit {plate}", approval status below, its own buttons hidden).
+
+**Build routines** (root plugin data of the Fleet file): `fleetBuildLib`, `fleetRefs`, `fleetDrawerBuild`, `fleetModalBuild`, `fleetFrameBuild`, `fleetEditBuild`, `fleetWSBuild`, `fleetXBuild`, `fleetNormalize`, `fleetWSSpec` (rows: key, source, name, flow label, arrow, note, question), `fleetWSMap` (key → frame id), `fleetWSLayout` (rebuilds labels, notes, arrows from the spec), `fleetSideLayout`, `fleetCheck`. Run with `await (new Function('return (async()=>{'+figma.root.getPluginData(NAME)+'})()'))()`. To change a note, edit `fleetWSSpec` and run `fleetWSLayout`.
+
+### 7.4 Coverage matrix (live tickets, 30 Nov; screen keys, ids in 7.5)
+| Ticket | Flow / rule | Screens | Status |
+|---|---|---|---|
+| 600 | Create own / sub-con, buttons, cancel, saved, sent, documents, images, duplicate checks | C1–C9, C19–C25, C37–C40, L12 | covered; Log Card auto-fill not designed (stretch goal) |
+| 601 | Edit rules per status, locked fields, driver status, documents, duplicates, save / send / cancel | E1–E23 | covered |
+| 602 | Suspend manual, blocked by trips, automatic by sub-contractor, from page | S1–S5, S25, S27, D10 | covered |
+| 603 | Unsuspend, not available, automatic after fixing dates | S6–S9, E23 | covered |
+| 604 | Deactivate manual, blocked, automatic, no actions afterwards | S10–S14, S26, D6, D10 | covered |
+| 605, 797 | Columns, sort, search, date range, filters, create access, view only | L1–L10, L13, L20–L24 | covered except row View / Edit actions (question) and filter tags |
+| 606 | Drawer per status, sub-con, view only, full page and its actions, files | D1–D11 | covered; Maintenance & Service, Trip History pending build |
+| 607, 789 | 7 cards and each quick filter | L1, L11, L14–L19 | covered |
+| 665 | Basic fields, owner list, chassis length, type options / Others, driver options | C1–C4, C10, C29–C31, C15 | covered |
+| 666, 783 | Equipment, On-board Unit validation, first aid | C7, C12, C36 | covered |
+| 667, 799 | Certificates, carpark, permits and options | C13, C14, C34, C35 | covered |
+| 668 | Specifications, make Others, current year default | C8, C32, C33 | covered (lists are examples) |
+| 669, 799 | Financial data, payment plan, registration date | C7, C8, D3 | covered |
+| 670 | Approve / reject, expired copy, own record, from page, suspended vehicle | S15–S23, S27, S28, D4, D11 | covered |
+| 780, 782, 790, 2547 | Pending / available, tags, error toaster and field copy | C11, C12, C18, E16 | covered |
+| 781 | Bus check, sub-con approve requirement | C7, C41, D1 | covered |
+| 792, 1364 | Expired date prompts (one and two), suspended by System | C23, C42, C43, E12, S24 | covered |
+| 800 | One view permission | L13, D8 | covered |
+| 828, 1236 | No vehicle code, several owners, duplicate copy | L4, C5, C6, C9, C30, D7, E11, E21 | covered (copy conflict, question) |
+| 978 | In-flow sub-con driver | C15–C17 | covered (fields to confirm) |
+| 1700 | Table, search, no result, filters, options, date, all edit types | H1–H8 | covered |
+| 1828, 2295, 1149 | Buttons, drawer layout, table, cards, filter overlay, edit header, return to listing | D1–D9, E4, E8, L1, L9 | covered; side-navigation order not applied; reference images not seen |
+| 2554 | One-page form | C and E screens | covered |
+| 1238, 1240 | Auto suspend / deactivate with sub-contractor | S25, S26 | covered |
+| 1329, 2051, 2054 | Save prompts for pending vs approved | E6, E9, E18 | covered |
+| 1330, 1365, 2053, 2097, 2267, 2339 | Driver and owner option rules | C3, C15, C30, C10, L21 | covered |
+| 1288, 1350, 1366, 2255, 1680, 1681, 1684 | Server / API defects | E11 (1684) | no other UI change |
+| 649, 726, 727, 750, 751, 779, 784, 786–788, 798, 2319, 2673 | To Define, replaced or removed | - | not designed (summary box) |
+
+### 7.5 Screen ids (`12055:` unless shown) and open questions
+- Listing: L1 348725, L2 348733, L3 348741, L4 348749, L5 348757, L6 348765, L7 348773, L8 348781, L9 348789, L10 348798, L11 348806, L12 348814, L13 348822; L14–L19 `12059:258687, 258695, 258703, 258711, 258719, 258727`; L20–L24 `12059:258642, 258651, 258660, 258669, 258678`.
+- Details: D1–D9 348830, 348840, 348850, 348860, 348870, 348880, 348890, 348900, 348910; D10 `12059:258735`, D11 `12059:258853`.
+- History: H1–H5 348920, 348928, 348936, 348944, 348952; H6–H8 `12059:258971, 258979, 258988`.
+- Create: C1–C9 348960, 349024, 349088, 349152, 349216, 349280, 349344, 349408, 349472; C10–C18 349536, 349600, 349664, 349728, 349792, 349856, 349921, 349987, 350052; C19–C28 350117, 350181, 350192, 350258, 350269, 350335, 350401, 350409, 350419, 350431; C29–C43 `12059:258996, 259060, 259124, 259188, 259252, 259316, 259380, 259444, 259508, 259572, 259636, 259701, 259765, 259829, 259895`.
+- Edit: E1–E14 350442, 350453, 350464, 350474, 350538, 350602, 350666, 350677, 350741, 350807, 350871, 350935, 351001, 351067; E15–E23 `12059:259906, 259970, 260034, 260045, 260056, 260120, 260184, 260248, 260312`.
+- Status: S1–S13 351077, 351087, 351099, 351111, 351122, 351134, 351144, 351156, 351167, 351177, 351187, 351199, 351211; S14–S26 351222, 351234, 351244, 351256, 351267, 351279, 351290, 351300, 351312, 351324, 351335, 351345, 351356; S27 `12059:260323`, S28 `12059:260333`.
+
+**Open questions** (each is an orange box on its screen):
+1. Listing: per-row View / Edit actions (605)? Side-navigation order (2295)? Keep "Last Updated On" label? Hide cards that count 0? Expired road tax in the 789 count? Highlight copy from the 1828 image. Create menu labels.
+2. Details: keep Change History / Download in the header (old drawer: Actions + Edit only)? Keep Approved On / By? Full-page layout and breadcrumb. History as page or drawer tab; System entries.
+3. Conflicts between ticket and old screen: Safety Belt Check checkbox vs Yes / No / Not Sure; first aid "Not Sure"; payment plan default Per Year vs Per Month; Vehicle Status no longer in the edit header.
+4. Ticket conflicts / gaps: two duplicate-plate messages (828 vs 1236); duplicate link (600 vs 828); deactivation-blocked copy says "suspend" (604); approve copy about payments for own vehicles; "[action]" button labels; reason max length; Unsuspend and Approve unavailable: hidden or disabled; image / document size limit.
+5. Copy missing (`{{refer to copy}}` or drafted): field errors, success messages, tooltips, discard and send dialogs, save-without-approval body, driver-not-active message, "Others" input labels.
+6. Not from any ticket: Send for Approval in the drawer Actions menu; sub-con driver fields (from struck-out 600 text).
+
+**Known gaps:** Form items are the AntD set already in the file; dialogs, toasts, tooltip, table footer, empty state, uploaded-file rows, permit card and full details page are built locally. Applied-filter tags are not drawn. Date picker month grids and Vehicle Make lists are sample values.
+
+- **1 Dec:** the ATOM BC parts now use `Library=COMPASS` (§7.7).
+
+### 7.7 ATOM BC `Library=COMPASS` switch (1 Dec 2026, done)
+- Restore points: "Before Fleet ATOM BC COMPASS switch (30 Nov 2026)" `2427697652955147996`, "After Fleet ATOM BC COMPASS switch (1 Dec 2026)" `2427793761409262278`.
+- Switched: `BusCom-HeaderWrapper`, `Filter Bar 3.0`, `BusCom-Detail Header Content` in section `Updated`, the six side-by-side sections and the 15 `Details Drawer` variants: 207 frames, none left on `Old`. `OLD …` reference frames use none of these. The user accepted the library update in the Fleet file first.
+- Checked: every frame's visible texts, positions and sizes equal the before-state; 419 component exports compared before / after, differences repaired and the repaired ones re-exported; no overlaps in any section; the saved file (read through the official MCP) shows no `Old` in `Updated`. One full screen screenshot-checked; whole screens were not pixel-compared, only the switched parts.
+- Restored by hand after the switch: hidden menu items, separator and header buttons; disabled text colour on buttons; menu hover / disabled states; date-range focus border; filled search inputs with clear icon; hover colour on "Create vehicle".
+- Kept as the design system draws it: status tags 22 px instead of 20 (Edit page header 2 px taller); tag variants Approved → Success, Rejected → Error, Pending Information → Default with the same colours and labels.
+- Routines (root plugin data `fleetCompassLib`, `fleetCompassSwap`, `fleetCompassSync`, `fleetCompassStep`, queue in `fleetCompassQueue`; per-frame before-state `fleetSnap`) can be reused for another library switch.
+
+### 7.6 Tool notes
+- After a library update adds a `Library` property, existing instances sit on `Old`. `setProperties({Library:'COMPASS'})` loses overrides on layers that were restructured (date selector, header title, tags, hidden buttons): copy them from a clone of the old instance.
+- Some swaps stall for minutes ("Unable to establish connection to Figma"); the plugin then refuses further commands until it is reopened. Keep Figma in front and the Mac on power (about 1–3 s per frame then, 25 s or more in the background), work in small batches with a stored queue so a stall loses nothing.
+- Text snapshots miss state-only overrides (hover, disabled, focus, fills): export each swapped part before and after and diff the images.
+- The official MCP `use_figma` cannot edit text here (`SF Pro Text` is not on the server); use it only to read.
+- `loadFontAsync(node.fontName)` with unavailable fonts (SF Pro) never returns and blocks the plugin: preload `{family, style}`, once.
+- `importComponentByKeyAsync` of new ATOM BC variants hangs in this file; after one hang the plugin may need reopening. Do not retry.
+- Page-wide `findAll` is too heavy here: check one section per call.
+- A header can hold hidden twins (two status tags): pick the visible one.
+
+## Markers for the ATOM component defect (1 Dec 2026)
+172 screens / components on page `12014:293731` badged ("⚠️ Check ATOM…"), list frame `12074:1476636`; 1 differs from the panel setting (`12055:348900`). Nothing in the design itself changed. Details: ATOM audit doc.

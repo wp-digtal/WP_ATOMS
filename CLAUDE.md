@@ -4,6 +4,8 @@
 
 **All knowledge lives in `knowledge/` (reorganised 8 Nov 2026). Start at `knowledge/README.md`.** It has `process/` (lessons), `design-system/` (Figma docs plus `COMPONENT_MAP.md`, the component lookup) and `modules/` (one KB per module). Docs refer to each other by bare file name, and names are unique, so find any `NAME.md` mentioned below with `find . -name NAME.md`. Run `python3 -I tools/check-knowledge.py` after editing docs; it checks for missing references, duplicate names, secrets, and that the component map is in sync.
 
+**Migrating a design from the old libraries to the new ones? Read `knowledge/design-system/MIGRATION_PLAYBOOK.md` first (method, key lookup, fast import, routines, traps).**
+
 Standing instructions for Claude sessions on this repo. Structural reference
 lives in `DEVELOPER_GUIDE.md`; module business rules live in
 `CLAUDE_SESSION_CONTEXT.md`; the Figma design system (tokens, component
