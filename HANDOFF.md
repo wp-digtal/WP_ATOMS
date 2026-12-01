@@ -6,7 +6,7 @@ The user said (10 Nov 2026): *"bangun hand off md … kalau nanti saya pindah AI
 
 ---
 
-## 0.1 Latest session handover (30 Nov, updated 1 Dec 2026) — read before anything else
+## 0.1 Latest session handover (30 Nov, updated 1 Dec 2026 evening) — read before anything else
 
 This section is the current state. Older sections below are background; where they disagree, this section wins.
 
@@ -25,10 +25,10 @@ This section is the current state. Older sections below are background; where th
 | 2 | **Sub-contractor Driver** (file `9gotNmv8gyNrMbzabQYWjV`, MOVE-127) | Page `12561:1478093`: headers / highlights / filter row (125 screens), form fields (61 screens) and **details drawer (37 drawers), all verified 1 Dec**; notes frame on the page | Confirmation modals, toasts, listing table | Answers C2 (not blocking the next step) | `SUBCON_DRIVER_KNOWLEDGE.md` §8.6–8.7 |
 | 3 | **Route Point Manager** flow coverage (file `qXIP07mlgJiPFHHmfeONIv`, MOVE-131) | Done: worksheet `Updated` `14724:113616` has 67 screens (36 new) | Apply the answers to C3 and the leftovers | Answers C3 (shown to the user 30 Nov, no reply yet) | `ROUTE_POINT_MANAGER_KNOWLEDGE.md` §3 |
 | 4 | **Fleet** `Updated` worksheet (file `0wGJrFQ9M5p24utxxvlMY5`) | 1 Dec: done, 137 screens `12055:348724`, ticket audit applied, ATOM BC switched to `Library=COMPASS` on all 207 new frames and verified | Apply the answers to the open questions | User / PM answers | `FLEET_KNOWLEDGE.md` §7.3–7.7 |
-| 5 | **Payroll** pattern components (file `BVlJMgTBbvNEKEuL4krzv5`) | 1 Dec: page `🧩 Payroll Pattern Components` `43212:24665` (13 components) and page `🏭 Payroll — Screens (pattern components)` `43212:47162` (10 screens swapped, routine `payrollSwap`); Production untouched | User reviews; then replace Production and fix the 7 findings (orange note `43212:101817`) | User review | `PAYROLL_KNOWLEDGE.md` "Pattern components (1 Dec 2026)" 1 Dec: Pending Confirmation tag → blue (Processing) on all pages, product feedback. |
-| 6 | **Personal Dashboard** pattern components (file `1FCRdGhHru6czP5P6h06kH`) | 1 Dec: `🧩 PD Pattern Components` `41521:212528` (existing PD/ components moved, ids kept; PD/Filter Popover new; 2 Claim Own variants rebuilt) and `🏭 PD — Screens (pattern components)` `41521:212889` (54 frames swapped, verified); Production untouched | User reviews; then replace section `41091:22331`; decide on the old draft page `41116:149163` | User review; product on Home Variation B | PD KB "Pattern components page + screens" (1 Dec 2026) Old draft page `41116:149163`: user said keep as is (1 Dec). |
+| 5 | **Payroll** (file `BVlJMgTBbvNEKEuL4krzv5`, epic MOVE-3411) | 1 Dec: pattern page `🧩 Payroll Pattern Components` `43212:24665` (13 components) + screens page `🏭 Payroll — Screens (pattern components)` `43212:47162` (10 screens on the components, routine `payrollSwap`, map `payrollScreensMap`). Pending Confirmation tag = **blue** (`Tag / Status` Processing) everywhere, incl. the pattern (product feedback). Production `43004:150983` untouched | User reviews the screens page; then replace Production; fix the 7 findings (orange note `43212:101817`) | User review + C5 | `PAYROLL_KNOWLEDGE.md` "Pattern components (1 Dec 2026)" and "Pending Confirmation tag = blue" |
+| 6 | **Personal Dashboard** (file `1FCRdGhHru6czP5P6h06kH`) | 1 Dec: pattern page `🧩 PD Pattern Components` `41521:212528` (old draft components moved in, ids kept; new PD/Filter Popover, PD/Home Highlights `41524:807288`, PD/Recent Activity Table `41524:807692`, My Next Leave `Style=A`) + screens page `🏭 PD — Screens (pattern components)` `41521:212889` (all frames on the components; Home = **A1–A4** `41524:807794` / `810636` / `813442` / `815431`; Entry "Inside PD" `41521:227439` on Home A). Production section `41091:22331` untouched. Old draft page `41116:149163`: **keep as is** (user, 1 Dec) | User reviews; then replace section `41091:22331` with the screens page | User review + C6 | PD KB "Pattern components page + screens" and "Home: product approved A + 3 notes" |
 
-**Personal Dashboard Home (1 Dec, final): product approved Home A + 3 notes (user); applied on the PD screens page as A1–A4 `41524:807794` / `810636` / `813442` / `815431` (+ Entry "Inside PD" `41521:227439` on Home A) with updated Home components (PD KB "Home: product approved A"). Earlier the same day: request to apply B stopped — section `41495:128636` now titles A "Same as Ticket" with a product note and B "Tab State"; B-states section `41495:142571` and B4/B5/C/notes were deleted. Ask the user which is approved (PD KB, "Home B approved request — stopped").** Earlier, **(30 Nov, late):** 3 variations built (section `41495:128636`); **the user picked B** (pending stays until the status changes) and all its states are in section `41495:142571` on `🏭 Production`. Production Home frames unchanged. **Next:** product approves or declines B (it goes beyond MOVE-3949; fallback = A) and answers the questions on note `41496:147047`; then replace the old Home frames after the user's go-ahead (PD KB, "Variation B selected"). **Fleet:** moved to a separate background session on 30 Nov, which asked the user to confirm scope and whether to publish ATOM BC first.
+**Personal Dashboard Home (final, 1 Dec):** product approved **Home A + 3 product notes** (note `41501:149485`: highlights sticky but only shown when they have data; My Next Leave max 2 per page; Recent Activity has no sort). Variation B (titled "Tab State" in section `41495:128636`) is a reference only. Applied on the PD screens page (row 6); **not yet on Production**. The B-states section `41495:142571`, B4/B5, C and the 30 Nov notes were deleted by product. Older history: PD KB "Variation B selected" and "Home B approved request — stopped".
 
 Older backlog, untouched today: PD audit #2 #3 #6 #8 #11 #12 #13 (§7.1), Live Tracking COMPASS conversion, nightly Leave routine without a Jira connector (§3.3).
 
@@ -46,6 +46,12 @@ User's task: (1) new page, (2) collect all screens, (3) recap all flows using th
 - Next, in this order: confirmation modals (14, `SCD/Confirm Modal with Overlay`), toasts (8, COMPASS Message), listing table (new business component on COMPASS Table). Side navbar stays old.
 - How: `MIGRATION_PLAYBOOK.md` (import through the official Figma MCP, move with the desktop plugin, resumable per-screen script, verify in a separate call, save a version).
 - Still unchecked by eye: only a sample of screens was screenshot-checked.
+
+#### B3. Payroll and Personal Dashboard: how to resume (1 Dec)
+- **Method (same for every module, RPM / Fleet / Payroll / PD):** 1) pattern components page (only states the screens/tickets need; data = overrides; small components nested in big ones; library instances stay inside; COMPASS-bound colours) → 2) screens page = clones of Production swapped to the components → 3) user review → 4) only then replace Production. **If a change needs a pattern update, update the pattern first** (user, 1 Dec). Production is never edited without a go-ahead.
+- **Resume routines** in each file's root plugin data: Payroll `payrollSwap`, `payrollScreensMap`; PD `pdSwap`, `pdFrameSwap`, `pdScreensMap`, `pdVerifyCode`, `pdPosCode`. Fleet `fleetDrawerSwap`, `fleetFormSwap` (Fleet file). Usage is in each module KB.
+- **Feedback rounds:** apply to Production, the pattern page AND the screens page (e.g. the Pending Confirmation colour went to all three). A `Tag / Status` variant swap resets the label; set it back, main components first.
+- Both screens pages have an orange findings note (Payroll `43212:101817`, PD `41522:806613`); keep them current.
 
 ### C. Questions waiting for the user / PM
 
@@ -84,13 +90,25 @@ User's task: (1) new page, (2) collect all screens, (3) recap all flows using th
 
 **C4. Fleet** (orange boxes in section `Updated`, list in KB §7.5): row actions, side-navigation order, highlight rules, drawer header buttons and Approved On / By, full page, old-screen vs ticket conflicts (safety belt, first aid, payment plan), duplicate-plate and deactivate copy, missing copy, send-from-drawer shortcut, sub-con driver fields. Earlier C4 items (required fields, re-approval, Vehicle Type, highlight count) are answered by the tickets.
 
+**C5. Payroll** (orange note `43212:101817`, KB)
+1. Replace Production with the screens page: when?
+2. Draw the Breakdown **Collapsed** state and **Allowances · Empty** on screens? (MOVE-4481 says default collapsed; neither is on a screen yet.)
+3. Findings to fix after review: summary in Edit 3.1 not synced with Gross header ($3,950 → Deductions $850 / Net $3,100); 3.1 Item fields still dropdown (decision 26 Nov = text input); Mode of Payment still dropdown (MOVE-4482 24 Nov = text input); "(optional)" on Unpaid Leave only in 3.2; filter popover blue border + no Apply; "Item" header cell narrower than the column; 4.1/4.2 toggle label still "Hide allowances breakdown (3)".
+4. Older PM items: inline vs collapse, "remains confirmed" typo in MOVE-4482, copy master entries, Mode of Payment options.
+
+**C6. Personal Dashboard** (orange note `41522:806613`, KB)
+1. Replace Production section `41091:22331` with the screens page: when?
+2. Home A notes: product's "check right screen" example for >2 next leaves does not exist — the pager in A3 is our proposal; does "sticky" mean highlights stay visible on scroll; empty-state copy for Recent Activity / My Next Leave.
+3. Apply `PD/Container` to screens? Keep or delete the Claim "Pending Payment" variant (no frame uses it)?
+4. Production findings: My Claims Amount column offset 58 px behind drawers (9 frames); modal placeholder copy inconsistent; Leave vs Claims table footer position; two frames without 🟢.
+
 ### D. Tools on this Mac (30 Nov)
 
 - **Figma:** `figma-console` MCP, **Local Mode**, several files at once. The user opens the Desktop Bridge plugin in each file; check with `figma_list_open_files`. `figma_execute` takes `fileKey`; screenshots use the **active** file, so `figma_navigate` with `lock: true` first. §3.1 and `CLAUDE.md` still describe the old Southleft / Cloud Mode setup and are out of date on this point.
 - Publishing a library is not possible through the plugin.
 - **Plugin pitfalls:** pass `timeout` up to 300000; a timed-out script keeps running and blocks later calls, so wait and inspect before retrying (if stuck, ask the user to reopen the plugin). Library imports and some swaps hang for minutes (workaround used 30 Nov: import with the official Figma MCP `use_figma`, KB Sub-con §8.1); a timer inside the script may not fire during an import. Cached ids of imported components can become null after a reconnect. If several `figma-console` servers run, see "Tool setup" in `ATOM_BC_SAFE_MIGRATION.md`.
 - Official Figma MCP: usable for reading (`create_session`, `get_metadata`, `get_libraries`) when the bridge is busy.
-- **Jira:** worked for an earlier agent (cloud `e42e860c-a0bf-47e3-8f55-c39fb332b7c5`, read-only), but on 30 Nov later in the day the account `ai1@…` only reached the `bluesilosg` Confluence site — Westpoint Jira was NOT granted. Check `getAccessibleAtlassianResources` first. The connector still uses the V1 endpoint, removed on 1 Mar 2027: tell the user to re-add it.
+- **Jira:** worked for an earlier agent (cloud `e42e860c-a0bf-47e3-8f55-c39fb332b7c5`, read-only), but on 30 Nov later in the day the account `ai1@…` only reached the `bluesilosg` Confluence site — Westpoint Jira was NOT granted (same on 1 Dec for this account: only the `bluesilosg` Confluence site). Check `getAccessibleAtlassianResources` first; when Jira is missing, use the ticket summaries in the module KBs and say so. The connector still uses the V1 endpoint, removed on 1 Mar 2027: tell the user to re-add it.
 - `node_modules` is absent: run `npm install` before `npx tsc --noEmit`.
 
 ### E. Fleet resume point
