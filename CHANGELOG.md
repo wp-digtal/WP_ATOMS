@@ -12,6 +12,12 @@ minor).
 
 ---
 
+## 1 Dec 2026 — Mobile Apps: pattern components page (pilot)
+
+- New page `🧩 Mobile Pattern Components` in the Mobile Apps Design file with 6 components built from production clones: Nav/Bottom Tab Bar, Nav/Top Bar, Notifications/Row, Auth/Login Card, Account/Info List, Header/Greeting. `Role` variant (Passenger / Driver) where the apps differ. Production pages untouched. Why: user request (study the Driver and Passenger pages, turn repeated patterns into components, use Role variants). Details and questions in `MOBILE_PATTERN_COMPONENTS.md`.
+- Same day, batch 2: Trip/Tabs, Trip/Empty State, Trip/Alert Banner, Trip/Next Trip Banner, Trip/Active Card (Role), Trip/Driver Trip Sheet, Feedback/Form (Role).
+- Open items: map controls, route timeline as its own component, Leave / Claims rows; the questions in the KB §6.
+
 ## 1 Dec 2026 — PD Home: approved Home A applied to the screens page
 
 - Product approved Home A + 3 notes (sticky highlights only with data, My Next Leave max 2 per page, no sort on Recent Activity); B kept as "Tab State" reference.
