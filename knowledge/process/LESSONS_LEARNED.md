@@ -222,3 +222,5 @@ The user, 5 Nov 2026: *"jadikan setiap proses itu sebuah pembelajaran, ambil apa
 - **26 Nov 2026 — Jira snapshot for Jira-less sessions.** Ticket knowledge must also live in the repo: `knowledge/jira/`, refreshed with `tools/jira-snapshot.py`.
   - JQL `parent in (…) OR key in (…)` with `maxResults: 100` returns about 400k characters per page. Each page is saved to a file. Copy the files to the scratchpad and page through with `nextPageToken`.
   - Some descriptions come back as ADF JSON even when markdown is requested. Handle both.
+
+- **2 Dec 2026 — Bridge permission prompts.** `figma_execute` calls were denied twice because each one needed manual approval. The user wants no manual approvals: allow `mcp__Figma_Southleft` in `.claude/settings.local.json` (gitignored) at the start of a Figma session. A `findAll` over the 🧩 Component page timed out (32 s). Look components up via an instance already in the target frame (`getMainComponentAsync().parent.children`) instead.

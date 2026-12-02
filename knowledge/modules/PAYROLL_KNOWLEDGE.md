@@ -511,3 +511,19 @@ Figma comment from Westpoint Digital to Daniel on the listing: "pls change pendi
 - Restore point: "Before Pending Confirmation tag to blue (1 Dec 2026)". Checked by screenshot: listing 1.1 (Production) and S1 (Screens page).
 - The PD Pay Slips page (MOVE-3953) shows confirmed slips only, so it has no Pending tag.
 - **Pattern components:** the 6 Pending tags live in `Payroll/Listing Table` `43212:45240` (Default variant); the set description now states the rule (Pending = Processing blue, Confirmed = Success green). Any new Payroll component with a status tag follows it.
+
+## Bulk download draft (MOVE-4483 §5, 2 Dec 2026)
+
+User asked for a bulk-download screen on a **new page** so Production stays untouched while they review.
+
+- Page `🧪 Bulk Download (MOVE-4483) — draft for review` (`43225:8284`) in the Payroll file.
+- Frames, cloned from screens-page `1.1 Payroll Listing - Default` (`43212:47367`):
+  - 1.1 `43225:8285`: Default + **Download** primary CTA at the right end of the toolbar.
+  - 1.2 `43227:208374`: selection mode, none selected. Checkbox column (COMPASS `Table / Table cell` Type=Checkbox, 48 px). Filter / search / date range hidden. Month toggle greyed (disabled). Cancel (default button) + Download (disabled).
+  - 1.3 `43227:211507`: 3 rows checked, header Indeterminate, Download enabled.
+- Toolbar and table are **detached in the draft only** (the Payroll/Listing Toolbar and Listing Table components are unchanged). Columns adjusted to fit the checkbox: money columns 115→109, Employment Eligibility 205→181.
+- Docs: Big Title `43228:213517`, Flow Labels, arrows, and an open-questions note `43228:213541`.
+- Open questions (asked on the note, not yet answered):
+  - What happens after Download: back to default mode? Toast?
+  - Does the header checkbox select the page or all pay slips in the period?
+  - The CTA has no icon, matching the existing toolbar buttons.

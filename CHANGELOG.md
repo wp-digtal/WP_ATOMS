@@ -12,6 +12,16 @@ minor).
 
 ---
 
+## 2 Dec 2026 — Payroll: bulk download draft (MOVE-4483 §5)
+
+- New page `🧪 Bulk Download (MOVE-4483) — draft for review` in the Payroll file, with 3 frames:
+  - default listing with a Download CTA;
+  - selection mode, nothing selected (Download disabled; filter, search and date hidden; month toggle disabled);
+  - 3 selected (Download enabled).
+- Built only from the file's own screens and COMPASS components. Production untouched.
+- Why: user request (new page so they can review first; follow the current style).
+- Open items: post-download behaviour and the select-all scope (PM).
+
 ## 2 Dec 2026 — Driver Leave: Apply Leave balance states (MOVE-4074)
 
 - Three new frames in the Leave section: application spanning 2 validity periods (2 balance boxes), negative balance (-2 days with sub-text note), and both. Why: Figma comment "Daniel missing state" on the two MOVE-4074 notes. Details in `DRIVER_LEAVE_KNOWLEDGE.md` §9. Existing frames untouched.
