@@ -12,6 +12,13 @@ minor).
 
 ---
 
+## 26 Nov 2026 — Offline Jira snapshot for sessions without Jira
+
+- User request: they also work in Claude sessions with no Atlassian connector, so every module's tickets must be readable from the repo.
+- Added `knowledge/jira/`: 13 epic files, 394 issues with full markdown descriptions, plus the index `JIRA_SNAPSHOT_README.md`.
+- Added `tools/jira-snapshot.py`. It regenerates the files from saved `searchJiraIssuesUsingJql` pages and also converts ADF descriptions.
+- Not captured: comments, attachments, sub-tasks of child tickets, changelog history.
+
 ## 26 Nov 2026 — Payroll edit: Item fields dropdown → text input
 
 - Allowances and Other Deductions Item fields on edit frames 3.1 (×2) and 3.2 are now text inputs, with state and values kept.

@@ -180,3 +180,7 @@ The user, 5 Nov 2026: *"jadikan setiap proses itu sebuah pembelajaran, ambil apa
   - frames 1640 px apart on a dark section.
 
   Clone into the worksheet; never move, so the side-by-side reference stays intact. The full recipe is in the code-to-figma skill §4b; reuse it for every module.
+
+- **26 Nov 2026 — Jira snapshot for Jira-less sessions.** Ticket knowledge must also live in the repo: `knowledge/jira/`, refreshed with `tools/jira-snapshot.py`.
+  - JQL `parent in (…) OR key in (…)` with `maxResults: 100` returns about 400k characters per page. Each page is saved to a file. Copy the files to the scratchpad and page through with `nextPageToken`.
+  - Some descriptions come back as ADF JSON even when markdown is requested. Handle both.

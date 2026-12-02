@@ -12,6 +12,7 @@ The user said (10 Nov 2026): *"bangun hand off md … kalau nanti saya pindah AI
 2. Read `CLAUDE.md` (repo root). It is the binding working agreement; the tooling and the nightly routine also read it.
 3. Read `knowledge/README.md`, then `knowledge/process/LESSONS_LEARNED.md`. The lessons are the reviewer's preferences and every mistake made so far.
 4. Before touching a module, read its KB in `knowledge/modules/` (table in §6).
+5. **No Jira access in this session?** Read the tickets from the offline snapshot in `knowledge/jira/` (index: `JIRA_SNAPSHOT_README.md`). Say in your report that you worked from the snapshot and give its date. With Jira access, refresh it with `tools/jira-snapshot.py`.
 5. Before touching Figma, read:
    - `knowledge/design-system/COMPONENT_MAP.md` for which component to use;
    - `FIGMA_DESIGN_SYSTEM.md` §4 (web) or `FIGMA_MOBILE_DESIGN_SYSTEM.md` §5 (mobile) for how to build without breaking the bridge.
