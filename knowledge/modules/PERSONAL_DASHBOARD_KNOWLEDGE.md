@@ -1101,3 +1101,32 @@ Request (via coordinator): product approved Home variation B; apply B to the scr
 - State in root plugin data `pdHomeA`.
 
 **Open:** a real reference for >2 upcoming leaves (pager position, page size control?); copy for the empty Recent Activity / My Next Leave; whether "sticky" means pinned on scroll.
+
+### Double check: Production vs screens page (2 Dec 2026, read-only)
+
+User asked to confirm the pattern-component page `41521:212889` did not change anything unnoticed versus legacy 🏭 Production `23691:148675` (section `41091:22331`).
+
+**Method:** the frame map `pdScreensMap` was used to pair 51 frames, each compared on four things:
+- every visible text: characters, relative position, colour, size and style;
+- every visible fill or stroke box: position, size and colour;
+- frame size;
+- the position of every doc, label and arrow.
+
+Routine kept in root plugin data `cmpCode` and `cmpPairs`. #fafafa equals black 2 % on white, and #8c8c8c equals black 45 %; both pairs were treated as equal.
+
+**Result:**
+- **38 frames identical.**
+- All nodes shifted +400 px uniformly (the section was moved). Flow order, labels and arrows are unchanged outside Home.
+
+**Intended differences:**
+- Home Default / View all / Empty were replaced by Home A1–A4 (product approved 1 Dec).
+  - The 3 Home flow labels changed and one Home arrow was removed.
+  - Entry "Inside PD" was rebuilt on Home A1, so it is taller (808 → 1190).
+
+**Unintended small differences:**
+1. Amount column in My Claims behind the claim drawers is 58 px further left: 9 frames (Submit Claim ×4, Claim Details own, Cancel Claim ×3). This is old finding 1; mostly hidden behind the drawer.
+2. My Claims row 1 is 54 px tall instead of 58 behind the own-claim drawers (6 frames). The old row was taller.
+3. The footer of the Leave tables is now inside the card (x 287, w 1112) instead of card width (x 271, w 1144): 6 Leave frames. This is old finding 3.
+4. The form label required-asterisk icon moved 1 px vertically in the Apply Leave and Submit Claim drawers (10 frames). The status tag in the own-claim drawer header moved 1 px (4 frames). Not visible.
+
+**Checked, no difference:** data/copy, colours, tag colours, sizes of all other frames.

@@ -12,6 +12,12 @@ minor).
 
 ---
 
+## 2 Dec 2026 — PD: double check screens page vs Production (read-only)
+
+- User request: make sure the pattern-component replace changed nothing unnoticed.
+- Automated diff of 51 frames (texts, colours, geometry, frame size, flow nodes): 38 identical. The differences are the intended Home A swap, plus 4 small layout shifts (Amount column, one row height, the Leave footer width, 1 px icons). Data and colours match.
+- Details in PERSONAL_DASHBOARD_KNOWLEDGE.md "Double check". Nothing was edited in Figma, apart from 2 temporary slices that were removed.
+
 ## 2 Dec 2026 — Rule: findings and questions off the design pages
 
 - User rule (the product team objected to AI notes in design files): findings and questions go only on a `📝 Review notes — findings & questions (not design)` page, one per Figma file. Written into CLAUDE.md, the code-to-figma skill §4c and LESSONS_LEARNED.
