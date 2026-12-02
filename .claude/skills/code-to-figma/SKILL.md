@@ -195,6 +195,13 @@ When the user asks to move finished screens into a **worksheet** (lembar kerja),
 - **Order of groups:** listing, then details, create, edit, delete, history.
 - Save a restore point first. Build one group per bridge call. Screenshot the section at the end.
 
+## 4c. Findings and questions go on their own page (user, 2 Dec 2026)
+
+- Never put findings, open questions or audit boxes on a design page or worksheet. The product team objected to AI notes inside the design.
+- Use the file's `📝 Review notes — findings & questions (not design)` page, one per file. Create it if it is missing.
+- On that page, each note says which page and frame it refers to, the ticket and the date.
+- Row titles, flow labels, captions and arrows still belong on the design page.
+
 ## 5. Verify
 
 - `figma_capture_screenshot` every new or changed frame and read it. Check:

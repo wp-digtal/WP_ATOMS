@@ -91,6 +91,13 @@ Don't build the feature in code instead and offer Figma "next". The web-tracking
 
 **Save a Figma restore point before bulk edits (user, 15 Oct 2026).** Before changing more than a couple of frames in any Figma file, run `figma.saveVersionHistoryAsync(title, description)` through the bridge. Tell the user the version title so they can undo from File → Version history. Details: `FIGMA_DESIGN_SYSTEM.md` §4.10. **Never write "Claude" (or any AI/tool name) in the version title or description (user, 10 Nov 2026).** Use `Before <change> (<date>)`.
 
+**No AI findings or questions on design pages (user, 2 Dec 2026).** The product team was bothered by AI-made question and finding boxes sitting in the design file. In any Figma file worked through the bridge:
+- Never place findings, open questions, audit notes, "Production findings" boxes or similar on a design page or worksheet.
+- Put them on one dedicated page per file, named `📝 Review notes — findings & questions (not design)`. Reuse it if it exists; create it at the end of the page list if not.
+- Each note names the page and frame it is about, its ticket, and the date.
+- Design-explaining docs that are part of the worksheet standard (row titles, flow labels, captions, arrows) stay on the design page.
+- Also keep every finding and question in the repo (module KB + CHANGELOG open items).
+
 **Always leave notes for the next agent (user, 26 Nov 2026).** The user may switch agents at any time. Every decision, built node id, half-done step and open question goes into the repo docs (module KB + `HANDOFF.md` §0.1) in the same turn it happens, not at the end of the task.
 
 **Language (user, 12 Nov 2026):** always reply to the user in Bahasa Indonesia, including explanations and tables. Repo docs stay in English.

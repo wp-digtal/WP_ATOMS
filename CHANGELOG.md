@@ -12,6 +12,12 @@ minor).
 
 ---
 
+## 2 Dec 2026 — Rule: findings and questions off the design pages
+
+- User rule (the product team objected to AI notes in design files): findings and questions go only on a `📝 Review notes — findings & questions (not design)` page, one per Figma file. Written into CLAUDE.md, the code-to-figma skill §4c and LESSONS_LEARNED.
+- Payroll file: page `43228:259938` created and the Bulk Download questions recreated there (`43228:259939`). The original note was gone from the draft page.
+- Open item: older finding boxes on design pages in other files still need moving (ask the user).
+
 ## 2 Dec 2026 — Payroll: bulk download draft (MOVE-4483 §5)
 
 - New page `🧪 Bulk Download (MOVE-4483) — draft for review` in the Payroll file, with 3 frames:

@@ -522,7 +522,7 @@ User asked for a bulk-download screen on a **new page** so Production stays unto
   - 1.2 `43227:208374`: selection mode, none selected. Checkbox column (COMPASS `Table / Table cell` Type=Checkbox, 48 px). Filter / search / date range hidden. Month toggle greyed (disabled). Cancel (default button) + Download (disabled).
   - 1.3 `43227:211507`: 3 rows checked, header Indeterminate, Download enabled.
 - Toolbar and table are **detached in the draft only** (the Payroll/Listing Toolbar and Listing Table components are unchanged). Columns adjusted to fit the checkbox: money columns 115→109, Employment Eligibility 205→181.
-- Docs: Big Title `43228:213517`, Flow Labels, arrows, and an open-questions note `43228:213541`.
+- Docs: Big Title `43228:213517`, Flow Labels, arrows, and arrows. The open-questions note now lives on the `📝 Review notes` page (`43228:259938`, note `43228:259939`), per the 2 Dec rule.
 - Open questions (asked on the note, not yet answered):
   - What happens after Download: back to default mode? Toast?
   - Does the header checkbox select the page or all pay slips in the period?
