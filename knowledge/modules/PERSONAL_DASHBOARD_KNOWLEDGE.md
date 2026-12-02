@@ -1130,3 +1130,8 @@ Routine kept in root plugin data `cmpCode` and `cmpPairs`. #fafafa equals black 
 4. The form label required-asterisk icon moved 1 px vertically in the Apply Leave and Submit Claim drawers (10 frames). The status tag in the own-claim drawer header moved 1 px (4 frames). Not visible.
 
 **Checked, no difference:** data/copy, colours, tag colours, sizes of all other frames.
+
+#### Page `Component issue` (`41548:820706`, 2 Dec 2026)
+At the user's request, issues 1–4 and the "Inside PD" case are laid out on their own page. Each row has a title and notes, then OLD (Production clone, left) and NEW (pattern clone, right) side by side, with red highlight boxes.
+- **Correction to issue 1:** in Production the amount values ($18.40 at x 924) did not sit under their "Amount" header (x 866). The pattern version aligns them, so issue 1 is a fix, not a regression.
+- Inside PD case: Production shows the old Home layout with the Profile Dropdown open. The pattern version is Home A1 with the same dropdown ("Ya, update juga", 1 Dec), which is why the frame is taller.
