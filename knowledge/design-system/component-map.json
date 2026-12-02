@@ -266,10 +266,40 @@
       "system": "web",
       "section": "Web: COMPASS + ATOM business components",
       "element": "PD business components",
-      "component": "`PD/Recent Activity Card`, `PD/My Next Leave Card`, `PD/Home Leave Balances Card`, `PD/Leave Balance Preview`, `PD/Confirm Modal`, `PD/Empty State (text)`, `PD/Tooltip (hand-built)`, `PD/Leave Date Range + Half Day`",
-      "where": "Personal Dashboard `1FCRdGhHru6czP5P6h06kH` · page `41116:149163` (draft, not swapped yet)",
+      "component": "`PD/Table`, `PD/Container`, `PD/Drawer`, `PD/Recent Activity Card`, `PD/My Next Leave Card`, `PD/Home Leave Balances Card`, `PD/Leave Date Range + Half Day`, `PD/Leave Balance Preview`, `PD/Filter Popover`, `PD/Confirm Modal`, `PD/Empty State (text)`, `PD/Tooltip`",
+      "where": "Personal Dashboard `1FCRdGhHru6czP5P6h06kH` · page `🧩 PD Pattern Components` `41521:212528` (moved from the draft page 1 Dec, ids unchanged); screens page `41521:212889`",
       "how": "See the variants in the PD KB",
-      "ref": "PD KB §9"
+      "ref": "PD KB §9, \"Pattern components page + screens\" (1 Dec 2026)"
+    },
+    {
+      "id": "W28",
+      "system": "web",
+      "section": "Web: COMPASS + ATOM business components",
+      "element": "RPM pattern components",
+      "component": "`RPM/Route Point Table`, `RPM/Change History Table`, `RPM/Search Card`, `RPM/Listing Toolbar`, `RPM/Details Drawer`, `RPM/Point Form`, `RPM/Modal`, building blocks `RPM/Map`, `RPM/Linked Routes Table`, `RPM/Table Footer`, `RPM/Point Image Upload`",
+      "where": "Route Point Manager `qXIP07mlgJiPFHHmfeONIv` · section `14729:263082` (not swapped into the worksheet yet)",
+      "how": "Variants and nesting in the RPM KB",
+      "ref": "RPM KB §2.5"
+    },
+    {
+      "id": "W29",
+      "system": "web",
+      "section": "Web: COMPASS + ATOM business components",
+      "element": "Fleet pattern components",
+      "component": "`Fleet/Vehicle Table`, `Fleet/Change History Table`, `Fleet/Highlights Row`, `Fleet/Quick-access Bar`, `Fleet/Form Actions`, `Fleet/Vehicle Details Drawer`, `Fleet/Form Section`, `Fleet/Vehicle Form`, `Fleet/Permit Block`, `Fleet/Expiry Field`, `Fleet/Upload Field`, `Fleet/Toast Error`, `Fleet/Modal`, building blocks `Fleet/Field Cell`, `Fleet/Table Footer`, `Fleet/Toast`, `Fleet/Tooltip`",
+      "where": "Fleet `0wGJrFQ9M5p24utxxvlMY5` · section `12022:591644` (used by section `Updated`)",
+      "how": "Variants, nesting and gaps in the Fleet KB. Their ATOM BC parts use `Library=COMPASS` (1 Dec 2026)",
+      "ref": "Fleet KB §6.3, §7.3"
+    },
+    {
+      "id": "W30",
+      "system": "web",
+      "section": "Web: COMPASS + ATOM business components",
+      "element": "Payroll pattern components",
+      "component": "`Payroll/Listing Table`, `Payroll/Breakdown Table`, `Payroll/Highlights Row`, `Payroll/Listing Toolbar`, `Payroll/Detail Card`, `Payroll/Edit Summary Card`, `Payroll/Edit Card`, `Payroll/Confirm Modal`, `Payroll/Filter Popover`, building blocks `Payroll/Section Header`, `Payroll/Breakdown Toggle`, `Payroll/Line Item Row`, `Payroll/Table Footer`",
+      "where": "Payroll `BVlJMgTBbvNEKEuL4krzv5` · page `43212:24665` (not swapped into Production yet)",
+      "how": "Variants and nesting in the Payroll KB",
+      "ref": "Payroll KB \"Pattern components (1 Dec 2026)\""
     },
     {
       "id": "M01",

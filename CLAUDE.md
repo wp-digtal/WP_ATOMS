@@ -4,6 +4,8 @@
 
 **All knowledge lives in `knowledge/` (reorganised 8 Nov 2026). Start at `knowledge/README.md`.** It has `process/` (lessons), `design-system/` (Figma docs plus `COMPONENT_MAP.md`, the component lookup) and `modules/` (one KB per module). Docs refer to each other by bare file name, and names are unique, so find any `NAME.md` mentioned below with `find . -name NAME.md`. Run `python3 -I tools/check-knowledge.py` after editing docs; it checks for missing references, duplicate names, secrets, and that the component map is in sync.
 
+**Migrating a design from the old libraries to the new ones? Read `knowledge/design-system/MIGRATION_PLAYBOOK.md` first (method, key lookup, fast import, routines, traps).**
+
 **No Jira connector? Use the offline snapshot (user, 26 Nov 2026).** `knowledge/jira/` holds every module epic with all child tickets and full descriptions (index `JIRA_SNAPSHOT_README.md`, fetch date inside). Sessions with Jira access refresh it via `tools/jira-snapshot.py`.
 
 Standing instructions for Claude sessions on this repo. Structural reference
@@ -88,6 +90,8 @@ Don't build the feature in code instead and offer Figma "next". The web-tracking
 **Be careful and ask when unsure (user, 12 Nov 2026).** Before changing a layout, compare it with the sibling screen or the reference the user points at, property by property. If a comment allows a choice ("ok with either") and nothing in the files settles it, ask the user which one. Don't guess.
 
 **Save a Figma restore point before bulk edits (user, 15 Oct 2026).** Before changing more than a couple of frames in any Figma file, run `figma.saveVersionHistoryAsync(title, description)` through the bridge. Tell the user the version title so they can undo from File → Version history. Details: `FIGMA_DESIGN_SYSTEM.md` §4.10. **Never write "Claude" (or any AI/tool name) in the version title or description (user, 10 Nov 2026).** Use `Before <change> (<date>)`.
+
+**Always leave notes for the next agent (user, 26 Nov 2026).** The user may switch agents at any time. Every decision, built node id, half-done step and open question goes into the repo docs (module KB + `HANDOFF.md` §0.1) in the same turn it happens, not at the end of the task.
 
 **Language (user, 12 Nov 2026):** always reply to the user in Bahasa Indonesia, including explanations and tables. Repo docs stay in English.
 

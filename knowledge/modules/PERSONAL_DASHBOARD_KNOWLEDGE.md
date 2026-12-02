@@ -964,3 +964,140 @@ The user asked for two proposals for what "View more" opens: a drawer or a modal
   - The same content in an 880 px centred modal (overlay centred, radius 8), with the Validity Period column shown.
   - Footer: Close (Default) and "Go to Leave page" (Primary), both COMPASS Buttons cloned from the header CTA.
 - The leave figures beyond Annual and Medical are sample data.
+
+## Ticket change 30 Nov 2026: MOVE-3949 edited twice + product feedback (applied in the exploration section below)
+
+Context: the user proposed a Home view where an employee's own pending leaves sit in a separate "Pending Approval (n)" block under My Next Leave. Denise T. disagreed (pending approval should not be shown separately) and updated MOVE-3949 (30 Nov 09:54 and 10:09), "read biz req 4 again". This replaces the 25 Nov rules above where they differ.
+
+**Biz req 4 now:**
+- Columns: Activity | Description | **Update** | Status (Update is new).
+- Statuses: leave = pending approval / approved / rejected / cancelled; claim = pending approval / pending payment / paid / rejected / cancelled; pay slip = confirmed (was "New").
+- Update text: "Submitted on [date]" (pending approval), "Approved on" (leave approved, claim pending payment), "Rejected on", "Cancelled on", "Paid on"; pay slip "New pay slip available for download".
+- 7 days from the date the status was reached.
+
+**Biz req 3:** My next leave shows type, dates and status for any future-dated application, regardless of status.
+
+**Denise's chat notes (30 Nov):** no manual sorting on any Recent Activity column; status colours as in the module drawers: pending approval = blue, approved / paid = green, rejected = red, cancelled = grey, claim pending payment = yellow, pay slip confirmed = green.
+
+**Gaps raised to the user:**
+- A request still pending after 7 days drops off Home, which is the user's concern. Left on Home: My next leave (nearest only) and the Pending Approval column in Leave Balances (annual / medical days). Suggested to product: keep pending items in Recent Activity until the status changes.
+- "Regardless of leave status" would show a rejected or cancelled future leave as the next leave: confirm.
+- Pay slip window example "10 - 17 Dec" is 8 days; other examples are 7: confirm.
+
+**Design changes needed on the proposal frames:** remove the Pending Approval block and its empty state; add the Update column and rows for pending approval, pending payment and paid; remove sort icons; recolour tags (pending approval yellow → blue, pay slip New → Confirmed green); future dates for My next leave (3-5 Nov is past); fix the wrapped "Entitlement" header and truncated leave type names; MOVE-3956 highlight tiles (unchanged, 25 Nov) are not visible on the "Approver" proposal frame.
+
+The user's proposal frames are in section **Idea** `41494:36015` on `🏭 Production` (`41412:48458`, `41424:138225`, `41443:139254`, `41480:140290`, `41480:141003`).
+
+## Home exploration, 30 Nov 2026: 3 variations (user picked B; product approval pending)
+
+The user asked: "coba buatkan UI nya dulu buat 2 - 3 variasi" (make 2–3 UI variations first). MOVE-3949 (30 Nov 10:09) and MOVE-3956 (25 Nov) were re-read in Jira before building; no change since the analysis above.
+
+**Section** `41495:128636` on `🏭 Production` (x 55000, y -22500, 4140×7120), below the Idea section. Production design frames, the Idea frames and the Home v2 page are unchanged. Restore point: "Before PD Home variations (30 Nov 2026)".
+
+| Variation | Frames | Answer to "what is still pending?" | Status |
+|---|---|---|---|
+| A · strictly per ticket | A1 approver `41495:128637`; A2 not an approver `41495:132819` | Pending Approval rows (7 days from submission), Pending Approval days in Leave Balances, status on My Next Leave | Ships if both proposals are declined |
+| B · pending stays until the status changes | B1 `41495:133706` | Same table keeps older pending rows; sub-header says so | **Recommended.** Proposal, needs product approval |
+| C · tab "My pending requests (n)" in Recent Activity | C1 default tab `41495:135090`; C2 tab open `41495:136320` | All own pending approval requests, any age, one click away; default tab per ticket | Proposal, needs product approval |
+
+- **Notes on canvas:** shared rules `41495:137947`; open questions (orange) `41495:137950`; pro / con A `41495:137953`, B `41495:137964` (proposal flag `41495:137961`), C `41495:137974` (flag `41495:137971`). They are hand-built: no `Docs/Notes` instance was found on the pages checked.
+- **Pros / cons in one line:** A = exactly the ticket, but older pending items disappear. B = one rule change and no new UI, but "Last 7 days" is no longer true for every row and the list can grow. C = default stays per ticket, but product may read it as a separate pending view and it is the most build work.
+- **Shared by all frames:** Activity | Description | Update | Status; `Sort=No`; status colours via `Tag / Status` (Processing = pending approval, Success = approved / paid / confirmed, Warning = pending payment, Error = rejected, Default = cancelled); My Next Leave shows type, dates, status only ("Starts in … days" removed, not in the ticket); Side Navbar is an instance of `41412:54544`.
+- **Sample data (today = Mon 30 Nov 2026; window 24–30 Nov):** next leave Annual 7–8 Dec, pending. Own pending approval: leave 7–8 Dec (submitted 27 Nov) and 21–23 Dec (12 Nov); claims Carpark $5.60 (28 Nov) and Toll (ERP) $8.20 (16 Nov). Annual 19 / used 8 / pending 5 / balance 6; Medical 14 / 5 / 0 / 9. Highlights: 4 leave, 2 claims.
+- **Judgment calls:** default order is newest update first; C's tab is labelled "My pending requests" (not "Pending approval") so it is not confused with the "pending my approval" highlights; claims in Pending Payment are not kept beyond 7 days in B or C.
+- **Open questions:** (1) may pending items stay after 7 days (B or C)? (2) keep Pending Payment claims too? (3) rejected / cancelled future leave as next leave? (4) default order and row limit? (5) pay slip window 7 or 8 days? (6) empty-state copy, C's tab label and empty tab; (7) highlight with 0 pending: show or hide?
+- **Build notes:** base = clone of Home v2 `41406:31412`. The balances table mixed `Table / Table cell` and `_Table / Table cell` (2 px text offset): swapped to the `_Table` one in the new frames only. The cloned `Tab/Tab Group` collapsed to 1 px high inside a vertical card until `layoutSizingVertical='HUG'`.
+
+### Variation B selected: all states (30 Nov 2026)
+
+The user: "Lanjut B". **B still needs product approval** (it goes beyond MOVE-3949), so Production Home frames are unchanged. If product declines, A applies. MOVE-3949 and MOVE-3956 had no further edit when this was built.
+
+**Section** `41495:142571` on `🏭 Production` (x 55000, y -14980, 4920×4920). Restore point: "Before PD Home variation B states (30 Nov 2026)". The B title in the exploration section now reads "(selected)".
+
+| Frame | Id | State |
+|---|---|---|
+| B1 | `41495:142572` | Approver of leave and claims |
+| B2 | `41495:142695` | Leave approver only (1 highlight). Claims approver only mirrors it; not drawn |
+| B3 | `41495:143593` | Not an approver, no highlights |
+| B4 | `41495:144490` | Nothing in the last 7 days; only older pending rows. Next leave 21–23 Dec; annual pending 3, balance 8 |
+| B5 | `41495:145995` | Empty: no activity, nothing pending, no upcoming leave; non-approver, 0 used / 0 pending |
+
+- **Notes:** proposal status `41496:147040`; rules `41496:147044`; open questions `41496:147047` (this list is the current one; it adds the sub-header wording and "pending first" order).
+- **Empty copy:** reused from the existing frames ("No recent activity in the last 7 days", "No upcoming leave"); placeholders until the copy master list is updated.
+- **Rule detail drawn in the notes:** an old pending item that gets approved shows for 7 days from the approval date.
+- **Next:** product approves or declines B. If approved, replace the Home frames in section `41091:22331` (`41107:267249`, `41107:271607`, `41108:274758`; they still show the old activity cards) after the user's go-ahead, and update `PD/Recent Activity Card` on the draft components page.
+
+## Pattern components page + screens on the components (1 Dec 2026)
+
+User (1 Dec): "lakukan hal yang sama" as Payroll for the Production section `41091:22331`: collect the patterns on a new page, then a new screens page that uses them, to later **replace** the section. Production untouched. Restore points: "Before PD pattern components page (1 Dec 2026)", "Before PD screens on pattern components page (1 Dec 2026)".
+
+### Pattern page `🧩 PD Pattern Components` `41521:212528` (placed before the old draft page)
+The existing draft components were checked against the current Production frames (visible-text Jaccard per table / drawer / modal block, ancestor-aware visibility) and **moved, not copied**, so their ids and every existing instance stay valid.
+
+| Section | Component | Id | Status |
+|---|---|---|---|
+| 1 · Tables `41521:212530` | PD/Table (11 variants) | `41269:69469` | Reused. Footer spacing aligned to Production: My Claims / Claim Approvals / Pay Slips item spacing 0 → 12; Leave footers padding 16 → 0. My Claims Default got 3 more hidden spare rows |
+| 2 · Containers `41521:212531` | PD/Container (4) | `41269:72348` | Reused, not applied to screens (Table Card / Year Bar / Tab Row stay plain in screens) |
+| | PD/Recent Activity Card (3) | `41116:150492` | Reused, applied on Home |
+| | PD/My Next Leave Card (2) | `41116:153455` | Reused, applied on Home (instance height follows the layout: 251 vs 211 in the component) |
+| | PD/Home Leave Balances Card | `41116:153606` | Reused, applied on Home |
+| 3 · Drawers `41521:212532` | PD/Drawer (25) | `41269:106145` | Reused. **Updated**: Claim Details (Own) Pending Approval `41269:94800` and Cancelled `41269:94914` rebuilt from Production (Remarks beside Trip). Stale: Claim Details (Own) Pending Payment · Cancel disabled (no Production frame). Hidden template leftovers remain inside Claim Details (Approver) Pending · Actions open (not visible) |
+| 4 · Forms & Fields `41521:212533` | PD/Leave Date Range + Half Day (3), PD/Leave Balance Preview (4) | `41116:162548`, `41116:156629` | Reused (inside the Apply Leave drawer variants) |
+| | **PD/Filter Popover** (new) | `41521:212888` | Type = Leave Applications / My Claims, from the 2 Production popovers |
+| 5 · Modals & Feedback `41521:212534` | PD/Confirm Modal (9), PD/Empty State (text) (4), PD/Tooltip | `41116:156869`, `41116:162406`, `41116:162409` | Reused. Production copy placeholders differ ("{{Refer to copy master}}" / "masterlist") and are kept as overrides |
+
+The "Building blocks" section was removed (nothing new needed: Header Bar, Profile Dropdown and Activity Card are main components in Production section `41091:22331` and stay there). The old draft page `41116:149163` keeps its 24 Nov rebuilt section `41384:71643` (stale since the 26 Nov sidebar swap); it was **not renamed or deleted** — ask the user.
+
+### Screens page `🏭 PD — Screens (pattern components)` `41521:212889`, section `41521:212890`
+- All 133 non-component children of `41091:22331` cloned at the same positions (section moved 400 px up to fit the note; absolute positions unchanged). Frame map in root plugin data `pdScreensMap` (Production id → new id).
+- Swapped on all 54 frames (107 `PD/…` instances): every hand-built table + its footer → PD/Table, every hand-built drawer in a Drawer overlay → PD/Drawer, every hand-built `Modals` → PD/Confirm Modal (variant from the frame name), Home cards → Recent Activity / My Next Leave / Home Leave Balances, 2 popovers → PD/Filter Popover. Data carried as overrides.
+- Still plain or library on purpose: Side Navbar instance, header, tabs / year bar / table card shells, Leave Balance Details drawer (already the Leave `Employee` component), drawers that were already instances.
+- Routines (root plugin data): `pdSwap` (OLD, MAIN, NAME, PRE, MODE; `PAIRONLY` copies texts / visibility / props onto an existing node), `pdFrameSwap` (per frame), `pdVerifyCode` (visible-text diff vs Production), `pdPosCode` (text position diff). Scan data: `pdCompSigs`, `pdScan`, `pdVarSigs`.
+- **Verified:** heights / positions unchanged on all 54 frames; text diff OK on all 54; position diff OK on 45; the other 9 differ only by the My Claims Amount column (finding 1). Screenshots: Submit Claim Toll, Home Default, Reject Leave reason filled, Claim Details (own) Pending.
+- Fixes during the swap: Home Leave Balances header "Entitlement" was overwritten by a mis-paired text (fixed on 4 frames); 5 own-claim frames had an extra top row (two rows named "Row 1") lost by name pairing — rows re-paired by order.
+
+**Findings (orange note `41522:806613`, hand-built because no Docs/Notes instance exists in this file):**
+1. My Claims table behind the claim drawers (9 frames) has the Amount column 58 px off the My Claims tab; the component puts it in line.
+2. Confirm modal copy placeholders differ between frames and the component.
+3. Leave tables put the footer at card width beside the table; Claims / Pay Slips inside.
+4. "PD - Home - Default" and "PD Entry - Workspace" have no 🟢 prefix.
+5. Home = current Production Home; Variation B (`41495:142571`) still waits for product approval.
+
+**Open:** replace section `41091:22331` with this page after review; delete or rename the old draft page; PD/Container not yet applied; Pending Payment variant has no screen.
+
+- **1 Dec 2026, user decision:** keep the old draft page `41116:149163` (and its 24 Nov rebuild section `41384:71643`) as it is for now — no delete, no rename. Ask again before touching it.
+
+### Home "B approved" request — stopped, section changed (1 Dec 2026)
+
+Request (via coordinator): product approved Home variation B; apply B to the screens page `41521:212889`. Step 1 was to confirm in section `41495:128636`. **Stopped before any change** (no restore point, nothing edited) because the canvas does not confirm B:
+- Section `41495:128636` was reorganised by someone else: Big Title A now reads **"A · Same as Ticket"**; the B Big Title (`41496:147050`) now reads **"Tab State"** (was "Home B: pending stays until updated (selected)").
+- Kept frames: A1 `41495:128637`, A2 `41495:132819`, B1 `41495:142572`, B2 `41495:142695`, B3 `41495:143593` (B1–B3 moved here from the B-states section).
+- Gone: section `41495:142571` (B states), B4 `41495:144490`, B5 `41495:145995`, variation C frames, the 30 Nov notes `41496:147040` / `147044` / `147047`, the old B1 `41495:133706`.
+- New orange note under A (`41501:149485`, Important): "Sticky highlights, but only show if have data · Next leave max 2 per page (check right screen for example if more leave) · Recent Activity no sort".
+- Reading: this looks like product feedback on A ("same as ticket") with B kept as a "tab state" reference, not a clear approval of B. Ask the user which one is approved and whether B4 / B5 (nothing in 7 days, empty) are still wanted before building.
+
+### Home: product approved A + 3 notes; applied to the screens page (1 Dec 2026)
+
+**Decision (user, 1 Dec, after the stop above):** approved = **Home A ("Same as Ticket") + the 3 product notes** on note `41501:149485`: (1) highlights are sticky and show only when they have data; (2) My Next Leave shows max 2 leaves per page, with paging ("check right screen" — **no such example screen exists**, flagged); (3) Recent Activity has no sort. **B is only a "Tab State" reference** (B1–B3 kept in `41495:128636`). Restore point: "Before PD Home A on screens page (1 Dec 2026)". Production untouched.
+
+**Pattern changes first** (`🧩 PD Pattern Components`, Containers `41521:212531`):
+| Component | Id | Change |
+|---|---|---|
+| PD/Home Highlights (new) | `41524:807288` | Approver = Leave · Claims / Leave only / Claims only; from A1 highlights. Sticky + "only with data" in the description; no highlights row at all for a non-approver |
+| PD/Recent Activity Table (new) | `41524:807692` | State = Default (A1 table: Activity / Description / Update / Status, "Last 7 days", no sort) / Empty ("No recent activity in the last 7 days", placeholder copy) |
+| PD/My Next Leave Card | `41116:153455` | New property **Style**: old variants renamed `Style=Cards (old), State=…` (ids kept); new `Style=A, State=Upcoming` `41524:807719`, `Two leaves · Pager` `41524:807731` (2 leaves + pager 1 2, hugs height — our proposal), `Empty` `41524:807761` |
+| PD/Home Leave Balances Card | `41116:153606` | **Rebuilt from A1** (same id): `_Table / Table cell` cells; the old cells broke text pairing (values doubled) |
+| PD/Recent Activity Card | `41116:150492` | Unchanged; no longer used on the screens page (A uses the table) |
+
+**Screens page** `41521:212890`, Home row (y 4134):
+| Old (removed) | New | State |
+|---|---|---|
+| Home Default `41521:226582` | A1 `41524:807794` | Approver of leave and claims (highlights Leave · Claims) |
+| Home "View all" expanded `41521:226861` | A2 `41524:810636` | Not an approver: no highlights |
+| Home Empty `41521:227146` | A3 `41524:813442` | More than 2 upcoming leaves: Two leaves · Pager (proposal) |
+| — | A4 `41524:815431` | Empty: no activity, no upcoming leave, no highlights; balances 0 used / 0 pending |
+- Old arrow `41521:212980` removed; Flow Labels updated (States Name) and one added for A4. Each new frame holds only PD/ instances for highlights, balances, next leave and activity (verified, no plain block). A1 / A2 screenshots match Production A1 / A2.
+- "PD Entry - Inside PD" screens copy `41521:227439` (Production `41108:283731`): rebuilt 1 Dec on Home A1 (its `HR General Screen` replaced by A1's, all PD/ instances); Side Navbar, Profile Dropdown (abs 1176,60), name and label kept; height 808 → 1190; the "Work space → main workspace" arrow still starts at the dropdown item. Restore point "Before PD Entry frames on Home A (1 Dec 2026)". "PD Entry - Workspace" `41521:227429` shows the workspace, not Home: left as is.
+- State in root plugin data `pdHomeA`.
+
+**Open:** a real reference for >2 upcoming leaves (pager position, page size control?); copy for the empty Recent Activity / My Next Leave; whether "sticky" means pinned on scroll.

@@ -203,3 +203,23 @@ Restore point: "Before Driver Leave fixes in Fixing section (19 Oct 2026)" (vers
 - Not built yet: the "You are back online" / "Unable to access due to no internet connection" pop-ups, the Leave Balances overlay with Carried Forward (MOVE-4137), and a time-off card on the Manage Leave list with Days "-".
 - Not checked: whether the original Cancelled detail in `8515:13884` still says "Not inputted" (the ticket says "-"). The fix frame 2.2 uses "-".
 - The Mobile Claims tickets (MOVE-4431–4434) were also edited on 19 Oct; they need a separate check.
+
+## 9. Leave Balance states: 2 validity periods and negative balance (2 Dec 2026)
+
+**Request:** the Figma comment from Westpoint Digital "Daniel missing state" on two business-requirement notes of MOVE-4074 (Apply Leave), both in section `Leave` `8515:13884`: note `9399:19607` "If leave application period span across 2 diff validity periods" and note `9399:19608` "If balance = -ve". Jira could not be read (Atlassian connector needs authorisation); the notes in the file were the source.
+
+**Rules from the notes**
+- Application spans 2 different validity periods: **2 leave balance sections**, one per period; Available / To Deduct / Balance are calculated and shown per period.
+- Balance = -ve: show the balance as a negative number; the note goes under it as sub-text (copy master list, so `{{refer to copy master list}}` in Figma); that number of days is taken as unpaid leave; after the Personal Dashboard is implemented an unpaid-leave record is created automatically when the application is approved (no UI in this screen).
+
+**Built** (restore point "Before Leave balance states (2 Dec 2026)"), clones of `Account -> Apply Leave` `8484:6541`, placed right of the notes at y 5029:
+| Frame | Id | Position | Shows |
+|---|---|---|---|
+| 🟢 Apply Leave – leave spans 2 validity periods | `9434:34412` | (1500, 5029) | 30 Dec 2026 AM → 4 Jan 2027 PM; box 1 `1 Jan 2026 - 31 Dec 2026` 8 / 2 / 6 days; box 2 `1 Jan 2027 - 31 Dec 2027` 14 / 2 / 12 days |
+| 🟢 Apply Leave – balance negative | `9435:34618` | (2040, 5029) | 24 → 30 Jan 2026; Available 3, To Deduct 5, Balance -2 days + sub-text note |
+| 🟢 Apply Leave – 2 validity periods, 2nd balance negative | `9435:34739` | (2580, 5029) | 29 Dec 2026 → 6 Jan 2027; box 1 8 / 3 / 5; box 2 1 / 3 / -2 days + note |
+Green change note `🟢 Change note — Leave balance states` below the frames (plugin data `note=green`).
+
+**How:** the balance box `Frame 2608997` already held a hidden second column (laid out side by side, clipped). The clone changes that container to vertical (gap 12), removes the hidden column and clones box 1 for each extra period; the note is a clone of the value text at 12 px in the box's blue. The screen is grown to fit (838 → 865 / 993 / 1023). Existing frames were not touched.
+
+**Open (PM):** colour or emphasis of a negative balance (ticket gives none; normal style kept); the copy of the note; whether the Leave Balance tab `9400:20494` (Manage Leave, one card per type) needs anything — the notes do not say so.

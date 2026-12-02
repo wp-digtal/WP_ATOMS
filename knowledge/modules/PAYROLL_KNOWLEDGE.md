@@ -431,3 +431,83 @@ The user decided to follow Daniel's comment: the Allowances and Other Deductions
   - Hiring Company.
   - Allowance Type, a hidden filter select.
   - Mode of Payment. Per the 24 Nov ticket edit it should be a text input; this is pending the user's go-ahead.
+
+## Pattern components (1 Dec 2026)
+
+User (1 Dec): learn the Payroll file and tickets, collect the repeated patterns and put them on a new page, like the RPM (§2.5) and Fleet (§6.3) pattern sections. Jira Westpoint was not reachable from this account, so the ticket rules come from this KB. Restore point: "Before Payroll pattern components page (1 Dec 2026)". **Production is untouched** (no frame swapped yet; that waits for the user's review).
+
+**Page** `🧩 Payroll Pattern Components` `43212:24665` (after `🧩 Component`). Sections (white fill): 1 · Building blocks `43212:24666`, 2 · Tables `43212:24667`, 3 · Containers `43212:24668`, 4 · Forms `43212:24669`, 5 · Modals & Feedback `43212:24670`. The existing `🧩 Component` page holds Leave / Employee components only, no Payroll ones.
+
+Source: section `43004:150983` on 🏭 Production. The two "S1" frames differ only in the open Actions menu: `43112:50796` = S1 (used as the base), `43108:12342` = S1 with Actions open.
+
+| Component | Id | Variants / props | Nests | Source |
+|---|---|---|---|---|
+| Payroll/Section Header | `43212:40973` | Mode = View / Edit | — | S1 Gross header; 3.1 Gross header |
+| Payroll/Table Footer | `43212:44535` | text `Summary` | — | 1.1 |
+| Payroll/Breakdown Toggle | `43212:44603` | State = Expanded / Collapsed; text `Label` | — | S1 "Expandable breakdown (expanded)". Collapsed (▸) is new: MOVE-4481 says default collapsed, no screen shows it yet |
+| Payroll/Line Item Row | `43212:44803` | Table=Allowance × Kind = Auto-generated · Labels / Auto-generated / New / Others · Error; Table=Deduction, Kind=New · Labels | Form Item (library) | 3.1 rows, 3.2 Others error row |
+| Payroll/Breakdown Table | `43212:44937` | Type = Allowances / Other Deductions × State = Filled / Empty | — | S1, 3.3. Allowances · Empty is new (ticket needs it; no current screen) |
+| Payroll/Listing Table | `43212:45240` | State = Default / Empty | Table Footer | 1.1, 1.3 |
+| Payroll/Highlights Row | `43212:45256` | — | — | 1.1 |
+| Payroll/Listing Toolbar | `43212:45276` | — | Leave/Filter (local) | 1.1 month toggle + filter bar |
+| Payroll/Detail Card | `43212:45773` | Type = Gross Salary / Deductions | Section Header, Breakdown Toggle, Breakdown Table | S1 |
+| Payroll/Edit Summary Card | `43212:45780` | — | Sales/Row Content (library) | 3.1 |
+| Payroll/Edit Card | `43212:46640` | Type = Basic Information / Gross Salary / Deductions / CPF × State = Default / Error (Deductions has no Error screen) | Section Header (Gross, Deductions) | 3.1, 3.2 |
+| Payroll/Confirm Modal | `43212:46658` | — | Buttons, Button Close (library) | 4.1 |
+| Payroll/Filter Popover | `43212:46677` | — | Select inputs (library) | 1.2 |
+
+Left as library instances, not wrapped: Side Navbar, BusCom-HeaderWrapper, Content Detail Pages (Basic Information, CPF, Additional Information cards), Invoice/Content Detail (details summary), Toaster Pop-up Message.
+
+Colours / radius: 111 raw paints and 16 radii on hand-built parts bound to COMPASS variables (`COMPASS_TOKENS_KNOWLEDGE.md`); 2 left raw (#000 25%, #0958d9).
+
+**Not done yet:** Line Item Rows are not nested inside Payroll/Edit Card (the card rows keep their own overrides); swapping Production frames to these components.
+
+**Findings in Production (not fixed, Production untouched):**
+1. Edit 3.1 `43018:591356`: the summary card still shows Gross $3,650 / Net $2,850 while the Gross header shows $3,950 after the added Sales Commission (Net should be $3,100 / Deductions $850).
+2. Edit 3.1: the new allowance (Sales Commission) and deduction (Loan Repayment) Items are still dropdowns; 3.2 uses a text input (user decision 26 Nov: text input).
+3. Edit 3.1: Mode of Payment is still a dropdown; MOVE-4482 (24 Nov edit) says text input (known, waiting for go-ahead).
+4. Unpaid Leave label: "(optional)" on 3.2, plain on 3.1.
+5. Filter popover (1.2) has a blue (focus) border; house rule says filter inputs/popover stay Default. It has no Apply button (Clear all filters only).
+6. Allowances table header: the Item header cell is narrower than its column (grey filler beside it).
+
+**Open questions:** collapsed breakdown and Allowances empty state are drawn only on this page; confirm they should be added to the screens. PM questions from earlier rounds (collapse vs inline, "remains confirmed" typo, copy master) still open.
+
+### Screens on the pattern components (1 Dec 2026)
+
+User: "buat page baru lagi dengan screen yang sudah ditempel dengan pattern component yang kita buat". Restore point: "Before Payroll screens on pattern components page (1 Dec 2026)". Production untouched.
+
+**Page** `🏭 Payroll — Screens (pattern components)` `43212:47162` (after 🏭 Production), section `43212:47163`. All 43 children of Production section `43004:150983` were cloned at the same positions (Big Titles, Flow Labels, arrows, Docs/Notes, frames); frame names got the 🟢 prefix. Orange note `43212:101817` lists the Production findings.
+
+| Production | New | Swapped to components |
+|---|---|---|
+| 1.1 `43004:150984` | `43212:47367` | Highlights Row, Listing Toolbar, Listing Table (Default, footer nested) |
+| 1.2 `43004:154957` | `43212:47540` | same + Filter Popover |
+| 1.3 `43004:169677` | `43212:47721` | Highlights Row, Listing Toolbar, Listing Table (Empty) |
+| S1 `43112:50796` | `43212:53846` | Detail Card · Gross Salary, Detail Card · Deductions |
+| S1 · Actions open `43108:12342` | `43212:48070` | Detail Card ×2 |
+| 3.1 `43018:591356` | `43212:47897` | Edit Card ×4 (Default), Edit Summary Card |
+| 3.2 `43093:50009` | `43212:48590` | Edit Card (Basic / Gross / CPF Error, Deductions Default), Edit Summary Card |
+| 3.3 `43093:50750` | `43212:57815` | Detail Card ×2 (Other Deductions table set to Filled) |
+| 4.1 `43096:59732` | `43212:49038` | Detail Card ×2, Confirm Modal |
+| 4.2 `43096:60006` | `43212:49321` | Detail Card ×2 |
+
+**Still plain / library (by design):** Side Navbar, HeaderWrapper, Content Detail Pages cards (Basic Information, CPF, Additional Information), Invoice/Content Detail summary on details, toasts, overlays.
+
+**Component changes made for the swap:**
+- `Payroll/Breakdown Table` Filled variants now hold 6 rows, extras hidden; an instance unhides rows for longer lists (3.3 has 4 allowances).
+- `Payroll/Edit Card` (Gross Default / Error, Deductions Default): the edit rows are now `Payroll/Line Item Row` instances (labels row, auto-generated, new, Others · Error, deduction). Heights unchanged.
+
+**Swap routine:** root plugin data `payrollSwap` (args OLD node or [nodes], MAIN, NAME, optional PRE(inst)); frame map in `payrollScreensMap`. It inserts the instance in place, then copies texts, nested instance props and visibility from the old block, pairing children by name (same visibility first), then by order. Run `new Function('OLD','MAIN','NAME','PRE','return (async()=>{'+code+'})()')`.
+
+**Check:** all 10 frames keep height and position; no plain block left; screenshots of 1.2, S1, 3.1, 3.2, 3.3, 4.1 match Production. The component swap fixed none of the findings.
+
+**Findings kept as in Production** (orange note): the 6 listed under Pattern components, plus #7: 4.1 / 4.2 toggle label "Hide allowances breakdown (3)" vs "Allowances Breakdown (n)" on S1 / 3.3.
+
+### Pending Confirmation tag = blue (product feedback, 1 Dec 2026)
+Figma comment from Westpoint Digital to Daniel on the listing: "pls change pending confirmation to blue".
+- **Rule from now on:** Pending Confirmation uses COMPASS `Tag / Status` `Status=Processing` (blue). Confirmed stays `Success` (green).
+- Applied to all 49 tags: 🏭 Production 25, 🧩 Payroll Pattern Components 6 (main components), 🏭 Payroll — Screens 18 (6 direct + 12 inherited from the components).
+- **Gotcha:** switching the variant resets the label to the variant's default text ("Processing"); set the text back to "Pending Confirmation" right after the swap, components first so instances inherit it.
+- Restore point: "Before Pending Confirmation tag to blue (1 Dec 2026)". Checked by screenshot: listing 1.1 (Production) and S1 (Screens page).
+- The PD Pay Slips page (MOVE-3953) shows confirmed slips only, so it has no Pending tag.
+- **Pattern components:** the 6 Pending tags live in `Payroll/Listing Table` `43212:45240` (Default variant); the set description now states the rule (Pending = Processing blue, Confirmed = Success green). Any new Payroll component with a status tag follows it.
