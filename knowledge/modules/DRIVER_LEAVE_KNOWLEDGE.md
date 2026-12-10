@@ -223,3 +223,8 @@ Green change note `🟢 Change note — Leave balance states` below the frames (
 **How:** the balance box `Frame 2608997` already held a hidden second column (laid out side by side, clipped). The clone changes that container to vertical (gap 12), removes the hidden column and clones box 1 for each extra period; the note is a clone of the value text at 12 px in the box's blue. The screen is grown to fit (838 → 865 / 993 / 1023). Existing frames were not touched.
 
 **Open (PM):** colour or emphasis of a negative balance (ticket gives none; normal style kept); the copy of the note; whether the Leave Balance tab `9400:20494` (Manage Leave, one card per type) needs anything — the notes do not say so.
+
+## Icon Set: Leave Application icons (10 Dec 2026)
+Dev feedback while building the manage-leave ticket: the Leave Application icons were missing from the 🪞 Icon Set page (`3546:2733`) of Mobile Apps Design.
+- New section `Icon Set — Leave Application (10 Dec 2026)` (`9589:5046`), next to the old `Icon Set` section. Same red background, a white "UPDATE 10 DEC 2026 - Leave Application" header, and a column of white 20×20 frames, like the old section.
+- 11 icons: wind, chevron-down, beach, stethoscope, building-hospital, cake, heart-plus, medal-2, empathize, clock-minus, message-2. Taken from the library components the Driver Leave screens use (section `8515:13884`). Each is instanced, scaled to 20, detached, its stroke outlined and filled white. The layer name is the icon name.

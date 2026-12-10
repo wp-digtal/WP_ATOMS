@@ -12,6 +12,12 @@ minor).
 
 ---
 
+## 10 Dec 2026 — Mobile Icon Set: Leave Application icons
+
+- Dev feedback: 11 Leave Application icons were missing from the Icon Set.
+- Added them in a new section `9589:5046` on page 🪞 Icon Set (Mobile Apps Design), in the existing style: white 20×20, outlined.
+- Sourced from the components used in the Driver Leave screens. Details in DRIVER_LEAVE_KNOWLEDGE.md.
+
 ## 2 Dec 2026 — PD: double check screens page vs Production (read-only)
 
 - User request: make sure the pattern-component replace changed nothing unnoticed.
