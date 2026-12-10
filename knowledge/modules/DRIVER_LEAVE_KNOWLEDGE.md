@@ -228,3 +228,15 @@ Green change note `🟢 Change note — Leave balance states` below the frames (
 Dev feedback while building the manage-leave ticket: the Leave Application icons were missing from the 🪞 Icon Set page (`3546:2733`) of Mobile Apps Design.
 - New section `Icon Set — Leave Application (10 Dec 2026)` (`9589:5046`), next to the old `Icon Set` section. Same red background, a white "UPDATE 10 DEC 2026 - Leave Application" header, and a column of white 20×20 frames, like the old section.
 - 11 icons: wind, chevron-down, beach, stethoscope, building-hospital, cake, heart-plus, medal-2, empathize, clock-minus, message-2. Taken from the library components the Driver Leave screens use (section `8515:13884`). Each is instanced, scaled to 20, detached, its stroke outlined and filled white. The layer name is the icon name.
+
+## Time off in Manage Leave (MOVE-2481, 10 Dec 2026)
+Dev question: how does time off (e.g. 10:00 AM - 12:00 PM) show in the leave list and the leave balance? The rules come from the MOVE-2481 card tables.
+- Leave Application card: the date is the main text, with a sub-text "start time – end time" only for time off, and a Days chip "-".
+- Leave Balance: time off has entitlement N/A, so Balance is "-".
+- New frames, 🟢 prefixed, in section Leave (`8515:13884`), cloned so the originals are untouched:
+  - `9598:5169` `🟢 Manage Leave - Leave Application: Time Off card with time sub-text (MOVE-2481)`. A Time Off row was added (30 Oct 2026, "10:00 AM – 12:00 PM", chip "-", Pending Approval). The Medical row was dropped to keep the list inside the frame.
+  - `9598:5363` `🟢 Manage Leave - Leave Balance: Time Off tapped, balance "-" (MOVE-2481)`. A bottom sheet "Time Off" shows the validity "-", Entitlement "-", Used "- 4 hrs", Pending "- 2 hrs" and Balance "-". It reuses the existing "Time-off" sheet values (`9442:19456`).
+- The balance tab card was already right in `9400:20494` (Time Off "-").
+- Open questions are on the Mobile file's `📝 Review notes` page (`9598:5752`):
+  - Is a chip "-" enough, or should it show hours?
+  - Is the hours unit right in the sheet?

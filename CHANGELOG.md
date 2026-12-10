@@ -12,6 +12,14 @@ minor).
 
 ---
 
+## 10 Dec 2026 — Driver Manage Leave: time off display (MOVE-2481)
+
+- Two 🟢 frames in Mobile Apps Design:
+  - the Leave Application list with a Time Off card (time sub-text, chip "-");
+  - the Leave Balance with the Time Off sheet (Balance "-").
+- Why: dev question on how to show time off. Rules from the MOVE-2481 card tables.
+- Open questions (chip unit, hours) are on the file's Review notes page. Details in DRIVER_LEAVE_KNOWLEDGE.md.
+
 ## 10 Dec 2026 — Mobile Icon Set: Leave Application icons
 
 - Dev feedback: 11 Leave Application icons were missing from the Icon Set.
