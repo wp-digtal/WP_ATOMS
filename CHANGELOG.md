@@ -12,6 +12,10 @@ minor).
 
 ---
 
+## 10 Dec 2026 — Driver Apply Leave: time off with separate Start/End Time (MOVE-4073)
+
+- Dev question answered with a proposal section (`9622:5754`, 🟢) on the Driver production page. It has 2 frames, filled and empty, that use two time fields instead of one range field. Original frames are untouched.
+
 ## 10 Dec 2026 — Driver Manage Leave: time off display (MOVE-2481)
 
 - Two 🟢 frames in Mobile Apps Design:

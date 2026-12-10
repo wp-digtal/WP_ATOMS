@@ -240,3 +240,11 @@ Dev question: how does time off (e.g. 10:00 AM - 12:00 PM) show in the leave lis
 - Open questions are on the Mobile file's `📝 Review notes` page (`9598:5752`):
   - Is a chip "-" enough, or should it show hours?
   - Is the hours unit right in the sheet?
+
+## Time off: separate Start Time / End Time fields (MOVE-4073 dev question, 10 Dec 2026)
+Dev asked: "is it okay if we use separate fields for the start and end times for time-off leave?" MOVE-4074 defines one Time range picker (two time pickers inside one field, max 2 hrs apart).
+- Proposal built in its own section on page 🚌 Production - Driver: `9622:5754` `🟢 MOVE-4073 · Time off: separate Start Time / End Time fields (10 Dec 2026)`. It is placed right of all page content, with no overlap.
+  - `9622:5755` filled: Start Time "10:00 AM", End Time "12:00 PM".
+  - The second frame is empty: "Select time" placeholders.
+- Built from a clone of `8600:144068`. The Start/End Date row is duplicated and relabelled, the clock icon is swapped in, the red "*" is kept, and the old single Time field is hidden. The rules stay the same: shown only for time off, End Date locked, max 2 hrs.
+- Not built: the time-picker sheet itself and a >2 hrs error state.
