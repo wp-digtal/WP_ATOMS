@@ -220,3 +220,20 @@ User: "ikuti sesuai tiket saja" (follow the tickets). Tickets read from Jira on 
   - Side Navbar (COMPASS).
 
   No old-library component is left on the pilot.
+
+### 8.12 Full-page legacy audit (14 Dec 2026) — what is still old and why
+The user found an "Open Filter" screen still on the old `Table Header`. Root cause: the 30 Nov–1 Dec rollout **skipped screens on purpose** (filter popover open, header menu open, special header, open pickers) and flagged them "for review". Nobody went back, and no report listed them. In those 14 screens the filter row and popover sit **inside the old `SCD-Table Module`**.
+
+Audit method: every visible top-level instance on the 125 screens, with its set key checked against `migration-catalog.json`.
+
+Still old (not COMPASS / ATOM BC):
+
+| Old component | Count | Replace with |
+|---|---|---|
+| `SCD-Table Module` / `SDC-Table Module` (`b93d03d6…`) | 51 tables; 14 include the open filter popover (`Table Header` `a74163ac…`) | `SCD/Listing Table` (COMPASS). Open-filter screens: ATOM BC `Filter Bar 3.0` + `Table Filter Dropdown 2.0` (already in file `12556:153870`) |
+| Side Navbar (`97e5d782…`) | ~124 | COMPASS `Side Navbar` (`e9906585…`) |
+| Header Wrapper (`cd3f44aa…`), Details Content Full page (`552d9218…`), Form Header (`559a598e…`) | 3 + 1 + 1 | ATOM BC `BusCom-HeaderWrapper` (Detail / Create) + Detail Page Template |
+| Breadcrumbs (`715466d3…`) | 1 | COMPASS `Breadcrumb` (catalog: swap) |
+| Open-picker fields (`SCD-Fleet Owner Input`, `SCD-Date of Birth Input`, `SCD-Driving Licence`, `SCD-Vocational Licence Input`, `SCD-Vehicle Permit`) | 13 | COMPASS form items with open Select / DatePicker dropdowns |
+
+Rule from now on: a "kept / flagged" item is not done. List it in the report and finish it in the same migration.
