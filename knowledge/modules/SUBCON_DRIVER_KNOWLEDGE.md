@@ -168,3 +168,20 @@ The user approved the pilot ("Oke, lanjutkan semua"). Plan: new page "🆕 SCD �
   - the reason labels have no required "*";
   - the legacy unsaved modal had a close X, which COMPASS Modal / Information has none of.
 - Next: the listing table as a COMPASS Table business component.
+
+### 8.10 Modal copy aligned to tickets (14 Dec 2026)
+User: "ikuti sesuai tiket saja" (follow the tickets). Tickets read from Jira on 14 Dec: MOVE-641, 645, 646, 647 and 757 (all Done).
+- 10 modals rewritten with the ticket header and body. "[action]" becomes the button name; "[fleet owner]" becomes Westpoint Transit.
+  - Create with an expired licence: "Suspension of …" (MOVE-641).
+  - Approve and approve-expired: "Approve …" (MOVE-757). The "See … details" link is hidden because the ticket has Cancel + Approve only.
+  - Reject: "Reject …".
+  - Suspend and Unable to Suspend: "Suspend …" / "Unable to Suspend …" (MOVE-645).
+  - Unsuspend: "Unsuspend …" (MOVE-646). This also fixes the reason text that had no field.
+  - Deactivate and Unable to Deactivate: "Deactivate …" / "Unable to Deactivate …" (MOVE-647).
+- The reason modals (Reject, Suspend, Deactivate) show the primary **disabled** while the reason is empty (MOVE-645 test 2.1, and the ticket rule that the reason is required).
+- Kept as drawn, with no ticket basis; listed on the file's `📝 Review notes` page `12593:187721`:
+  - the valid-licence "Confirm creation … without approval" modals (`12567:727681`, `12567:766767`);
+  - "Cannot Unsuspend" (`12567:1069243`);
+  - the unsaved-changes modal;
+  - the toast copy.
+- Tickets are not in the offline Jira snapshot (the Sub-con Driver epic is missing from `knowledge/jira/`); add it at the next refresh.

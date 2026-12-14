@@ -12,6 +12,12 @@ minor).
 
 ---
 
+## 14 Dec 2026 — Sub-con Driver: modal copy follows the tickets
+
+- User: follow the tickets. 10 modal headers and bodies now use the MOVE-641 / 645 / 646 / 647 / 757 copy.
+- Reason modals have the primary disabled until a reason is typed. The approve link was hidden.
+- 4 items without a ticket basis are listed on the Review notes page.
+
 ## 14 Dec 2026 — Sub-con Driver: confirmation modals and toasts migrated
 
 - 14 modals → `SCD/Confirm Modal with Overlay` set (Confirm / Confirm + Link / Reason / Unsaved, on COMPASS Modal / Information).
