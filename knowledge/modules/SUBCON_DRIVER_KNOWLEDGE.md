@@ -185,3 +185,29 @@ User: "ikuti sesuai tiket saja" (follow the tickets). Tickets read from Jira on 
   - the unsaved-changes modal;
   - the toast copy.
 - Tickets are not in the offline Jira snapshot (the Sub-con Driver epic is missing from `knowledge/jira/`); add it at the next refresh.
+
+### 8.11 Listing table component (14 Dec 2026, in progress)
+- Inventory: 51 legacy `SCD-Table Module` tables on page `12561:1478093`. 49 are State=Default, 1 is "Filtered One" (section A) and 1 is "Created" (section C). The legacy table has an empty first column (136 px, no header or content) and an "Updated By" column. Neither is in MOVE-643.
+- Columns per MOVE-643 (read 14 Dec):
+  - Full Name + mobile (fixed left);
+  - Fleet Owner(s) + numbers;
+  - Assigned Vehicle (link, blue);
+  - Remarks;
+  - Driver Status (header kept as in legacy; the ticket says "Sub-contractor Driver Status");
+  - Approval Status;
+  - Last Updated On.
+
+  All columns are sortable. "Updated By" and the empty column are dropped.
+- COMPASS Table cell (`34a6803e…`), Header Item Sort=Yes (`8f6cc335…`) and Pagination Basic (`66b94f14…`) were imported via official MCP `use_figma`.
+- Component `SCD/Listing Table` `12597:416144` sits in the pattern section below the toast set.
+  - Header Row: 7 COMPASS Header Items. Widths 140/300/152/128/130/146/160 = 1156.
+  - Body: 10 rows of COMPASS Table cells with the avatar off.
+    - Text frames are set to FILL so long text wraps; rows are about 80 px tall (COMPASS line height).
+    - Status cells use `Type=Tag` with `Tag 2` off. Mapping: Active → Success, Suspended → Warning, Deactivated → Error, Pending Information → Default, Pending Approval → Processing, Approved → Success, Rejected → Error.
+  - Footer: "You are now viewing Sub-contractor Drivers 1 – 10 of 19" + COMPASS Pagination with pages 3–5 hidden. The legacy "10 / page" select has no equivalent in Pagination Basic.
+- Root plugin data:
+  - `scdTableCols` (columns + widths);
+  - `scdTableRead` (reads a legacy table's rows);
+  - `scdTablePilotData` (pilot rows);
+  - `scdTableRows` (row builder).
+- **Next:** pilot on listing `12561:1478102` (legacy table `12561:1478108`): place an instance with the screen's data as overrides and remove the legacy table. Show the pilot to the user, then roll out to the other 50.
