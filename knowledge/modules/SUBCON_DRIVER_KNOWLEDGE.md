@@ -139,3 +139,32 @@ The user approved the pilot ("Oke, lanjutkan semua"). Plan: new page "🆕 SCD �
 
 ### 8.8 Markers for the ATOM component defect (1 Dec 2026)
 58 screens / components badged ("⚠️ Check ATOM…"), list frame `12576:1732593` on page `12561:1478093`; 51 differ from the panel setting (hand-hidden secondary button in the filter bar; 5 drawer menus). Details: ATOM audit doc. Delete the badges after the user's check.
+
+### 8.9 Confirmation modals and toasts applied (14 Dec 2026)
+- **User decision (14 Dec):** for the open C2 questions, follow the default proposals as in the other modules and log them; the user confirms later. Defaults:
+  1. "(on update | Ignore it)" pages stay excluded.
+  2. Listing table rebuilt with COMPASS Table; side navbar kept old.
+  3. Open-picker states kept.
+  4. No new designs for Change History or licence upload.
+  5. MOVE-4464/4467 skipped.
+  6. Copy kept as is, except the obvious fixes.
+  7. Drawer menus aligned to MOVE-644.
+- **Modals:** `SCD/Confirm Modal with Overlay` is now a set `12591:108433` with 4 variants:
+  - `Kind=Confirm` (COMPASS Modal / Information);
+  - `Kind=Confirm + Link` (+ Link button);
+  - `Kind=Reason` (+ COMPASS textarea form item, counter 100, junk caption hidden);
+  - `Kind=Unsaved` (Warning; Back to editing / spacer / Exit without saving / primary with DownOutlined).
+
+  The last three detach Modal / Information inside the component; their buttons stay COMPASS instances. All **14 visible legacy modals** on page `12561:1478093` are replaced. Texts are copied verbatim (the source is in root plugin data `scdModalSrc`). Status comes from the legacy icon: Exclamation → Warning, Info → Info, CloseCircle → Error. Routine `scdModalApply`; each new instance carries plugin data `modalFrom`.
+- **Toasts:** COMPASS `Message` was imported through the official MCP `use_figma` (the instance must be left on the page: appending fails on SF Pro Text). Set `SCD/Toast (COMPASS Message)` `12593:178070` has `Type=Success` / `Info`. All **8 visible legacy toasts** are replaced, centred at the same y, with the text in the `Text` property. Routine `scdToastApply`; plugin data `toastFrom`.
+- Verified: 0 visible legacy modals or toasts left; screenshots checked for reason, link, unsaved, error and long two-line toast.
+- Restore points:
+  - "Before confirmation modals rollout (14 Dec 2026)";
+  - "Confirmation modals applied on updated page (14 Dec 2026)";
+  - "Toasts applied on updated page (14 Dec 2026)".
+- Legacy copy kept and flagged (Review notes):
+  - the creation modal titled "…without approval" whose button says "Send for approval";
+  - the unsuspend body asks for a reason but has no field;
+  - the reason labels have no required "*";
+  - the legacy unsaved modal had a close X, which COMPASS Modal / Information has none of.
+- Next: the listing table as a COMPASS Table business component.

@@ -12,6 +12,13 @@ minor).
 
 ---
 
+## 14 Dec 2026 — Sub-con Driver: confirmation modals and toasts migrated
+
+- 14 modals → `SCD/Confirm Modal with Overlay` set (Confirm / Confirm + Link / Reason / Unsaved, on COMPASS Modal / Information).
+- 8 toasts → `SCD/Toast` (COMPASS Message).
+- Copy unchanged; verified, 0 legacy left.
+- Open C2 questions follow the default proposals (user, 14 Dec). Details in SUBCON_DRIVER_KNOWLEDGE.md §8.9.
+
 ## 10 Dec 2026 — Driver Apply Leave: time off with separate Start/End Time (MOVE-4073)
 
 - Dev question answered with a proposal section (`9622:5754`, 🟢) on the Driver production page. It has 2 frames, filled and empty, that use two time fields instead of one range field. Original frames are untouched.
