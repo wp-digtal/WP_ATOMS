@@ -14,6 +14,7 @@ minor).
 
 ## 14 Dec 2026 — Sub-con Driver: listing table pilot + COMPASS Side Navbar
 
+- **14 Dec 2026 — Sub-con Driver migration finished (MOVE-127).** Updated page now has zero old-library components (key audit): 63 COMPASS listing tables, ATOM BC filter popovers + COMPASS tags row, COMPASS Side Navbar on 123 frames, ATOM BC headers on create/edit/detail pages, COMPASS Anchor detail body, 13 open pickers on COMPASS Select/DatePicker, drawer close/expand swapped, 397 hidden old layers removed. Done under the playbook §0 done-rule after the user's correction about skipped screens.
 - `SCD/Listing Table` (COMPASS Table) piloted on one listing: columns per MOVE-643; the empty column and Updated By are dropped.
 - Correction: the old Side Navbar was replaced by COMPASS `Side Navbar`, which had been wrongly recorded as having no equivalent.
 - Pilot audit: no old-library components left.
