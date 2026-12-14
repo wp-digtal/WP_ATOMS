@@ -12,6 +12,12 @@ minor).
 
 ---
 
+## 14 Dec 2026 — Sub-con Driver: listing table pilot + COMPASS Side Navbar
+
+- `SCD/Listing Table` (COMPASS Table) piloted on one listing: columns per MOVE-643; the empty column and Updated By are dropped.
+- Correction: the old Side Navbar was replaced by COMPASS `Side Navbar`, which had been wrongly recorded as having no equivalent.
+- Pilot audit: no old-library components left.
+
 ## 14 Dec 2026 — Sub-con Driver: modal copy follows the tickets
 
 - User: follow the tickets. 10 modal headers and bodies now use the MOVE-641 / 645 / 646 / 647 / 757 copy.

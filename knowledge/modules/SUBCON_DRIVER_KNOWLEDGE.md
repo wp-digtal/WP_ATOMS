@@ -211,3 +211,12 @@ User: "ikuti sesuai tiket saja" (follow the tickets). Tickets read from Jira on 
   - `scdTablePilotData` (pilot rows);
   - `scdTableRows` (row builder).
 - **Next:** pilot on listing `12561:1478102` (legacy table `12561:1478108`): place an instance with the screen's data as overrides and remove the legacy table. Show the pilot to the user, then roll out to the other 50.
+- **Pilot done (14 Dec):** listing `12561:1478102` now uses an `SCD/Listing Table` instance `12601:417136`, with data copied from the legacy table (routine `scdTableApply`, plugin data `tableFrom`). Restore point "Before listing table pilot (14 Dec 2026)".
+- **Correction: the side navbar is NOT without an equivalent.** COMPASS has `Side Navbar` (set key `e9906585…`, variants `Collapsed=False` `5063a03d…` / `True` `a1079297…`, on the COMPASS page "Create Quotation"). The old one here was key `97e5d782…`, which is in neither catalog. It was imported via `use_figma` (master instance `12602:107438`, root plugin data `scdNavMaster`) and swapped on the pilot. It adds the real "Route Point Manager" menu item.
+- **Pilot audit method:** list the top-level instances of the screen, then check each set key with `tools/find-component.py` / `migration-catalog.json`. Result after the fix:
+  - SCD/Listing Header (local, COMPASS inside);
+  - Filter Bar 3.0 (ATOM BC);
+  - SCD/Listing Table (local, COMPASS inside);
+  - Side Navbar (COMPASS).
+
+  No old-library component is left on the pilot.
