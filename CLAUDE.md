@@ -4,7 +4,7 @@
 
 **All knowledge lives in `knowledge/` (reorganised 8 Nov 2026). Start at `knowledge/README.md`.** It has `process/` (lessons), `design-system/` (Figma docs plus `COMPONENT_MAP.md`, the component lookup) and `modules/` (one KB per module). Docs refer to each other by bare file name, and names are unique, so find any `NAME.md` mentioned below with `find . -name NAME.md`. Run `python3 -I tools/check-knowledge.py` after editing docs; it checks for missing references, duplicate names, secrets, and that the component map is in sync.
 
-**Migrating a design from the old libraries to the new ones? Read `knowledge/design-system/MIGRATION_PLAYBOOK.md` first (method, key lookup, fast import, routines, traps).**
+**Migrating a design from the old libraries to the new ones? Read `knowledge/design-system/MIGRATION_PLAYBOOK.md` first (method, key lookup, fast import, routines, traps).** **Done = zero old-library components, proven by a key audit; no screen may be skipped or "kept for review" without asking the user (playbook §0, user, 14 Dec 2026).**
 
 **No Jira connector? Use the offline snapshot (user, 26 Nov 2026).** `knowledge/jira/` holds every module epic with all child tickets and full descriptions (index `JIRA_SNAPSHOT_README.md`, fetch date inside). Sessions with Jira access refresh it via `tools/jira-snapshot.py`.
 

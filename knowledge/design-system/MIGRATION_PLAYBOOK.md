@@ -4,6 +4,22 @@ Read this before moving any Figma file from the old libraries to **COMPASS** and
 
 Companions: `migration-catalog.json` (keys and old-to-new map), `tools/find-component.py` (lookup), `tools/figma/routines/` (reusable scripts), `COMPONENT_MAP.md` (which component for which UI), `ATOM_BC_SAFE_MIGRATION.md` (rules for editing the library itself).
 
+
+## 0. Definition of done (user, 14 Dec 2026) — read first
+
+The goal of a migration is **zero old-library components** on the migrated page. Nothing less counts as done.
+
+1. **No silent skips.** If a screen or state is hard (open popover, open picker, special header, nested legacy part), it is still in scope. Do not mark it "kept" or "for review" and move on. Either migrate it in the same pass, or stop and ask the user, naming each screen.
+2. **Audit by key before saying "done".** Run the full-page audit:
+   - list every visible top-level instance (do not descend into instances);
+   - check each set key against `migration-catalog.json` / `tools/find-component.py`.
+
+   Anything that is not COMPASS, ATOM BC (`Library=COMPASS`) or a local pattern built from them is a leftover.
+3. **"No equivalent" needs proof.** Search the catalog (`find-component.py "<name>"`) in COMPASS **and** ATOM BC before keeping an old part. The Sub-con Driver side navbar was wrongly kept: COMPASS `Side Navbar` exists.
+4. **Every report includes the audit table** (component → library → count) and the count of leftovers. If leftovers are above 0, the report says so first, in the first line.
+
+Incident that created this rule: Sub-con Driver, 30 Nov–1 Dec. 14 open-filter screens, header-menu screens, 13 open pickers and the side navbar were skipped and flagged. They were never revisited, and the progress was reported as complete. The user found them on 14 Dec.
+
 ## 1. The user's method (follow in this order)
 1. **Group** the screens (by flow, then by screen type).
 2. **Duplicate and update** components, one pilot screen per type.
