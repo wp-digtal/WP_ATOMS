@@ -237,3 +237,20 @@ Still old (not COMPASS / ATOM BC):
 | Open-picker fields (`SCD-Fleet Owner Input`, `SCD-Date of Birth Input`, `SCD-Driving Licence`, `SCD-Vocational Licence Input`, `SCD-Vehicle Permit`) | 13 | COMPASS form items with open Select / DatePicker dropdowns |
 
 Rule from now on: a "kept / flagged" item is not done. List it in the report and finish it in the same migration.
+
+### 8.13 Listing tables + open filters: progress (14 Dec 2026, in progress)
+- Routines in root plugin data:
+  - `scdListingFix`: per frame, insert ATOM BC Filter Bar 3.0, replace the old table with `SCD/Listing Table`, and flag `needsFilterSync` when the old table had an open popover.
+  - `scdTableApply`: skips the cell overrides when the rows equal the default data, which avoids the 60 s timeouts.
+  - `scdFilterSync`: copies the popover state from the untouched source frame (frame plugin data `src`) into the **Filter Bar's own built-in Table Filter Dropdown 2.0**. It sets `Active=True`, hides the date selectors and the first two fields, and relabels to Full Name / Fleet Owner / Sub-contractor Driver Status / Approval Status. Per field it copies the menu-open state with items, Basic vs Multiple, Filled values, multi-select tags and the placeholders (grey), plus the Apply button where visible.
+  - `scdTableTodo`: the remaining frames.
+- **Lessons:**
+  - Setting the Filter Bar's `Table Filter with Buttons 2.0` to `Active=True` shows ATOM's own popover. Use that, not a separate instance; the separate `SCD/Filter Dropdown` instances were removed.
+  - `figma.skipInvisibleInstanceChildren` stays true across calls and hides instance children. Reset it to false in routines that read instances.
+  - Visibility must be checked up the ancestors (`vis0`), not on the node only.
+- **Done (10 frames):** `12564:1571520`, `12567:446318`, `453059`, `459800`, `466581`, `473362`, `480095`, `486828`, `493561`, `500302`.
+  - Table replaced.
+  - Filter Bar added.
+  - Popovers synced. Re-check all but `500302` with the final routine: they were synced with the separate-instance version and need a rerun of `scdFilterSync`.
+- **Still missing:** the **applied-filter tags row** ("Full Name: Marcus Lee, Ryan Tan,… | Fleet Owner: … | Sub-contractor Driver Status: Suspended | Clear All") under the filter bar. It was in the old `Table Header` (`Table Header Filter Tags Row Wrapper`) and is lost on the migrated frames that had it. Plan: build `SCD/Filter Tags Row` from COMPASS `Tag / Basic` Variant=Closeable (imported, instance `12604:107307`) + COMPASS Button "Clear All", the same as RPM; then add it to every frame whose source has a visible tags row.
+- Remaining: 51 frames in `scdTableTodo`, then the Side Navbar on all frames, the full-details header (5), Breadcrumbs (1), the open pickers (13), and the final key audit.
