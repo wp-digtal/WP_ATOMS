@@ -14,6 +14,7 @@ minor).
 
 ## 14 Dec 2026 — Sub-con Driver: listing table pilot + COMPASS Side Navbar
 
+- **15 Dec 2026 — PD Claims Approvals split: two data options** (Option A: Home A1 count 14; Option B: approver relationship, 4 pending) side by side in section `41691:82629`, pending the user's choice.
 - **15 Dec 2026 — Sub-con Driver migration closed.** User confirmed the 4 "(on update | Ignore it)" pages stay out of scope; re-audit shows 0 old-library components on the Updated page.
 - **15 Dec 2026 — PD Claims Approvals tab split into Pending Approval + History (MOVE-3943).** New section `41691:82629` in the Personal Dashboard file, frame `41691:82630`, same pattern as the HR Claims split.
 - **15 Dec 2026 — HR Claims listing split into Pending Approval + History (MOVE-3798).** New section `43310:26658` in the Claim (HR Module) file, frame `43310:26659`, following the PM answer "pending approval at the top, the rest below under history". Open: highlight / search scope across the two tables.
