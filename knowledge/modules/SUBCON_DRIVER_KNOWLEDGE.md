@@ -276,3 +276,6 @@ User asked: (1) make listing table rows tighter (COMPASS cell size Middle); (2) 
 - **Arrows:** routine `scdArrows` (root plugin data) adds a grey 4 px arrow (`Flow arrow`, plugin data `flowArrow`) between consecutive frames in each row; rerunning it replaces them. 77 arrows across A–H.
 - Moved 49 leftover "⚠️ Check ATOM" labels from the worksheet to the Review notes page (no-findings-on-design-pages rule).
 - Restore points: "Before table density, modal area and arrows (15 Dec 2026)", "Table density, out-of-scope modals and flow arrows (15 Dec 2026)".
+
+### 8.16 Re-audit after the 15 Dec tidy-up (15 Dec 2026)
+Key audit re-run on all 9 sections of `12561:1478093` (A–H + Z), local components walked into, hidden layers counted: **0 old-library components**. Remote sets present: Breadcrumb, Title, Button, Header Item, Table cell, Pagination, Side Navbar, Tag/Basic, Tag/Status, Button Close, Icon ExpandAlt / Delete / Info / Exclamation / CloseCircle, Anchor, Form Item Vertical, Modal/Information, Message (COMPASS); Filter Bar 3.0, BusCom-HeaderWrapper, BusCom-Detail Header Content, Group Content Cell (ATOM BC). No loose nodes outside sections. Still open: the 4 "(on update | Ignore it)" pages (not migrated; user to decide).
