@@ -250,3 +250,6 @@ There is also a stray `Employee/Drawer` `39280:84433` at (10551,5523).
 3. JQL `parent = MOVE-4021`; diff every ticket updated since the last date in this section with `tools/jira-desc-diff.py`.
 4. Search texts per frame for "Vehicle Licence Plate:" etc. to catch stale copy.
 
+
+## 15 Dec 2026 — request: multiple-attachments example (mobile)
+Comment thread on the "Attachments — If multiple attachments" note in Production - Driver (`1305:8643`), Manage Claims › Detail Application by status: "Daniel pls create an example for this". Rule from MOVE-4432 (View Claims Submission): show all attachment file names; multiple → separated by ','; none → '-'; tap a name to preview/download. Plan: add a detail frame (Pending Approval) with 3 attachments next to 2.1, marked 🟢 in the frame name. Waiting for bridge pairing (code given 15 Dec).
