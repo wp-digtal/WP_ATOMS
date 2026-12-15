@@ -265,4 +265,4 @@ Request (user, from a PM chat answer by Xing Yun Lee: "based on status — pendi
   - **History** `43310:27717`: own filter button, rows CL20260012 (Rejected), 06 & 05 (Pending Payment), 04 (Paid), 03 (Cancelled), footer "1 – 5 of 9", 2 pages, 5 / page.
 - Docs: Big Title `43310:29197`, caption `43310:29196`. No tool/AI names anywhere (user rule).
 - Restore point "Before Claims listing split into Pending Approval and History (15 Dec 2026)".
-- Open: whether the highlight cards still filter the whole page or only one table; whether Search / Last Updated apply to both tables (assumed both).
+- Open (user will confirm, 15 Dec): whether the highlight cards, Search and Last Updated apply to both tables. Left as built (assumed both).
