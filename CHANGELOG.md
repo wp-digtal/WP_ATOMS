@@ -14,6 +14,7 @@ minor).
 
 ## 14 Dec 2026 — Sub-con Driver: listing table pilot + COMPASS Side Navbar
 
+- **15 Dec 2026 — RPM: Side Navbar, Input, Tag / Basic, Button Close → COMPASS** (67 navbars; local RPM components fixed at the main). Remaining old parts sit inside detached ATOM BC drawer header / filter popover — waiting for the user's decision.
 - **15 Dec 2026 — RPM: old Button → COMPASS Button on section Updated.** 107 instances (20 in local RPM components, 87 on screens); re-audit 0 old Button.
 - **15 Dec 2026 — PD Claims Approvals split: two data options** (Option A: Home A1 count 14; Option B: approver relationship, 4 pending) side by side in section `41691:82629`, pending the user's choice.
 - **15 Dec 2026 — Sub-con Driver migration closed.** User confirmed the 4 "(on update | Ignore it)" pages stay out of scope; re-audit shows 0 old-library components on the Updated page.
