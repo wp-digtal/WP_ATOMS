@@ -1135,3 +1135,11 @@ Routine kept in root plugin data `cmpCode` and `cmpPairs`. #fafafa equals black 
 At the user's request, issues 1–4 and the "Inside PD" case are laid out on their own page. Each row has a title and notes, then OLD (Production clone, left) and NEW (pattern clone, right) side by side, with red highlight boxes.
 - **Correction to issue 1:** in Production the amount values ($18.40 at x 924) did not sit under their "Amount" header (x 866). The pattern version aligns them, so issue 1 is a fix, not a regression.
 - Inside PD case: Production shows the old Home layout with the Profile Dropdown open. The pattern version is Home A1 with the same dropdown ("Ya, update juga", 1 Dec), which is why the frame is taller.
+
+## PD Claims Approvals split: Pending Approval + History (15 Dec 2026)
+Same request as HR Claims (product: "pending approval at the top, the rest below under history"). New section `41691:82629` "PD Claims Approvals — Pending Approval & History (MOVE-3943)" on 🏭 Production at x 21500, y -400 (right of the pattern-screens section `41521:212890`, untouched).
+- Frame `41691:82630` (clone of Approvals tab `41521:213606`), 1440×1258: tabs, Submit Claim, Last Updated On + Search (top filter button hidden), then two white cards built from `PD/Table` (Type=Claim Approvals) clones with rows hidden by status:
+  - **Pending Approval** `41691:85223`: rows 2–6 (CL…11–07), footer "1 – 5 of 5", one page, 5 / page.
+  - **History** `41691:86193`: rows 1, 7–10 (Rejected, 3× Pending Payment, Paid), footer "1 – 5 of 9", 2 pages.
+- Big Title `41691:88442`. Restore point "Before PD Claims Approvals split into Pending Approval and History (15 Dec 2026)". No tool/AI names.
+- Open (same as HR Claims, user will confirm): whether Search / Last Updated apply to both tables.
