@@ -268,3 +268,6 @@ Final key audit of `🆕 SCD — Updated` (`12561:1478093`), local components wa
 - **Gotcha:** awaiting `figma.loadFontAsync` per text inside long routines hung the bridge (SF Pro Text). Preload fonts once at the start with a timeout race and only write text that differs. Background (non-awaited) jobs stall; run awaited batches with a ~12 s time budget per call.
 - Restore points: "Before removing hidden legacy layers (14 Dec 2026)", "Sub-con Driver migration complete on updated page (14 Dec 2026)".
 - Still open for the user: replace Production with the updated page after review; table row height Default vs Middle; the 4 no-ticket modal questions.
+
+### 8.15 Follow-up requests (15 Dec 2026) — pending, bridge disconnected
+User asked: (1) make listing table rows tighter (COMPASS cell size Middle); (2) move the 4 no-ticket modals (create-without-approval for a valid licence ×2, Cannot Unsuspend, Unsaved changes; toast copy noted) out of the flow rows to a separate area on the worksheet; (3) add arrows between consecutive steps so the flows read cleanly. Not started yet: waiting for a new bridge pairing.
