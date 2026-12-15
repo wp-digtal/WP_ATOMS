@@ -257,3 +257,12 @@ Comment thread on the "Attachments — If multiple attachments" note in Producti
 ## 15 Dec 2026 — HR Claims file re-read (no edits)
 Bridge paired on Claim (HR Module). Pages: 🏭 Production `23691:148675`, Page 9, 🧑‍🍳 Kitchen, 🧩 Component, Table, Wireframes. Production section `29013:27819` now has 84 children; the §6 row table still matches (rows 1, 2, 4, 5, 6; details-by-status frames live inside the flows). Old row-3 detail frames (3.1–3.5, `43006:22763`…`43006:23565`) and the 2.4 Receipt Time frame `43069:35877` sit **outside** the section at x ≈ -2300…800, y ≈ -31700…-28700 (left of the section). Stray `Employee/Drawer` `39280:84433` still in the section.
 Tickets: story tickets 3797/3798/3799/3801/3731/3920/3957 last edited 20 Nov (now "Ready For QA Testing"); the 26 Nov snapshot covers them. New QA / UAT-deploy sub-tickets 4722–4728 and 4923/4926/5001–5010 exist (test tasks, no spec changes). MOVE-4725 [QA] Submit Claim is in "Bug Fixing".
+
+## 15 Dec 2026 — HR Claims listing split: Pending Approval + History
+Request (user, from a PM chat answer by Xing Yun Lee: "based on status — pending approval at the top, the rest below under history"; reference = PD Leave Approvals tab, MOVE-3948). Built in a **new section** `43310:26658` "Claims Listing — Pending Approval & History (MOVE-3798)" on 🏭 Production at x 20400, y -34758 (right of section `29013:27819`, which is untouched).
+- Frame `43310:26659` (clone of listing 1.1 `43006:22337`), 1440×1258: header, highlights, top bar (Last Updated On, Search, Submit Claim; the top filter button hidden), then two white cards:
+  - **Pending Approval** `43310:27593`: own filter button, 5 rows CL20260011…07, footer "1 – 5 of 5", one page, 5 / page.
+  - **History** `43310:27717`: own filter button, rows CL20260012 (Rejected), 06 & 05 (Pending Payment), 04 (Paid), 03 (Cancelled), footer "1 – 5 of 9", 2 pages, 5 / page.
+- Docs: Big Title `43310:29197`, caption `43310:29196`. No tool/AI names anywhere (user rule).
+- Restore point "Before Claims listing split into Pending Approval and History (15 Dec 2026)".
+- Open: whether the highlight cards still filter the whole page or only one table; whether Search / Last Updated apply to both tables (assumed both).
