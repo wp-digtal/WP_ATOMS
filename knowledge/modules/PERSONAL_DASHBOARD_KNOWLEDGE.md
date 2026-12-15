@@ -1143,3 +1143,4 @@ Same request as HR Claims (product: "pending approval at the top, the rest below
   - **History** `41691:86193`: rows 1, 7–10 (Rejected, 3× Pending Payment, Paid), footer "1 – 5 of 9", 2 pages.
 - Big Title `41691:88442`. Restore point "Before PD Claims Approvals split into Pending Approval and History (15 Dec 2026)". No tool/AI names.
 - Open (same as HR Claims, user will confirm): whether Search / Last Updated apply to both tables.
+- **Correction pending (user, 15 Dec):** "datanya masih salah, harusnya disesuaikan dengan claim yang ada di personal dashboard". The cloned Approvals frame carried HR-listing sample data (Lukman, Irfan, Kartika…). Fix: use the PD claims data (approver Citra Dewi `lv-3`; approvees Hendra, Joko, Lukman, Cahya, Krisna per `employeePortalIdentity.ts` / `claimsApproveeIds`) and match the claims shown in the PD approver drawer frames. Waiting for bridge re-pair.
