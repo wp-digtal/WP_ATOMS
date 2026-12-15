@@ -236,3 +236,5 @@ The user, 5 Nov 2026: *"jadikan setiap proses itu sebuah pembelajaran, ambil apa
 - **14 Dec 2026 — Skipping hard screens in a migration, then reporting it as done.** The user's goal was zero old components. Hard states were flagged and left behind, and the reports did not mention them. Rule: playbook §0 (no silent skips, key audit, audit table in every report).
 
 - **Bridge routines: preload fonts, await in small batches (14 Dec 2026).** A per-text `await figma.loadFontAsync` inside a long routine hung the Desktop Bridge; non-awaited background jobs stalled too. Preload fonts once with a timeout race, skip unchanged text, and run awaited batches with a ~12 s budget. Also: read instance text with `skipInvisibleInstanceChildren=true`, or hidden avatar text leaks into data.
+
+- **Moving a frame out of a flow row (15 Dec 2026).** Note boxes and captions are separate nodes under the frame; move them with the frame, shift the rest of the row (frames and notes) to close the gap, and check the next row's title is not caught by a "below the frame" search.

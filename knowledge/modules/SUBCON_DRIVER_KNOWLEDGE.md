@@ -269,5 +269,10 @@ Final key audit of `🆕 SCD — Updated` (`12561:1478093`), local components wa
 - Restore points: "Before removing hidden legacy layers (14 Dec 2026)", "Sub-con Driver migration complete on updated page (14 Dec 2026)".
 - Still open for the user: replace Production with the updated page after review; table row height Default vs Middle; the 4 no-ticket modal questions.
 
-### 8.15 Follow-up requests (15 Dec 2026) — pending, bridge disconnected
-User asked: (1) make listing table rows tighter (COMPASS cell size Middle); (2) move the 4 no-ticket modals (create-without-approval for a valid licence ×2, Cannot Unsuspend, Unsaved changes; toast copy noted) out of the flow rows to a separate area on the worksheet; (3) add arrows between consecutive steps so the flows read cleanly. Not started yet: waiting for a new bridge pairing.
+### 8.15 Follow-up requests (15 Dec 2026) — done
+User asked: (1) make listing table rows tighter (COMPASS cell size Middle); (2) move the 4 no-ticket modals (create-without-approval for a valid licence ×2, Cannot Unsuspend, Unsaved changes; toast copy noted) out of the flow rows to a separate area on the worksheet; (3) add arrows between consecutive steps so the flows read cleanly. Done:
+- **Table density:** all Header/Cell instances in `SCD/Listing Table` set to COMPASS `Size=Middle`. Rows 80 → 56 px, table 918 → 670 px; every listing now fits header to footer inside the 1024 frame.
+- **Out-of-scope modals:** frames `12567:727681`, `12567:766767`, `12567:789737`, `12567:1069243` moved to new section `Z · Out of ticket scope` (`12619:216684`) below H, each with a caption naming where it came from and why it has no ticket. The Cannot-Unsuspend note box went with its frame. Remaining frames in those rows were shifted left to close the gaps, and the emptied Cancel row in C was closed up (sections below moved up 1472 px).
+- **Arrows:** routine `scdArrows` (root plugin data) adds a grey 4 px arrow (`Flow arrow`, plugin data `flowArrow`) between consecutive frames in each row; rerunning it replaces them. 77 arrows across A–H.
+- Moved 49 leftover "⚠️ Check ATOM" labels from the worksheet to the Review notes page (no-findings-on-design-pages rule).
+- Restore points: "Before table density, modal area and arrows (15 Dec 2026)", "Table density, out-of-scope modals and flow arrows (15 Dec 2026)".
