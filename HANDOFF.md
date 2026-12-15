@@ -67,7 +67,7 @@ User's task: (1) new page, (2) collect all screens, (3) recap all flows using th
 7. "Detail Pages Template - Old": still needed?
 
 **C2. Sub-contractor Driver**
-1. The four "(on update | Ignore it)" pages were excluded but hold more screens (Create 82 vs 71, Listing 50 vs 27, Edit 21 vs 12, Status 63 vs 29). Ignore for good, or is it the newer design?
+1. The four "(on update | Ignore it)" pages were excluded but hold more screens (Create 82 vs 71, Listing 50 vs 27, Edit 21 vs 12, Status 63 vs 29). **Answered 15 Dec 2026: ignore for good (out of scope).**
 2. No design for Change History (MOVE-648 / 1701) or licence image upload (MOVE-1016): design them?
 3. Duplicate-mobile copy is old; use the MOVE-2571 copy?
 4. Side navbar / menu, listing table and form layout have no business component: rebuild with COMPASS or keep?
