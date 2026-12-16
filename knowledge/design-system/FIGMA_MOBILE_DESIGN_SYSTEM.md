@@ -298,3 +298,4 @@ Do not use one itemSpacing for a whole form. Nest the auto-layout so the spacing
 Do not stack a section label directly on a field title with the same name.
 
 - **Detail rows, multi-line values (user, 16 Dec 2026):** in the new detail layout (label left / value right), a value that wraps (Remarks, Reason for Rejection / Cancellation) is a right-aligned text **fixed width 187**, height auto.
+- **Detail rows spacing (user, 16 Dec 2026):** field rows and the attachment row are one group with gap 12 (not 16).
