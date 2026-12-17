@@ -368,3 +368,45 @@ Edit pages use the ATOM header variant `Type=Edit` ("Edit {plate}", approval sta
 
 ## Markers for the ATOM component defect (1 Dec 2026)
 172 screens / components on page `12014:293731` badged ("⚠️ Check ATOM…"), list frame `12074:1476636`; 1 differs from the panel setting (`12055:348900`). Nothing in the design itself changed. Details: ATOM audit doc.
+
+## 8. Side-by-side audit and component issues vs PD standard (2 Dec 2026)
+
+### 8.1 Task 1: side-by-side audit and frame-name markers
+User asked to audit page `🧭 Fleet — COMPASS side by side` `12014:293731` for misses, and to mark old frames black and new frames green. Figma can't colour a frame title, so the marker is an emoji prefix (same convention as 🟢).
+- Restore point: "Before Fleet side-by-side frame name markers (2 Dec 2026)".
+- Sections 1–6: **71 old reference frames renamed `⚫ OLD · <source id> (reference, unchanged)`**, **62 new frames keep `🟢`**. Per section old/new: Listing 10/8, Details 3/3, Create 19/19, Update 14/11, Status 25/20, Change History 0/1.
+- **Miss:** the MOVE-600 page has 88 old `Page Wireframes` frames; **19 have no OLD reference** in the side-by-side, all from the old multi-step Create flow (Create New, Vehicle Equipment, Certificates & Permits, Specification, Financial Data, Submit & Confirm): `10046:842116`, `842488`, `849414`, `953263`, `953632`, `841761`, `967543`, `976492`, `977044`, `977534`, `10051:190738`, `191016`, `194023`, `193204`, `10046:978499`, `978927`, `10053:200836`, `10055:203651`, `10218:330200`. NEW follows MOVE-2554 (one-page form), so they were left out; add them as ⚫ under the Create row if a full comparison is wanted.
+
+### 8.2 Task 2: Component Issue page
+Page **`Component Issue`** `12076:697205` (after the side-by-side page), frame `12077:697206`. Standard = PD `🏭 PD — Screens (pattern components)` `41521:212889` + `🧩 PD Pattern Components` `41521:212528`. Scope = 199 🟢 Fleet frames (section `Updated` 137, sections 1–6 62). Compared by main-component key, plus screenshots of PD listing / modal and Fleet listing / reason modal / create form. Restore point: "Before Fleet Component Issue page (2 Dec 2026)". No Fleet screen changed.
+
+| ID | Area | Issue | Sev | Affected (Updated / 1–6) |
+|---|---|---|---|---|
+| CI-01 | Shell | No top Header Bar (PD local `aaf80598`); side nav is the library Side Navbar `97e5d782` with profile + notifications vs PD local Side Navbar `61288995` | Medium | 137 / 62 |
+| CI-02 | Feedback | Toast hand-built (`Fleet/Toast`, `Fleet/Toast Error`) vs library Toaster Pop-up Message `71e38f72` | High | 19 / 11 |
+| CI-03 | Feedback | Modal hand-built (`Fleet/Modal`), no Button Close, no textarea count vs PD/Confirm Modal on library `Modals` + Button Close `a04688f1` + Input / Textarea `cc68fda2` | High | 20 / 14 |
+| CI-04 | Feedback | Tooltip hand-built (PD/Tooltip also hand-built; align spec) | Low | 3 / 3 |
+| CI-05 | Forms | Inner fields from another library: Input `5ee57331`, Select `aa11c007`, Textarea `6c8db29c`, Caption `03406020` vs COMPASS Select `f443fd21`, Textarea `cc68fda2`, Caption `dd926114` (form item set `733d5311` is shared) | High | 65 / 25 |
+| CI-06 | Forms | Upload field + uploaded-file rows hand-built vs Upload / Button `889b551c` + file card | Low | 51 / 19 |
+| CI-07 | Tables | Pagination footer hand-built (`Fleet/Table Footer`) vs COMPASS pagination items `fe1de237` + InputNumber + Select | Medium | 80 / 42 |
+| CI-08 | Tables | Toolbar date range hand-built vs library Date Selector / DatePicker Outlined | Medium | 83 / 43 |
+| CI-09 | Tables | Filter popover: Table Filter with Buttons 2.0 + detached Table Filter Dropdown vs PD/Filter Popover (Table Filter with Buttons `396fe391`, Group Header, Multiselect `cbae339d`, DatePicker, Reset / Apply) | Medium | 8 / 1 |
+| CI-10 | Tables | Empty state text-only vs COMPASS Empty / Image | Medium | 2 / 1 |
+| CI-11 | Drawer | `Fleet/Field Cell` vs library Content Cell `09202586` / Group Content Cell | Medium | 53 / 33 |
+| CI-12 | Drawer | Header: statuses as fields, 4 header controls + expand icon vs PD tag beside title, 1–2 actions, close only | Medium | ≈86 |
+| CI-13 | Tags | Tag / Status from two libraries: COMPASS `20e2672c` and ATOM `f3f4d98b` (PD: COMPASS only) | High | 94 / 49 (ATOM) |
+| CI-14 | Buttons | Button keys `300259f9` and `da2f6b04` mixed (PD: `da2f6b04` only) | Medium | 61 / 20 (mixed) |
+
+Totals: 14 issues, High 4, Medium 8, Low 2. Matching (no issue): table header item `4012586f` and table cell `14cd2d59` (same keys as PD), BusCom-HeaderWrapper `ab0c3af2`, BusCom-Detail Header Content `67621848`, form item set `733d5311`, Button Close `a04688f1` on Updated drawers, font SF Pro Text.
+Not compared: pixel spacing of every block (keys + screenshots only); Highlights card spec (both Title Level=2 based, looked alike); colour-token binding inside Fleet components. Hit lists per issue are stored in the Fleet file root plugin data `ciHits`; card builder in `ciLib2`.
+
+### 8.3 High-issue fix log (started 2 Dec 2026, user: "Ya, mulai High")
+Order: CI-13 → CI-02 → CI-03 → CI-05. Fixes go into the `Fleet/…` main components (section `12022:591644`) so the screens update through their instances; ⚫ OLD frames are not touched.
+
+**CI-13 Tag / Status → COMPASS (in progress).** Restore point "Before Fleet CI-13 fix (2 Dec 2026)".
+- `importComponentSetByKeyAsync('20e2672c…')` hung 300 s even though the set is used in the file. Workaround: the COMPASS set is taken from an existing instance in `Fleet/Vehicle Table`: local copy `12014:295250` (variants Success `12014:295251`, Processing `…252`, Error `…253`, Warning `…254`, Default `…255`).
+- Mapping by the ATOM tag's colour: Success / Approved / Active / Valid → **Success**; Processing / Pending Approval → **Processing**; Error / Deactivated / Deleted / Rejected / Expired → **Error**; Warning / Suspended → **Warning**; Default / Pending Information / Pending Verification → **Default**. The visible label is copied back after each swap; the `Icon` boolean is kept. 87 ATOM tags had `Select=true` but all are hidden, so no visible chevron is lost.
+- Routine: root plugin data `ci13Swap` (args: root node, set id `12014:295250`, dry, limit). Each swap in a main component propagates to every screen, so a batch of 10–15 can take 5 minutes; use limit ≤ 5 per call.
+- Done: Fleet/Field Cell, Fleet/Expiry Field, Fleet/Upload Field, Fleet/Permit Block, Fleet/Form Section, Fleet/Vehicle Form (0 ATOM tags left). Labels checked (none reset).
+- **In progress: Fleet/Vehicle Details Drawer** `12022:593745`: 92 ATOM tags left of 138 (state 2 Dec, after a timed-out batch that fully applied). Next: continue with the routine, then sweep the 199 🟢 frames for directly placed or overridden ATOM tags, then screenshot one drawer frame.
+- Not started: CI-02, CI-03, CI-05.
