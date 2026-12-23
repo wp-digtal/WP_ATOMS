@@ -12,6 +12,15 @@ minor).
 
 ---
 
+## 16–17 Dec 2026 — Legacy-parity rule, SCD parity fixes, Sub-contractors side-by-side + pilot
+
+- **Rule (user, 16 Dec):** legacy pages are never edited; the new pages must keep every flow identical and change only the design system. Ticket-backed differences stay but are marked 🎫 + memo (user, 16 Dec). Recorded in `MIGRATION_PLAYBOOK.md` and `HANDOFF.md` §0.1 G.
+- **Sub-con Driver (Updated page):** parity fixes part 1 — tables re-filled from legacy column by column, field states, open menus/pickers, carets, disabled states, modal × and counters, clipping, full detail page (SUBCON KB §8.17–8.18). 17 Dec re-check: legacy clean, 0 old-library keys, parity unchanged. Part 2 open (tag icons, field icons, 🎫 marks).
+- **Route Point Manager:** legacy-alignment check only (36 ticket-added screens to mark 🎫, 28 note boxes on the worksheet, 5 ATOM BC items waiting for the user).
+- **Sub-contractors (new module, file `akcbDM4gFJpqv2um88fv2k`):** one-page side-by-side in the RPM format (user, 17 Dec) with 66 OLD clones; 6 pilot NEW screens on COMPASS + ATOM BC, key audit 0 old, parity clean (`SUBCONTRACTORS_KNOWLEDGE.md`).
+- **Tools:** `tools/figma/routines/parityAudit.js` (text on screen, control states, render height), `scdTableParity.js`, `fieldVariantParity.js`, `deepMigrate.js` (key-based deep swap).
+- Fleet 2 Dec notes (Component Issue page, CI-13 progress) committed with this batch.
+
 ## 14 Dec 2026 — Sub-con Driver: listing table pilot + COMPASS Side Navbar
 
 - **16 Dec 2026 — Mobile: new detail layout** applied in two new sections (Leave Details copy `9748:20029`, Claims copy `9748:20876` with 7 rebuilt Claim Details frames). Originals untouched.
@@ -80,6 +89,12 @@ minor).
 - Built only from the file's own screens and COMPASS components. Production untouched.
 - Why: user request (new page so they can review first; follow the current style).
 - Open items: post-download behaviour and the select-all scope (PM).
+
+## 2 Dec 2026 — Fleet: side-by-side audit, frame markers, Component Issue page
+
+- Side-by-side page: 71 old frames prefixed ⚫, 62 new keep 🟢; 19 old Create-step frames have no reference (FLEET KB §8.1).
+- New page `Component Issue` `12076:697205`: 14 differences between the Fleet 🟢 screens and the PD screens standard (High 4, Medium 8, Low 2), each with Fleet vs PD spec, affected frames and a fix (KB §8.2). No Fleet screen changed.
+- Why: user asked to audit the Fleet COMPASS page and to list mismatches against the PD module, which already follows the new standard.
 
 ## 2 Dec 2026 — Driver Leave: Apply Leave balance states (MOVE-4074)
 

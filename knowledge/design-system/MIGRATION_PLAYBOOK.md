@@ -27,6 +27,10 @@ Incident that created this rule: Sub-con Driver, 30 Nov–1 Dec. 14 open-filter 
 4. **Collect repeated patterns**.
 5. **Convert to business components**, then apply to every screen.
 
+**Scope of step 5 (user, 16 Dec 2026):** the business components are applied **only to the re-arranged worksheet** (our new 1–2 pages). Legacy pages stay exactly as they are and are never edited. The new pages must stay aligned with legacy: **no flow may change** (same screens, same steps and order, same states, same copy; only the design-system parts are swapped). Anything that differs from legacy is either a ticket-backed change the user approved or a finding to report.
+
+**Ticket-backed differences (user, 16 Dec 2026):** a difference that comes from a Jira ticket (copy, removed column, renamed label) or a screen that exists only because a ticket asks for it may stay, but it must be **marked**: prefix the frame name with `🎫` and put a `🎫 Ticket change` memo under the frame (ticket key, what differs from legacy, date). Everything else must match legacy. Feature (ticket) audits are a separate step after the DS migration.
+
 Always: restore point before bulk edits, a note on the canvas for what changed and what needs confirmation, repo notes in the same turn, ask when there is no equivalent. Show the pilot and get approval before rolling out.
 
 ## 2. Day-one checklist (about 10 minutes)
